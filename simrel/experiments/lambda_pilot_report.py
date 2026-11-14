@@ -236,7 +236,7 @@ def figure(summ: pd.DataFrame, per: pd.DataFrame, ver: pd.DataFrame, excluded: l
     col = {"lam0": "#9aa5b1", "all_dose": "#a9c7ee", "all_band_low": "#2a78d6", "all_max_feasible": "#12427f", "trader_band_low": "#c2571a"}
     lab = {"lam0": "lambda 0", "all_dose": "all-flow 0.25", "all_band_low": "all-flow 0.6", "all_max_feasible": "all-flow 1.0",
            "trader_band_low": "trader-only 0.6 (comparison)"}
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4.6))
+    fig, axes = plt.subplots(1, 3, figsize=(16, 4.8))
     am = summ[(summ["family"] == "agent-mix") & ~summ["market"].isin(excluded)]
     ms = sorted(am["market"].unique())
     # 1: cross-fitted TWAP regret per market (mean over sizes)
@@ -257,9 +257,8 @@ def figure(summ: pd.DataFrame, per: pd.DataFrame, ver: pd.DataFrame, excluded: l
     ax.errorbar(x, v["b_rise_bps"], yerr=v["b_rise_se_over_markets"], fmt="none", ecolor=ink, lw=1)
     ax.axhline(REGRET_RISE_BP, color="#b42318", lw=1, ls="--")
     ax.text(len(v) - 0.5, REGRET_RISE_BP, " rule (b): 1.0 bp", color="#b42318", fontsize=8, va="bottom", ha="right")
-    for i, a in enumerate(v.index):
-        ax.text(i, min(v["b_rise_bps"].min(), 0) - 0.02, f"(a) {int(v.loc[a, 'a_cells_changed'])}/{int(v.loc[a, 'cells'])}", ha="center", va="top", fontsize=8, color=ink)
-    ax.set_xticks(x, [lab[a].replace(" (comparison)", "\n(comparison)") for a in v.index], fontsize=8)
+    short = {"all_dose": "all-flow 0.25", "all_band_low": "all-flow 0.6", "all_max_feasible": "all-flow 1.0", "trader_band_low": "trader-only 0.6\n(comparison)"}
+    ax.set_xticks(x, [f"{short[a]}\n(a) {int(v.loc[a, 'a_cells_changed'])} of {int(v.loc[a, 'cells'])}" for a in v.index], fontsize=8)
     ax.axhline(0, color=muted, lw=0.8)
     ax.set_title("Rise of cross-fitted TWAP regret over lambda 0 (bp);\n(a): cells where keeping the lambda 0 best costs 0.5 bp or more", color=ink, fontsize=10, loc="left")
     # 3: persistence
@@ -267,9 +266,10 @@ def figure(summ: pd.DataFrame, per: pd.DataFrame, ver: pd.DataFrame, excluded: l
     p = per[(per["market"] == "pooled agent-mix") & (per["size_frac"] == 0.15)].set_index("arm").reindex(ARMS)
     x = np.arange(len(p))
     ax.axhspan(*BAND, color="#e6f0e9", zorder=0)
-    ax.text(len(p) - 0.55, BAND[1], "literature band 2/3 to 0.87 ", fontsize=8, color=muted, va="bottom", ha="right")
+    ax.text(-0.4, BAND[1], "literature band 2/3 to 0.87", fontsize=8, color=muted, va="bottom", ha="left")
     ax.errorbar(x, p["persistence"], yerr=[p["persistence"] - p["persistence_lo"], p["persistence_hi"] - p["persistence"]], fmt="o", color=ink, ecolor=muted, lw=1)
-    ax.set_xticks(x, [lab[a].replace(" (comparison)", "\n(comparison)") for a in p.index], fontsize=8)
+    ax.set_xticks(x, ["lambda 0"] + [short[a] for a in p.index[1:]], fontsize=8)
+    ax.set_xlim(-0.5, len(p) - 0.5)
     ax.set_title("TWAP impact persistence at 15% (evaluation seeds):\ndisplacement 120 s after the deadline over at the deadline", color=ink, fontsize=10, loc="left")
     for ax in axes:
         ax.grid(axis="y", color=grid, lw=0.6)
