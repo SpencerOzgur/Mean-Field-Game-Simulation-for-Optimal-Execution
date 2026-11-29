@@ -46,3 +46,6 @@ results/simrel/goal2/diagnostic/gain_errors.csv
 
 # TAQ (WRDS) data: licensed, never commit
 data/taq/
+
+# TAQ cross-section (WRDS-derived, licensed): never commit
+data/taq_xsec/
