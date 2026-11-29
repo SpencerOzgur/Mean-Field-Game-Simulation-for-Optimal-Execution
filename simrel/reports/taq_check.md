@@ -210,3 +210,187 @@ tested.
   default_rng(20261130); the plan named no seed for them.
 - **Unchanged files.** No existing report, addendum, plan, results or checksum file was modified. .gitignore gained
   `data/taq/`.
+
+## 8. Exploratory follow-up (after results)
+
+**Added after the results above were known. Descriptive only: none of this is the pre-registered test, and it
+changes neither the plan, the verdict in section 1, nor any committed result.**
+
+- Code: simrel/experiments/taq_followup.py (project environment) and simrel/experiments/taq_serverside.py (WRDS
+  venv).
+- New files: results/simrel/goal2/taq_check/followup_horizons.csv, followup_dropped.csv, followup_scale_local.csv,
+  followup_scale_server.csv.
+- Bootstrap: 2,000 paired day resamples per stock and horizon, default_rng(20261201). The variants and differences
+  of a stock and horizon share one set of draws.
+- Because the seed differs from section 1, the C − A intervals here differ slightly from it. For example, CSCO's S3
+  is [−0.065, +0.138] here against [−0.059, +0.134] there. Section 1 stands.
+- The point estimates at 30 s equal summary.csv (checked in the code).
+
+### 8.1 D − A at 30 s (NBBO mid + TAQ Nasdaq trades signed by Lee-Ready, against ITCH)
+
+| stock | S3 slope D − A [95%] | within ±0.10 | S4 D − A, lot 100 [95%] | within ±0.05 |
+|---|---|---|---|---|
+| INTC | −0.011 [−0.035, +0.017] | yes | +0.012 [−0.016, +0.042] | yes |
+| CSCO | +0.011 [−0.031, +0.048] | yes | −0.011 [−0.037, +0.014] | yes |
+| MSFT | −0.033 [−0.062, −0.007] | yes | +0.014 [−0.020, **+0.052**] | no |
+
+- Restricted to Nasdaq's own trades, TAQ comes close to the bounds: INTC and CSCO pass both. MSFT misses S4 by
+  0.002 bp at lot 100; at lot 1 it is [−0.020, +0.046].
+- MSFT's S3 difference excludes zero, though it is small and within the bound. MSFT is the stock in which the NBBO
+  mid most often differs from Nasdaq's book mid (section 2).
+- Same caution as section 1: with eight days, these intervals are rough.
+
+### 8.2 C-filtered: consolidated trades without TRF and without non-regular sale conditions
+
+**Definition.**
+
+- Trades are signed as in C: Lee-Ready on the full consolidated tape, so the tick test still sees the dropped
+  prints. The mid is the NBBO mid as in C.
+- Dropped: (a) every trade with ex = 'D' (FINRA TRF/ADF, off-exchange); (b) every trade whose sale condition
+  contains a character other than '@' (regular), ' ' (blank), 'F' (intermarket sweep) or 'I' (odd lot).
+- **Parent size fixed at A's Q in shares** (INTC 12,600, CSCO 9,100, MSFT 18,000), so lot rounding is the same as
+  in A.
+
+**Volume dropped** (followup_dropped.csv), 09:45 to 15:45, all 24 stock-days, share of segment volume:
+
+| dropped | trades | share of volume |
+|---|---|---|
+| exchange D (TRF/ADF) | 592,334 | 34.1% |
+| sale conditions, by code (whether or not on TRF) | | |
+| `@4 W` (derivatively priced, average price) | 7,969 | 0.69% |
+| `@7 V` (qualified contingent, contingent) | 938 | 0.51% |
+| `@7 W` (qualified contingent, average price) | 33 | 0.39% |
+| `@7` (qualified contingent) | 10 | 0.15% |
+| `@  V` (contingent) | 1 | 0.10% |
+| `@4` (derivatively priced) | 2 | 0.09% |
+| `@4 I` (derivatively priced, odd lot) | 9,476 | 0.07% |
+| `N4 W` (next day, derivatively priced, average price) | 1 | 0.01% |
+
+The other codes dropped are each below 0.005% of volume: `@  W`, `@F W`, `@  P`, `@4 P`, `@ ZI`, `@7 I`, `C`,
+`C  I`, `C  W`, `C ZI`, `N`, `N  I`, `N  W`, `R`, `R  I`, `R  W`, `R4 W`. They are W average price, P prior
+reference, Z out of sequence, C cash, N next day, R seller.
+
+- Sale-condition drops total about 2.1% of volume. All but 0.64 percentage points are TRF prints anyway; the
+  exceptions are the exchange-reported `@7 W`, `@7` and `@  V`.
+- C-filtered keeps 65.3% of consolidated segment volume: INTC 70%, CSCO 66%, MSFT 62%.
+
+**C-filtered − A at 30 s**, against the same bounds (descriptive):
+
+| stock | S3 slope [95%] | within ±0.10 | S4 lot 100 [95%] | within ±0.05 |
+|---|---|---|---|---|
+| INTC | −0.014 [−0.073, +0.046] | yes | +0.009 [−0.025, +0.044] | yes |
+| CSCO | +0.041 [−0.025, +0.0995] | yes (just) | −0.029 [**−0.082**, +0.019] | no |
+| MSFT | −0.016 [−0.048, +0.012] | yes | +0.006 [−0.039, +0.047] | yes |
+
+- Filtering removes MSFT's S4 failure and brings CSCO's S3 just inside the bound.
+- CSCO's S4 now fails on the other side: the lower end is −0.082 at lot 100 and −0.072 at lot 1.
+- So filtering does not make all three stocks pass both bounds. The failures move rather than disappear, consistent
+  with the bounds being tight relative to what eight days can resolve.
+- C-filtered − C (both at A's Q) is small everywhere: |S3| ≤ 0.019 and |S4| ≤ 0.008.
+
+**C-filtered − A at all horizons** (S4 at lot 100 and lot 1; * = interval excludes zero):
+
+| stock | h (s) | S3 slope [95%] | S4 lot 100 [95%] | S4 lot 1 [95%] |
+|---|---|---|---|---|
+| INTC | 5 | +0.082 [+0.066, +0.101]* | −0.068 [−0.123, −0.000]* | −0.041 [−0.073, −0.006]* |
+| INTC | 10 | +0.042 [+0.015, +0.069]* | −0.031 [−0.086, +0.023] | −0.019 [−0.055, +0.016] |
+| INTC | 30 | −0.014 [−0.073, +0.046] | +0.009 [−0.025, +0.044] | +0.011 [−0.022, +0.043] |
+| INTC | 60 | +0.025 [−0.038, +0.087] | +0.008 [−0.032, +0.056] | +0.014 [−0.027, +0.063] |
+| INTC | 120 | −0.091 [−0.236, +0.055] | +0.039 [−0.016, +0.101] | +0.038 [−0.017, +0.099] |
+| CSCO | 5 | +0.113 [+0.098, +0.127]* | −0.113 [−0.200, −0.018]* | −0.045 [−0.073, −0.013]* |
+| CSCO | 10 | +0.103 [+0.065, +0.142]* | −0.064 [−0.107, −0.024]* | −0.034 [−0.071, +0.006] |
+| CSCO | 30 | +0.041 [−0.025, +0.100] | −0.029 [−0.082, +0.019] | −0.025 [−0.072, +0.019] |
+| CSCO | 60 | +0.020 [−0.047, +0.083] | −0.028 [−0.081, +0.020] | −0.022 [−0.074, +0.022] |
+| CSCO | 120 | −0.031 [−0.144, +0.074] | −0.033 [−0.089, +0.018] | −0.032 [−0.087, +0.018] |
+| MSFT | 5 | +0.004 [−0.000, +0.008] | +0.001 [−0.063, +0.053] | +0.001 [−0.035, +0.030] |
+| MSFT | 10 | +0.005 [−0.010, +0.021] | −0.002 [−0.034, +0.040] | −0.001 [−0.036, +0.036] |
+| MSFT | 30 | −0.016 [−0.048, +0.012] | +0.006 [−0.039, +0.047] | +0.004 [−0.040, +0.042] |
+| MSFT | 60 | −0.016 [−0.079, +0.036] | −0.010 [−0.057, +0.030] | −0.010 [−0.057, +0.030] |
+| MSFT | 120 | +0.030 [−0.092, +0.148] | +0.001 [−0.038, +0.039] | +0.001 [−0.038, +0.039] |
+
+### 8.3 Short horizons, 5 and 10 s, by variant
+
+C uses its own Q (as in section 4); C-filtered and D use A's Q. * = interval excludes zero.
+
+| stock | h (s) | variant | S3 slope [95%] | S4 lot 100 [95%] | S4 lot 1 [95%] |
+|---|---|---|---|---|---|
+| INTC | 5 | A | −0.028 [−0.087, +0.024] | −0.102 [−0.230, +0.007] | +0.004 [−0.051, +0.076] |
+| INTC | 5 | C | +0.045 [−0.019, +0.089] | −0.051 [−0.091, −0.016]* | −0.029 [−0.068, +0.030] |
+| INTC | 5 | C-filtered | +0.053 [−0.005, +0.100] | −0.170 [−0.335, −0.017]* | −0.037 [−0.089, +0.039] |
+| INTC | 5 | D | −0.027 [−0.090, +0.032] | −0.095 [−0.249, +0.035] | +0.003 [−0.040, +0.060] |
+| INTC | 10 | A | −0.031 [−0.104, +0.040] | −0.058 [−0.133, +0.010] | −0.013 [−0.087, +0.077] |
+| INTC | 10 | C | +0.007 [−0.096, +0.099] | −0.029 [−0.072, +0.021] | −0.017 [−0.063, +0.047] |
+| INTC | 10 | C-filtered | +0.011 [−0.085, +0.095] | −0.089 [−0.174, −0.005]* | −0.032 [−0.085, +0.038] |
+| INTC | 10 | D | −0.026 [−0.109, +0.057] | −0.061 [−0.149, +0.021] | −0.010 [−0.062, +0.058] |
+| CSCO | 5 | A | −0.039 [−0.102, +0.019] | −0.014 [−0.308, +0.243] | +0.018 [−0.023, +0.058] |
+| CSCO | 5 | C | +0.033 [−0.033, +0.095] | −0.047 [−0.146, +0.049] | −0.023 [−0.054, +0.012] |
+| CSCO | 5 | C-filtered | +0.074 [+0.011, +0.130]* | −0.127 [−0.479, +0.193] | −0.027 [−0.066, +0.013] |
+| CSCO | 5 | D | −0.042 [−0.101, +0.012] | −0.027 [−0.351, +0.252] | +0.003 [−0.037, +0.043] |
+| CSCO | 10 | A | −0.009 [−0.081, +0.063] | +0.003 [−0.188, +0.166] | +0.030 [−0.020, +0.080] |
+| CSCO | 10 | C | +0.077 [−0.023, +0.174] | −0.019 [−0.095, +0.053] | −0.012 [−0.055, +0.035] |
+| CSCO | 10 | C-filtered | +0.094 [−0.005, +0.186] | −0.061 [−0.282, +0.128] | −0.004 [−0.059, +0.052] |
+| CSCO | 10 | D | −0.005 [−0.080, +0.071] | −0.019 [−0.236, +0.169] | +0.019 [−0.036, +0.067] |
+| MSFT | 5 | A | +0.045 [−0.009, +0.107] | −0.028 [−0.139, +0.073] | −0.010 [−0.073, +0.050] |
+| MSFT | 5 | C | +0.051 [−0.013, +0.124] | −0.005 [−0.046, +0.045] | −0.001 [−0.040, +0.035] |
+| MSFT | 5 | C-filtered | +0.049 [−0.008, +0.111] | −0.027 [−0.193, +0.114] | −0.009 [−0.058, +0.031] |
+| MSFT | 5 | D | +0.041 [−0.016, +0.102] | −0.008 [−0.173, +0.131] | +0.005 [−0.049, +0.047] |
+| MSFT | 10 | A | +0.079 [−0.005, +0.173] | −0.025 [−0.092, +0.040] | −0.012 [−0.079, +0.044] |
+| MSFT | 10 | C | +0.088 [−0.012, +0.200] | −0.003 [−0.055, +0.050] | −0.004 [−0.053, +0.043] |
+| MSFT | 10 | C-filtered | +0.084 [−0.010, +0.191] | −0.027 [−0.117, +0.062] | −0.013 [−0.077, +0.039] |
+| MSFT | 10 | D | +0.071 [−0.021, +0.170] | −0.021 [−0.106, +0.062] | −0.005 [−0.068, +0.047] |
+
+**Does the positive 5 to 10 s S3 under C survive the filters? Yes, and in INTC and CSCO it grows.**
+
+- The C − A shift (section 4) was about +0.07 to +0.09. C-filtered − A is +0.082 (INTC, 5 s), +0.113 (CSCO, 5 s)
+  and +0.103 (CSCO, 10 s), with intervals excluding zero.
+- D, Nasdaq trades only, shows no such shift (D ≈ A).
+- So the extra short-horizon continuation comes from the **lit, non-Nasdaq exchanges' regular-way trades**, not
+  from TRF prints or odd sale conditions. Off-exchange prints, if anything, dilute it.
+- MSFT shows no shift in any variant.
+- At the variant level, only CSCO C-filtered at 5 s has an S3 interval that excludes zero: +0.074 [+0.011, +0.130].
+- A plausible reading, not tested here: Nasdaq-only flow misses the part of order-flow imbalance executed on other
+  lit venues, and that part predicts the next 5 to 10 s mid move.
+
+**Does S4 differ from zero at any horizon in any variant?**
+
+- Over all variants (A, B, C, C at A's Q, D, C-filtered), the five horizons, both lots and the three stocks, the S4
+  interval excludes zero in 3 of 180 cases. All three are INTC at lot 100: C at 5 s (−0.051), and C-filtered at
+  5 s (−0.170) and 10 s (−0.089).
+- At lot 1, which the horizon sweep uses for reading short horizons because lot 100 there mostly measures rounding,
+  **no variant at any horizon excludes zero.**
+- 3 of 180 is below the 9 expected by chance at 95%.
+- So no variant shows an impact-free gain or loss. The shift in S3 at 5 to 10 s does not become a timing gain for
+  P6.
+
+### 8.4 Scale: binned aggregates only, and server-side computation
+
+**Aggregates only.** The reversal statistics need, per stock-day, only:
+
+- the 5 s and 30 s bins of volume and signed volume (30 s bins are sums of six 5 s bins from 09:45);
+- the NBBO mid on the 5 s grid.
+
+That is 4,320 × 2 + 4,321 values, about 70 kB, against about 9 MB of raw ticks.
+
+- **Local, from the downloaded parquet** (followup_scale_local.csv, one core): 0.43 s per stock-day (0.18 to
+  1.10 s). Of this, 0.41 s is reading and filtering and 0.02 s is signing and binning. For 125,000 stock-days that is
+  about 15 core-hours, but only after the raw download (16 s per stock-day, section 6).
+- **Server-side, in WRDS's PostgreSQL** (simrel/experiments/taq_serverside.py, followup_scale_server.csv): one SQL
+  query per stock-day computes the 5 s bins of volume and Lee-Ready signed volume, and the 5 s NBBO mid grid,
+  entirely on the server. The pg_indexes catalogue lists no indexes on these tables, so the query uses no index
+  lookups. It merges trades, valid NBBO records and grid times into one time-ordered stream and carries the
+  prevailing quote and the tick test forward with window functions.
+  - **The result is identical to the local computation in all 24 stock-days.** Every 5 s bin of volume and signed
+    volume, and every grid mid, is equal.
+  - Wall time: 2.6 s per stock-day on average (2.1 to 4.2 s), returning about 8,600 rows.
+  - For 500 × 250 stock-days: about 325,000 s, or 90 hours, on one serial connection, against about 545 hours to
+    download raw ticks. Output is about 125,000 × 70 kB ≈ 9 GB instead of about 1.1 TB.
+  - It runs over the ordinary WRDS PostgreSQL connection used for the download; it needs no WRDS Cloud batch job.
+  - The C-filtered filters (ex <> 'D', sale-condition test) and the Nasdaq-only restriction are one WHERE clause
+    each. Several queries in parallel would cut the wall time further; WRDS's limits on concurrent queries were not
+    tested.
+- **WRDS Cloud** (SSH and the grid, with Python or SAS reading TAQ directly) was not tried: it needs an interactive
+  SSH login with Duo. It would remove the transfer step as well, but the SQL route already moves only the
+  aggregates.
+- **Caveat:** these are the three most active stocks of the sample. A typical S&P 500 stock has fewer rows, so the
+  per-stock-day times are, if anything, high. The derived aggregates come from licensed data and are kept in
+  data/taq/ (git-ignored).
