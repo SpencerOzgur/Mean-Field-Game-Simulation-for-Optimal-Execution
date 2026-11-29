@@ -43,3 +43,6 @@ results/simrel/**/trade_responses.csv
 results/simrel/**/policy_episodes.csv
 results/simrel/**/policy_cross.csv
 results/simrel/goal2/diagnostic/gain_errors.csv
+
+# TAQ (WRDS) data: licensed, never commit
+data/taq/
