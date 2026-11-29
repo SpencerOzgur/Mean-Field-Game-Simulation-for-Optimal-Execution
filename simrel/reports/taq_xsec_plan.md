@@ -187,3 +187,21 @@ trades, because `bin_flows` uses |signed|.
 - **Primary:** the section 7 table, overall and by decile, for both variants, with the drops.
 - **Secondary:** the section 8 regressions, horizon profile, time of day and BH list.
 - **Deviations:** any deviation from this plan, labelled as such.
+
+## 11. Amendment (2026-11-29, after the pipeline pilot, before the full pull)
+
+**Found in the pipeline pilot.** No S3 or S4 was computed, and only trade counts per exchange code were looked at.
+
+- **D used the wrong exchange codes.** In TAQ, Nasdaq's own trades are coded ex = 'Q' for Nasdaq-listed stocks
+  (Tape C) and ex = 'T' for NYSE- and AMEX-listed stocks (Tapes A and B).
+  - With ex = 'Q' alone, D held no trades in any NYSE-listed pilot stock: 40 of 40 NYSE stock-days had fewer than 50
+    trades.
+  - **D is now ex ∈ {'Q', 'T'}**, Nasdaq trades in every listed security. This matches the intent of section 4, the
+    bridge to ITCH, which covers all Nasdaq executions.
+  - No 'T' prints occur in the 24 stock-days of the TAQ check, which are all Nasdaq-listed. So section 8.1's D is
+    unchanged.
+- **Link tie-break, clarified.** When a permno has several links on one date, the lowest match_lvl wins. Within a
+  level, a null sym_suffix sorts first: the common share, not a preferred share with suffix 'PRA'. Then sym_root and
+  sym_suffix sort alphabetically.
+
+Nothing else changes.
