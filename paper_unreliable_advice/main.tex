@@ -26,19 +26,19 @@
 
 \begin{abstract}
 Limit order book simulators are increasingly used to choose how large orders are executed, and are usually validated
-by how realistic they look. We ask whether realism, or any other evidence available
-before trading, tells a trader when a simulator's execution advice can be trusted. On public Nasdaq data for three
-stocks, simulators of similar realism recommended opposite strategies in a pre-registered replication. In synthetic
-reference markets whose true trading costs are known, no realism score predicted good advice, and choosing the cheapest
-strategy predicted by a simulator whose mechanisms differed from the market's was worse than trading evenly over time.
-Removing a single mechanism from the true market generator made its advice worse as the simulation budget grew. A second
-pre-registered study on forty-eight untouched markets tested observable trust rules, a simulator with the missing
-mechanisms added and a learned diffusion generator; none improved on trading evenly. The mechanisms that matter for the decision were distinguishable in observable data, yet the
-fitted simulators did not convert that information into reliable cost predictions. A trader's own past executions were
-a weak substitute: up to one hundred executions of each of twelve strategies did not reliably beat trading evenly, and a
-misspecified simulator used as a prior made them weaker. The conclusions hold for markets with persistent price impact;
-our synthetic families could not reproduce the transient, concave impact measured on Nasdaq. We release the markets,
-protocols and code as a benchmark.
+by how realistic they look. We ask whether realism, or any other evidence available before trading, tells a trader when
+a simulator's execution advice can be trusted. On public Nasdaq data for three stocks, simulators of similar realism
+recommended opposite strategies in a pre-registered replication. In synthetic reference markets whose true trading costs
+are known, no realism score predicted good advice, and choosing the cheapest strategy predicted by a simulator whose
+mechanisms differed from the market's was worse than trading evenly over time. Removing a single mechanism from the true
+market generator made its advice worse as the simulation budget grew. A second pre-registered study on forty-eight
+untouched markets tested observable trust rules, a simulator with the missing mechanisms added and a learned diffusion
+generator; none improved on trading evenly. The mechanisms that matter for the decision were distinguishable in
+observable data, yet the fitted simulators did not convert that information into reliable cost predictions. A trader's
+own past executions were a weak substitute: up to one hundred executions of each of twelve strategies did not reliably
+beat trading evenly, and a misspecified simulator used as a prior made them weaker. The conclusions hold for markets
+with persistent price impact; our synthetic families could not reproduce the transient, concave impact measured on
+Nasdaq. We release the markets, protocols and code as a benchmark.
 \end{abstract}
 
 \begin{keywords}
@@ -50,6 +50,7 @@ validation, optimal execution, pre-registration, simulation.
 
 \maketitle
 
+%=====================================================================================================================
 \section{Introduction}
 \label{sec:introduction}
 \PARstart{M}{arket} simulators are routinely proposed as testbeds for execution and trading algorithms, from agent-based
@@ -61,8 +62,14 @@ the response of a generator to injected metaorders \cite{nigmatulin2026lobimpact
 experimentation by decision regret \cite{lu2026crashgym}.
 
 A trader who uses a simulator to choose an execution schedule needs something narrower than realism: confidence that the
-strategy the simulator recommends is better than a simple default in the market at hand. This paper studies that
-question directly. It is organised around three questions:
+strategy the simulator recommends is better than a simple default in the market at hand. Choosing the cheapest strategy
+predicted by a model is an optimisation, and optimisation is known to favour whatever the model gets most wrong in the
+optimiser's favour \cite{smith2006optimizer}. Whether realism, interventional fidelity or any other observable property
+protects a trader from this is an empirical question that real data alone cannot answer, because the true cost of a
+strategy that was not executed is never observed.
+
+This paper studies that question with real data where the answer is unknown and synthetic markets where it is known.
+It is organised around three questions:
 \begin{itemize}
 \item \emph{Agreement.} Do simulators that look equally realistic on real data agree on the execution decision?
 \item \emph{Reliability.} In markets where the true cost of every strategy is known, which properties of a simulator
@@ -70,31 +77,49 @@ predict good advice, and is its error sampling noise or model error?
 \item \emph{Validation.} Can evidence available before trading tell when to trust a simulator's advice, and does
 correcting its missing mechanisms make the advice reliable?
 \end{itemize}
+Fig.~\ref{fig:design} summarises the design.
 
-The study makes the following contributions. First, a pre-registered replication on Nasdaq data shows that simulators of
-similar realism recommend opposite execution strategies, and traces the disagreement to two cost components that no
-simulator reproduces together (Section~\ref{sec:agreement}). Second, a benchmark of synthetic reference markets with
-known costs shows that neither observational realism scores nor the free-run statistics of a recent impact benchmark
-predict execution regret, that selecting the cheapest predicted strategy amplifies model error, and that the excess
-regret is model error rather than sampling noise (Section~\ref{sec:reliability}). Third, a single-mechanism experiment
-removes fundamental anchoring from the true generator and shows that its advice deteriorates as the simulation budget
-grows. Fourth, a second pre-registered study on forty-eight untouched markets finds that observable trust rules,
-mechanism correction and a learned generator do not improve on trading evenly, while the decision-relevant mechanisms
-remain distinguishable in observable data (Section~\ref{sec:validation}). Fifth, the trader's own executions are
-quantified as the remaining source of evidence (Section~\ref{sec:own}). Section~\ref{sec:discussion} separates what is new
-from demonstrations of established principles and states the limits of the evidence, including an external-validity
-check whose stopping rule restricts the conclusions to markets with persistent impact.
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/f01_design.pdf}
+\caption{\textbf{Study design.} Four parts, each building on the previous one, and the conclusion they support together.}
+\label{fig:design}
+\end{figure*}
 
+The study makes the following contributions.
+\begin{enumerate}
+\item A pre-registered replication on Nasdaq data shows that simulators of similar realism recommend opposite execution
+strategies, and traces the disagreement to two cost components that no simulator reproduces together
+(Section~\ref{sec:agreement}).
+\item A benchmark of synthetic reference markets with known costs shows that neither observational realism scores nor
+the free-run statistics of a recent impact benchmark predict execution regret, that selecting the cheapest predicted
+strategy amplifies model error, and that the excess regret is model error rather than sampling noise
+(Section~\ref{sec:reliability}).
+\item A single-mechanism experiment removes fundamental anchoring from the true generator and shows that its advice
+deteriorates as the simulation budget grows (Section~\ref{sec:removed}).
+\item A second pre-registered study on 48 untouched markets finds that observable trust rules, mechanism correction and a
+learned generator do not improve on trading evenly, while the decision-relevant mechanisms remain distinguishable in
+observable data (Section~\ref{sec:validation}).
+\item The trader's own executions are quantified as the remaining source of evidence, alone, with a simulator prior and
+with a standard bandit procedure (Section~\ref{sec:own}).
+\end{enumerate}
+Section~\ref{sec:discussion} separates what is new from demonstrations of established principles and states the limits
+of the evidence, including an external-validity screen whose stopping rule restricts the conclusions to markets with
+persistent impact.
+
+%=====================================================================================================================
 \section{Related Work}
 \label{sec:related}
 
 \subsection{Simulator Validation}
 LOB-Bench \cite{nagy2025lobbench} standardises observational realism scores for generative order book models, comparing
-distributions of spreads, volumes, order sizes, inter-arrival times and returns between real and generated data. The
-LOB-Impact benchmark \cite{nigmatulin2026lobimpact} injects standardised metaorders into generators and tests a ladder of
-claims about order-flow balance, the build-up of impact, its square-root shape and its relaxation; it shows that
-generators can look realistic while their impact dynamics are implausible. We use both as candidate validation measures
-and ask a different question: whether they identify the simulators that give good execution advice.
+the distributions of spreads, volumes, order sizes, inter-arrival times and returns between real and generated data,
+and adds an impact score computed from the generator's own order flow. The LOB-Impact benchmark
+\cite{nigmatulin2026lobimpact} injects standardised metaorders into generators and tests a ladder of claims about
+order-flow balance, the build-up of impact, its square-root shape and its relaxation; it shows that generators can look
+realistic while their impact dynamics are implausible. Earlier work proposed stylised-fact realism metrics for
+agent-based simulators \cite{vyetrenko2020getreal}. We use these as candidate validation measures and ask whether they
+identify the simulators that give good execution advice.
 
 \subsection{Decision-Focused Evaluation}
 CrashGym \cite{lu2026crashgym} scores language-model agents choosing crash interventions by their regret against
@@ -127,18 +152,19 @@ reinforcement learning \cite{dong2023local}, and policy-aware simulator learning
 \cite{dann2026policyaware}. We do not propose a new robust optimiser; we measure, in a setting with known answers,
 whether the evidence such methods rely on is informative for execution.
 
+%=====================================================================================================================
 \section{Study Design}
 \label{sec:design}
 
 \subsection{Execution Task and Strategies}
 The trader sells a fixed quantity over ten minutes in twenty decisions using market orders. On real data the quantity is
 10\% (confirmatory) and 30\% (exploratory) of the slice's typical ten-minute volume; in the synthetic markets it is 5\%
-and 15\% of the market's mean ten-minute volume. Twelve strategies span fixed schedules (time-weighted average price,
-abbreviated TWAP, which sells equal quantities in every slice; selling everything at once; front- and back-loaded
-exponential schedules; two risk-averse schedules), participation and liquidity-aware rules, and two signal rules that
-speed up or slow down with the previous slice's price move and order-flow imbalance. The cost of an execution is its
-implementation shortfall against the arrival mid price, in basis points (bp), paired with an unperturbed twin run that
-shares the random seed.
+and 15\% of the market's mean ten-minute volume. Twelve strategies (Table~\ref{tab:strategies} in the Appendix) span
+fixed schedules, participation and liquidity-aware rules, two signal rules and two risk-averse feedback rules. The
+reference schedule is the time-weighted average price schedule (TWAP), which sells equal quantities in every slice. The
+cost of an execution is its implementation shortfall against the arrival mid price, in basis points (bp), paired with
+an unperturbed twin run that shares the random seed, so that differences between strategies are measured on common
+random numbers.
 
 \subsection{Regret and Cross-Fitting}
 For a market with true expected strategy costs $C(\pi)$, a decision maker recommending $\hat\pi$ incurs regret
@@ -148,27 +174,34 @@ For a market with true expected strategy costs $C(\pi)$, a decision maker recomm
 \end{equation}
 True costs are estimated from 300 reference runs per strategy and size. Where stated, regret is cross-fitted: the best
 strategy $\pi_a$ is identified on runs 0--149 and costs are evaluated on runs 150--299, giving
-$\tilde{\mathcal{R}}(\hat\pi)=\bar{C}_b(\hat\pi)-\bar{C}_b(\pi_a)$. Cross-fitted regret can be negative when a strategy
-beats the half-sample best on the other half. Because $\bar{C}_b(\pi_a)$ is common to all decision makers in a market,
-it cancels exactly in every comparison between decision makers; all hypotheses below are such comparisons.
+\begin{equation}
+\tilde{\mathcal{R}}(\hat\pi)=\bar{C}_b(\hat\pi)-\bar{C}_b(\pi_a).
+\label{eq:crossfit}
+\end{equation}
+Cross-fitted regret can be negative when a strategy beats the half-sample best on the other half. Because
+$\bar{C}_b(\pi_a)$ is common to all decision makers in a market, it cancels exactly in every comparison between decision
+makers, and all hypotheses below are such comparisons. A simulator's recommendation is the strategy with the lowest mean
+predicted cost over its decision runs; exact ties are broken by strategy name in every code path.
 
 \subsection{Simulators}
-On real data the candidates are a six-type marked Hawkes model in three versions (original; with cancellations that
-follow the best queue; with spread closing, gap filling and multi-timescale kernels) and ABIDES in two versions (the
-original agent configuration calibrated by simulated moments, and one with quoting agents fitted to the data), plus a
-TRADES case study. In the synthetic markets each of 29 candidate designs is fitted to six 30-minute observable episodes
-of the market (event log and quotes): 28 Hawkes variants combining spread closing, gap filling, multi-timescale kernels,
-impact scaling and stability caps, and ABIDES calibrated by simulated moments. The second study adds a queue-reactive
-candidate, a compound Hawkes baseline after \cite{jain2024compound}, Hawkes models refitted on 24 episodes, a
-mechanism-corrected Hawkes model, and TRADES.
+On real data the candidates are a six-type marked Hawkes model \cite{bacry2015hawkes} in three versions (original; with
+cancellations that follow the best queue; with spread closing, gap filling and multi-timescale kernels) and ABIDES
+\cite{byrd2019abides} in two versions (the original agent configuration calibrated by simulated moments, and one with
+quoting agents fitted to the data), plus a TRADES case study \cite{berti2025trades}. In the synthetic markets each of 29
+candidate designs is fitted to six 30-minute observable episodes of the market (event log and quotes): 28 Hawkes
+variants and ABIDES calibrated by simulated moments (Table~\ref{tab:candidates}). The second study adds a queue-reactive
+candidate, a compound Hawkes baseline after \cite{jain2024compound} (twelve event types, sizes with round-lot point masses,
+spread-dependent in-spread flow), Hawkes models refitted on 24 episodes, a mechanism-corrected Hawkes model, and TRADES.
 
 \subsection{Reference Markets}
 Synthetic reference markets are simulators whose rules we wrote, so every strategy's true cost is known. Queue-reactive
-markets let order flow respond to the sizes of the best queues. Agent-mix markets combine noise traders, fundamentalists
-who trade towards a latent value, trend followers with a hidden regime, and liquidity providers who withdraw from
-one-sided flow. Latent-liquidity markets reveal liquidity around a reference price that relaxes towards the traded price,
-with persistent order-flow signs. Well-specified markets are built from the candidates' own Hawkes family.
-Table~\ref{tab:sets} lists the market sets and their roles.
+markets let order flow respond to the sizes of the best queues \cite{huang2015queue}. Agent-mix markets combine noise
+traders, fundamentalists who trade towards a latent value, trend followers with a hidden regime, and liquidity providers
+who withdraw from one-sided flow. Latent-liquidity markets reveal liquidity around a reference price that relaxes towards
+the traded price, with persistent order-flow signs. Well-specified markets are built from the candidates' own Hawkes
+family. Table~\ref{tab:sets} lists the market sets and their roles; parameter ranges are in
+Table~\ref{tab:ranges}. A market is retained only if it passes the stability rule applied to every simulator: at most
+half of its unperturbed runs fail and at most a quarter move by more than 300\bp.
 
 \begin{table}
 \caption{\textbf{Market sets and their roles}}
@@ -186,63 +219,96 @@ Held-out latent & 6 & Read once at the end of the first study \\
 Ablation & 26 & One mechanism varied over five levels \\
 Identifiability grid & 81 & Four mechanisms at three levels (73 viable) \\
 Test~B & 48 & Second study: untouched confirmation, 16 per family \\
+External-validity screen & 400 & Draws from widened ranges (none accepted) \\
 \hline
 \end{tabular}
 \end{table}
 
 \subsection{Measures}
-Observational measures are the LOB-Bench order book, price and impact scores \cite{nagy2025lobbench} and the free-run
-statistics of LOB-Impact \cite{nigmatulin2026lobimpact} (sign memory, Hurst exponent, the ratio of the response to a
-trade after 100 trades to that after one). Interventional measures are LOB-Impact's build-up exponent, peak impact and
-relaxation, the error in a simulator's own TWAP impact (metaorder accuracy), and a decision-oriented validation profile.
+Observational measures are the LOB-Bench order book, price and impact scores \cite{nagy2025lobbench}, the mean price
+response ten seconds after the market's own aggressive orders, and the free-run statistics of LOB-Impact
+\cite{nigmatulin2026lobimpact}: the sign-memory exponent $\gamma$, the Hurst exponent $H$ and the ratio of the response
+to a trade after 100 trades to that after one, $R(100)/R(1)$, a measure of how persistently the price responds to trades
+\cite{bouchaud2004fluctuations}. Interventional measures are LOB-Impact's build-up exponent, peak impact and relaxation,
+and the error in a simulator's own TWAP impact at the task's size (metaorder accuracy).
 
 \subsection{Inference and Pre-Registration}
 The unit of replication is the market: order sizes, candidate designs and simulation runs are never treated as
 independent replications. Intervals in the first study come from a three-level bootstrap (2,000 resamples) over markets,
-designs (one draw shared across markets) and decision runs within market and design, with the truth held fixed. In the
-second study the bootstrap resamples markets and decision runs; we additionally report intervals that include the
-truth's own sampling noise, estimated from paired per-run cost differences. Every confirmatory test was written and
-checksummed (SHA-256) before its data existed. Multiplicity is controlled by Holm's procedure within each confirmatory
-family. Eleven design addenda record every change of plan, each dated before the results it governs.
+designs (one draw shared across markets) and decision runs within market and design, with the truth held fixed; a
+cross-fitted decomposition checks the truth's own noise. In the second study the bootstrap resamples markets and decision
+runs, and we additionally report intervals that include the truth's sampling noise, estimated from paired per-run cost
+differences. Every confirmatory test was written and checksummed (SHA-256) before its data existed; eleven design addenda
+record every change of plan, each dated before the results it governs (Table~\ref{tab:timeline}). Multiplicity is
+controlled by Holm's procedure within each confirmatory family. Analyses not pre-registered are labelled exploratory.
 
+%=====================================================================================================================
 \section{Agreement: Realistic Simulators Disagree on Real Data}
 \label{sec:agreement}
 We use public Nasdaq TotalView-ITCH sample days rebuilt into ten-level order books for INTC (discovery), CSCO
-(pre-registered primary confirmation) and MSFT (secondary confirmation). Simulators learn from five days and are scored
-for realism on three held-out days; ten-minute windows are grouped into slices by volatility, volume and trend.
+(pre-registered primary confirmation) and MSFT (secondary confirmation). Simulators learn from five fit days and are
+scored for realism on three held-out days; ten-minute windows from 09:45 to 15:45 are grouped into slices by volatility,
+volume and trend (median splits), and a slice is used if it has at least four fit and four held-out windows.
 
 The decision statistic $D=C(\mathrm{TWAP})-C(\mathrm{immediate})$ is positive when a simulator advises selling at once.
-Figure~\ref{fig:agreement} shows that the original Hawkes model advises selling at once and the original ABIDES model
+Fig.~\ref{fig:agreement} shows that the original Hawkes model advises selling at once and the original ABIDES model
 advises patience on all three stocks. The pre-registered disagreement criterion (opposite signs and a gap of at least
-2\bp) held on all three stocks, with gaps of 7.63, 7.15 and 4.59\bp. The hypothesis that improved versions converge was
-not supported. Better order book realism went with more extreme advice (Spearman correlations $-0.90$, $-1.00$ and
-$-0.20$).
+2\bp) held on all three stocks, with gaps of 7.63, 7.15 and 4.59\bp. The queue-aware Hawkes version improved order book
+realism and moved the advice towards selling at once on INTC and CSCO but not on MSFT. The hypothesis that the improved
+versions of the two simulator families converge was not supported (differences of $+1.09$, $+1.66$ and $-0.57$\bp, the
+first two with 90\% intervals outside a $\pm1$\bp{} margin). Better order book realism went with more extreme advice
+(Spearman correlations $-0.90$, $-1.00$ and $-0.20$).
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig1_goal1.pdf}
+\includegraphics[width=\linewidth]{figures/f02_goal1.pdf}
 \caption{\textbf{Similarly realistic simulators disagree.} Decision statistic $D$ at 10\% size for five simulator
 versions on three stocks, with 95\% intervals (runs resampled within slices). Positive values advise selling at once.}
 \label{fig:agreement}
 \end{figure}
 
-The disagreement has a measurable cause. The decision weighs the cost of selling at once, set by book depth, against the
-cost of selling gradually, set by the trader's own impact. ABIDES-original prices selling at once 1.3 to 3.1 times higher
-than the real order book implies and therefore advises patience; Hawkes-original makes gradual selling move the price 1.3
-to 1.9 times more than impact measured on public trades with synthetic metaorders, and therefore advises selling at once.
-Which simulator reproduces impact best depends on the benchmark: against the literature's square-root band,
-Hawkes-refill and ABIDES-original fall inside; against impact measured on public trades, Hawkes-original is closest.
-Real data cannot say which advice is right, which motivates markets with known answers.
+The disagreement has a measurable cause (Fig.~\ref{fig:mechanism}). The decision weighs the cost of selling at once, set
+by book depth, against the cost of selling gradually, set by the trader's own impact. ABIDES-original prices selling at
+once 1.3 to 3.1 times higher than the real order book implies and therefore advises patience; Hawkes-original makes
+gradual selling move the price 1.3 to 1.9 times more than impact measured on public trades with synthetic metaorders,
+and therefore advises selling at once. Which simulator reproduces impact best depends on the benchmark: against the
+literature's square-root band, Hawkes-refill and ABIDES-original fall inside; against impact measured on public trades,
+Hawkes-original is closest. The advice is robust to refitting on subsets of days but sensitive to settings the data do
+not pin down: the Hawkes stability cap, which the likelihood does not identify, scales Hawkes-original's $D$ sixfold
+(from $+0.97$ to $+6.21$\bp), and giving ABIDES-calibrated a realistic price volatility flips its advice. Real data
+cannot say which advice is right, which motivates markets with known answers.
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/f03_goal1_mechanism.pdf}
+\caption{\textbf{Why they disagree: two costs, neither reproduced by every simulator.} (a) Cost of selling the whole
+order at once (10\% size) against the real band (hidden-liquidity lower bound to visible-book upper bound). (b) Peak
+impact of a TWAP execution against the literature square-root band (grey) and impact measured on public trades with
+synthetic metaorders (dashed). Bars above the axis limit are labelled.}
+\label{fig:mechanism}
+\end{figure*}
+
+%=====================================================================================================================
 \section{Reliability: Markets with Known Costs}
 \label{sec:reliability}
 
 \subsection{Realism Does Not Predict Good Advice}
-Table~\ref{tab:confirm} reports the first study's pre-registered tests on the ten drawn markets. No realism measure
-predicted low regret (C3). Metaorder accuracy correlated positively with good advice but did not meet its confirmatory
-test (C1), and choosing the simulator with the best metaorder accuracy rather than the best order book score lowered
-regret by 2.66\bp{} (C2); after Holm's adjustment neither directional hypothesis is significant. In the held-out
-latent-liquidity family the order book score correlated negatively with good advice ($-0.32$ [$-0.61$, $-0.02$]).
+Fig.~\ref{fig:measures} shows the rank correlation between each validation measure and the quality of a candidate's
+advice across the 26 markets. Every observational measure has a correlation at or below zero, including LOB-Impact's
+free-run statistics; in the agent-mix markets the realism scores point the wrong way. Only the two interventional
+measures, LOB-Impact's peak impact and metaorder accuracy, correlate positively. Table~\ref{tab:confirm} reports the
+pre-registered tests on the ten drawn markets. No realism measure predicted low regret (C3). Metaorder accuracy did not
+meet its confirmatory test (C1), and choosing the simulator with the best metaorder accuracy rather than the best order
+book score lowered regret by 2.66\bp{} (C2); after Holm's adjustment neither directional hypothesis is significant.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/f04_measures.pdf}
+\caption{\textbf{Which validation measures predict good advice.} Rank correlation between a candidate's score on each
+measure (oriented so that higher is better) and its regret, with 95\% bootstrap intervals; 29 candidates in each of 26
+markets.}
+\label{fig:measures}
+\end{figure}
 
 \begin{table}
 \caption{\textbf{First study: confirmatory tests on ten drawn markets (30 decision runs)}}
@@ -261,11 +327,24 @@ C4 choosing by metaorder accuracy against TWAP (bp) & $+0.64$ [$-0.20$, $+1.94$]
 \end{table}
 
 \subsection{Optimisation Amplifies Model Error}
-Selecting the cheapest predicted strategy selects the most flattering error \cite{smith2006optimizer}. The chosen
-strategy's predicted gain over TWAP was overstated by 10.4\bp{} on average, against 1.6\bp{} for a typical strategy, and
-only 23\% of non-TWAP recommendations beat TWAP. Simulators judged selling at once to be about as cheap as TWAP; in truth
-it was about 8\bp{} worse and never optimal. Rules that depart from TWAP only when the predicted gain is large relative
-to its uncertainty removed the damage, but when tuned on misspecified markets they never left TWAP.
+Selecting the cheapest predicted strategy selects the most flattering error \cite{smith2006optimizer}.
+Fig.~\ref{fig:curse} compares, for each strategy, the gain over TWAP the candidates predicted with the true gain.
+Simulators judged selling at once to be about as cheap as TWAP; in truth it was about 8\bp{} worse, it was their most
+frequent recommendation (133 of 576 market--size--candidate cells) and it was never optimal. They undervalued signal
+reversal, which was the true best in 10 of 20 cells of the first ten markets. The recommended strategy's predicted gain
+was overstated by 10.4\bp{} on average, against 1.6\bp{} for a typical strategy; promised and delivered gains of
+non-TWAP recommendations correlated $-0.34$, and only 23\% of them beat TWAP. Of the error variance, 29\% was shared by
+all candidates and 71\% was specific to a candidate. Rules that depart from TWAP only when the predicted gain is large
+relative to its uncertainty removed the damage, but when tuned on misspecified markets they never left TWAP.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/f05_curse.pdf}
+\caption{\textbf{The optimizer's curse.} Mean predicted against mean true gain over TWAP for each strategy, over 29
+candidates in the first ten markets; marker area is the number of times a strategy was recommended. Points far from the
+diagonal are mispriced; the most recommended strategies are the most overestimated.}
+\label{fig:curse}
+\end{figure}
 
 \subsection{Excess Regret Is Model Error, Not Sampling Noise}
 At 100 decision runs per candidate, choosing by the candidates' ensemble was worse than TWAP in agent-mix markets by
@@ -274,80 +353,143 @@ tended to beat TWAP ($-2.43$ [$-5.66$, $+1.54$]). Comparing four decision makers
 each at 30 or 100 runs) attributes 6.72\bp{} [4.23, 7.83] of excess regret in agent-mix markets to the difference between
 candidates and true generator at the same budget, and 0.41\bp{} [$-0.39$, $1.37$] to sampling. We call the former
 \emph{model error}: it contains mechanism error, parameter estimation, calibration and model selection, which this
-comparison cannot separate. Figure~\ref{fig:budget}(a) shows the signature of model error: the true generator's regret
-falls with more runs while a fitted candidate's rises. The held-out family replicated these conclusions: TWAP's regret
-was 0.45\bp, the true generator's 0.06, and the candidates' ensemble was 1.78\bp{} [0.18, 3.79] worse than TWAP.
+comparison cannot separate.
+
+Fig.~\ref{fig:budget} shows the signature of model error across the four families. The true generator's regret falls
+with more runs in every family. A fitted candidate's rises in the agent-mix markets and plateaus above TWAP in the
+held-out family. In the well-specified markets, where the candidates have the right structure, the ensemble's regret
+falls with more runs and drops below TWAP from about 20 runs; in the queue-reactive markets all curves stay close to
+TWAP because the strategies cost nearly the same. The held-out family replicated the first study's conclusions:
+TWAP's regret was 0.45\bp, the true generator's 0.06, the candidates' ensemble was 1.78\bp{} [0.18, 3.79] worse than TWAP,
+and the LOB-Bench order book score correlated negatively with good advice ($-0.32$ [$-0.61$, $-0.02$]).
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig2_budget.pdf}
-\caption{\textbf{More simulation repairs sampling error but not model error.} (a) Mean regret in ten agent-mix markets
-against the number of simulation runs behind each decision. (b) The true generator of four agent-mix markets with one
-mechanism switched off; mean over markets and two order sizes.}
+\includegraphics[width=\textwidth]{figures/f06_budget.pdf}
+\caption{\textbf{More simulation repairs sampling error but not model error.} Mean regret against the number of
+simulation runs behind each decision, by market family (number of markets in brackets); means over disjoint blocks of
+the 100 decision runs.}
 \label{fig:budget}
 \end{figure*}
 
 \subsection{Removing One Mechanism Isolates Mechanism Error}
+\label{sec:removed}
 To isolate mechanism error from parameter estimation and model selection, we take the true generator of four agent-mix
 markets with distinct best strategies and switch off exactly one mechanism, keeping every parameter at its true value
-(Fig.~\ref{fig:budget}(b)). Without fundamental anchoring the generator's regret rises with the budget, from 7.88\bp{}
-at 10 runs to 11.19\bp{} at 300; at 300 runs it never selects the true best strategy, its cost ranking is
-anti-correlated with the truth ($-0.14$), and it overstates the gain from selling at once by 17.8\bp. Removing trend
-followers or liquidity withdrawal hardly matters in these markets. The full generator's regret falls towards zero in three
-of the four markets; in the fourth, heavy-tailed costs prevent even 300 reference runs from separating the best
-strategies.
+(Fig.~\ref{fig:removed}). Without fundamental anchoring the generator's regret rises with the budget, from 7.88\bp{} at
+10 runs to 11.19\bp{} at 300; at 300 runs it never selects the true best strategy, its cost ranking is anti-correlated
+with the truth ($-0.14$), and it overstates the gain from selling at once by 17.8\bp. Removing trend followers or
+liquidity withdrawal hardly matters in these markets. The full generator's regret falls towards zero in three of the four
+markets; in the fourth, heavy-tailed costs (per-run standard deviations of 60 to 115\bp) prevent even 300 reference runs
+from separating the best strategies.
 
-\subsection{Further Checks}
-Refitted to markets in which one mechanism is varied over five levels, four fixed designs picked the true optimum at
-only 2\% to 10\% of levels in agent-mix markets and met a pre-stated decision-boundary criterion in 88\% to 100\% of
-design--size cells. Over a 30-minute horizon with 60 decisions more is at stake (TWAP leaves 1.0 to 2.3\bp) and the true
-generator captures most of it, but no fitted design beat TWAP on average.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/f07_removed.pdf}
+\caption{\textbf{One missing mechanism makes more simulation harmful.} The true generator of four agent-mix markets and
+the same generator with one mechanism switched off: mean regret and the share of decision blocks that choose the true
+best strategy, against the number of simulation runs.}
+\label{fig:removed}
+\end{figure}
 
+\subsection{Matched Mechanisms and a Longer Task}
+Fig.~\ref{fig:matched}(a) varies one mechanism over five levels around two base markets and refits four fixed designs
+each time. In agent-mix markets the designs picked the true optimum at only 2\% to 10\% of levels, their predicted gains
+did not move with the true gains (median rank correlation $-0.20$ to $+0.10$), and they were two to five times worse
+than TWAP; a pre-stated decision-boundary criterion was met in 88\% to 100\% of design--size cells. In queue-reactive
+markets all regrets were below 0.5\bp. Over a 30-minute horizon with 60 decisions in the held-out markets
+(Fig.~\ref{fig:matched}(b)) more is at stake, since TWAP leaves 1.0 to 2.3\bp, and the true generator captures most of
+it, but no fitted design beat TWAP on average.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/f08_matched_long.pdf}
+\caption{\textbf{Fitted simulators do not follow the mechanism, and a longer task does not change the conclusion.}
+(a) Mean regret over five levels of one mechanism, four fixed designs refitted at every level; dashed lines are
+always-TWAP. (b) Mean regret over six held-out markets under a 30-minute task with 60 decisions.}
+\label{fig:matched}
+\end{figure*}
+
+\subsection{Further Exploratory Checks}
+Restricting the choice to fixed schedules did not change the picture. A Bayesian shrinkage rule \cite{smith2006optimizer}
+placed almost no weight on the simulators and reduced to reusing the strategy that won in training; it beat TWAP in the
+drawn markets (0.73 against 2.10\bp) and lost in the well-specified markets (5.02 against 4.11), so it exploits a shared
+pattern of the synthetic families rather than repairing the simulators. A modern queue-reactive candidate was mid-ranked
+and worse than TWAP outside its own family. Rules tuned on one family and applied to another failed unless they always
+chose TWAP. As a positive control, the true generator run through the same pipeline with 30 decision runs did not meet a
+pre-stated accuracy criterion; its predictions were unbiased (standardised errors with mean $-0.05$ and standard
+deviation 0.87), so the failure reflected statistical power, which motivated the 100-run reruns.
+
+%=====================================================================================================================
 \section{Validation: When Can a Simulator Be Trusted?}
 \label{sec:validation}
 A second pre-registered study asked whether evidence available in real markets can tell when a simulator's advice is
-safe, and whether correcting its missing mechanisms helps. Rules and models were developed on 42 development markets
-(Table~\ref{tab:sets}), read once on 16 secondary test markets (Test~A), and confirmed on 48 markets drawn without any
-filter from fixed random streams (Test~B, 16 per family). The size of Test~B was set by a power calculation for a
-0.5\bp{} improvement; Test~B was analysed once, after a checksummed freeze of hypotheses, inference and code.
+safe, and whether correcting its missing mechanisms helps. Rules and models were developed on 42 development markets,
+read once on 16 secondary test markets (Test~A: the ten drawn and six held-out markets), and confirmed on 48 markets drawn
+without any filter from fixed random streams (Test~B, 16 per family). The size of Test~B was set by a power calculation
+for a 0.5\bp{} improvement with an assumed between-market standard deviation of 1.2\bp; Test~B was analysed once, after a
+checksummed freeze of hypotheses, inference and code.
 
 \subsection{Trust Rules}
 Candidate rules depart from TWAP only when the four fixed designs agree, when their advice is stable across fitted
 variants, when the predicted gain exceeds its uncertainty, or when a design reproduces the market's mechanism
 diagnostics: variance ratios of mid-price changes at 30, 120 and 600~s, the response to trades, and the depth response to
-one-sided flow. One rule, \emph{agreement}, was selected on the development markets and frozen: depart when at least 75\%
-of designs agree on a non-TWAP strategy and the average predicted gain exceeds 2\bp. As a positive control, the true
-generator failed its own diagnostic on 20\% to 47\% of samples, depending on the band width, so these diagnostics cannot
-separate good simulators from bad ones at this sample size.
+one-sided flow. Rule parameters were tuned on the development markets, and one rule, \emph{agreement}, was selected as
+the lowest-regret rule that departs from TWAP in at least a quarter of cases and frozen: depart when at least 75\% of
+designs agree on a non-TWAP strategy and the average predicted gain exceeds 2\bp. On the development markets no rule
+that departed from TWAP beat it. As a positive control, the true generator failed its own diagnostic on 20\% to 47\% of
+samples depending on the band width, so these diagnostics cannot separate good simulators from bad ones at this sample
+size. On Test~A the frozen rule's regret was 0.84\bp{} [$-0.01$, $+2.27$] above TWAP's.
 
 \subsection{Mechanism Distinguishability}
 In an 81-market grid crossing anchoring, trend following, withdrawal and replenishment at three levels, a cross-validated
-classifier separated pairs of markets from six episodes of observable features with median area under the curve 0.99;
-only 1.0\% of the 1,932 pairs that require different decisions were indistinguishable. This establishes \emph{mechanism
+logistic classifier separated pairs of markets from six episodes of observable features (Fig.~\ref{fig:ident}); only
+1.0\% of the 1,932 pairs that require different decisions were indistinguishable (area under the curve below 0.65), and
+24 episodes gave nearly the same result. Withdrawal was the hardest mechanism to see. This establishes \emph{mechanism
 distinguishability} within a family: markets with different decision-relevant mechanisms produce different observable
 statistics. It does not establish \emph{parameter identification} of any candidate model, which fails for the corrected
 model below, nor \emph{counterfactual identification}, that is, that the response to the trader's own orders is
 determined by passive data, which theory argues against \cite{naviglio2026metaorder,fujiwara2026decay}.
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/f10_identifiability.pdf}
+\caption{\textbf{Decision-relevant mechanisms are distinguishable in observable data.} Left: classifier AUC for every
+pair of 73 viable grid markets; the dashed line is the pre-stated equivalence threshold. Right: share of pairs differing
+in a single mechanism that are indistinguishable.}
+\label{fig:ident}
+\end{figure}
+
 \subsection{Mechanism Correction}
 A Hawkes candidate with fundamental anchoring and liquidity withdrawal added, its four extra parameters fitted by
-simulated moments to the six observable episodes, improved on the original design by 1.60\bp{} [$-3.22$, $-0.05$] and on
-compound Hawkes by 2.25\bp{} [$-3.81$, $-0.55$] across the 42 development markets, but remained 2.43\bp{} [1.18, 3.72]
-worse than TWAP. These development intervals are optimistic because 26 of the 42 markets are variants of two base
-markets. Refitting on four times more data did not help, and compound Hawkes was no better than the study's designs. In
-a recovery check the corrected model's extra parameters were not identified from six episodes: parameter settings with
-nearly identical observable features predicted TWAP costs of 67 and 32\bp{} (true cost 7.2\bp) and different best
-strategies.
+simulated moments to the six observable episodes, was compared with the original designs, the same designs refitted on
+24 episodes and compound Hawkes (Fig.~\ref{fig:dev}). Across the 42 development markets the corrected model improved on
+the original design by 1.60\bp{} [$-3.22$, $-0.05$] and on compound Hawkes by 2.25\bp{} [$-3.81$, $-0.55$], meeting the
+pre-stated development gate, but remained 2.43\bp{} [1.18, 3.72] worse than TWAP. These development intervals are
+optimistic because 26 of the 42 markets are variants of two base markets. Refitting on four times more data did not help,
+and compound Hawkes was no better than the study's designs. In a recovery check the corrected model's extra parameters
+were not identified from six episodes: parameter settings with nearly identical observable features predicted TWAP costs
+of 67 and 32\bp{} (true cost 7.2\bp) and different best strategies.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/f11_dev.pdf}
+\caption{\textbf{Development markets: correction helps relative to other fitted simulators but not relative to TWAP.}
+Mean regret with 95\% market-bootstrap intervals on the 16 core and all 42 development markets.}
+\label{fig:dev}
+\end{figure}
 
 \subsection{Confirmation on Untouched Markets}
 Fig.~\ref{fig:testb} and Table~\ref{tab:testb} report Test~B. No confirmatory hypothesis was supported. The frozen rule
 departed from TWAP in 15\% of cases, and its regret exceeded TWAP's by 1.00\bp; that excess is a descriptive two-sided
 result, since the pre-registered test was for improvement. The corrected model was better than both Hawkes baselines in
-every family, but not significantly after adjustment, and remained worse than TWAP.
+every family, but not significantly after adjustment, and remained worse than TWAP. A rule that uses no simulator and
+reuses the strategy that won on the development markets had the lowest regret, because the synthetic families share a
+winning strategy.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=\textwidth]{figures/fig3_testb.pdf}
+\includegraphics[width=\textwidth]{figures/f12_testb.pdf}
 \caption{\textbf{Test~B: 48 untouched markets.} Cross-fitted regret by market family with 95\% market-bootstrap
 intervals. Cross-fitted regret can fall below zero because the reference best strategy is estimated on separate runs.}
 \label{fig:testb}
@@ -370,48 +512,62 @@ H10.4 corrected beats compound Hawkes & $-1.34$ & [$-2.80$, $+0.12$] & 0.041 (0.
 \end{table}
 
 \subsection{A Learned Generator and a Direct Estimator}
-TRADES was trained on each of three development markets with four times the data of the six-episode candidates and
-scored on the same reduced choice among four schedules at 15\% size (20 runs per schedule). It recommended selling at
-once in every market, correctly only in the Hawkes-built market; its predicted gains over TWAP were off by 30 to 34\bp,
-the least accurate of any candidate. A gradient-boosted estimator mapping observable features directly to strategy cost
+TRADES was trained on each of three development markets with four times the data of the six-episode candidates (three
+GPU hours per model; best validation losses 1.23, 1.12 and 1.16) and scored on the same reduced choice among four
+schedules at 15\% size, with 20 runs per schedule (Fig.~\ref{fig:trades}). It recommended selling at once in every
+market, correctly only in the Hawkes-built market; its predicted gains over TWAP were off by 30 to 34\bp, the least
+accurate of any candidate. A gradient-boosted estimator mapping observable features directly to strategy cost
 differences, evaluated by leaving one market family out, did not beat TWAP on any family with headroom and was worse than
 TWAP on the held-out queue-reactive family (0.50\bp{} [0.09, 1.19]). Both analyses are descriptive.
 
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/f13_trades.pdf}
+\caption{\textbf{A learned generator does not repair the problem.} (a) Regret of each design on the reduced choice among
+four schedules at 15\% size in three development markets (bars at zero are not visible). (b) Mean absolute error in the
+predicted gain of each schedule over TWAP.}
+\label{fig:trades}
+\end{figure*}
+
+%=====================================================================================================================
 \section{The Remaining Evidence: Own Executions}
 \label{sec:own}
 A trader's own past executions are the remaining evidence about a decision. We used the reference runs as past
 executions: for each strategy, $n$ executions drawn from runs 0--149 on separate days (unpaired), with regret evaluated on
-runs 150--299. Three decision makers were compared. \emph{Own data} chooses the strategy with the lowest average realised
-cost. \emph{Gated own data} departs from TWAP only if the best alternative's estimated saving exceeds two standard
-errors. The \emph{hybrid} places a Gaussian prior on each strategy's cost difference to TWAP, $d_\pi$, centred on the
-four-design ensemble's prediction $m_\pi$ with variance $\tau^2$, and updates it with the own estimate
-$\hat d_\pi=\bar x_\pi-\bar x_{\mathrm{TWAP}}$ of variance $v_\pi=(s_\pi^2+s_{\mathrm{TWAP}}^2)/n$:
+runs 150--299, and 200 random draws per budget. Three decision makers were compared. \emph{Own data} chooses the strategy
+with the lowest average realised cost. \emph{Gated own data} departs from TWAP only if the best alternative's estimated
+saving exceeds two standard errors. The \emph{hybrid} places a Gaussian prior on each strategy's cost difference to
+TWAP, $d_\pi$, centred on the four-design ensemble's prediction $m_\pi$ with variance $\tau^2$, and updates it with the
+own estimate $\hat d_\pi=\bar x_\pi-\bar x_{\mathrm{TWAP}}$ of variance $v_\pi=(s_\pi^2+s_{\mathrm{TWAP}}^2)/n$:
 \begin{equation}
 \mathrm{E}[d_\pi\mid\mathrm{data}]=\frac{m_\pi/\tau^2+\hat d_\pi/v_\pi}{1/\tau^2+1/v_\pi},
 \label{eq:posterior}
 \end{equation}
 choosing the strategy with the lowest posterior mean (zero for TWAP). The prior variance $\tau^2$ is the ensemble's mean
 squared error on the other development markets; it never uses the market being scored and was held at its development
-value on Test~A. Because it uses other markets' true costs, which a trader would not have, it favours the hybrid.
+value on Test~A. Because it uses other markets' true costs, which a trader would not have, it favours the hybrid. As a
+standard procedure that uses no simulator, successive halving spends a total budget of $N$ executions in rounds that
+discard the worse half of the strategies.
 
 Fig.~\ref{fig:own} shows the agent-mix markets. With up to 100 executions per strategy (1,200 in total), own data was not
 reliably below TWAP's regret: the difference at $n=100$ was $-0.09$\bp{} [$-0.98$, $+0.73$] on development markets and
 $+0.73$\bp{} [$-0.15$, $+1.64$] on Test~A, and own data reached TWAP's regret by $n=100$ in only 58\% and 6\% of market
-bootstrap resamples. The hybrid was worse than own data at every budget. Successive halving, a standard best-arm
-identification procedure without a simulator, reached 2.49\bp{} at 1,200 executions against TWAP's 2.88 on development
-markets but 4.20 against 3.04 on Test~A. Where the candidates were correctly specified, in the Hawkes-built markets, the
-same prior reached TWAP's regret with five executions per strategy against 20 to 50 for own data: a simulator prior helps
-exactly where the simulator's mechanisms are right.
+bootstrap resamples. Gated own data stayed at TWAP. The hybrid was worse than own data at every budget. Successive
+halving reached 2.49\bp{} at 1,200 executions against TWAP's 2.88 on development markets but 4.20 against 3.04 on Test~A.
+Where the candidates were correctly specified, in the Hawkes-built markets, the same prior reached TWAP's regret with five
+executions per strategy against 20 to 50 for own data: a simulator prior helps exactly where the simulator's mechanisms
+are right.
 
-\begin{figure}[t]
+\begin{figure*}[t]
 \centering
-\includegraphics[width=\linewidth]{figures/fig4_own.pdf}
+\includegraphics[width=\textwidth]{figures/f14_own.pdf}
 \caption{\textbf{Own executions are weak evidence and a misspecified simulator prior weakens them.} Mean regret in
-agent-mix markets against the number of own executions per strategy, with 95\% market-bootstrap bands; the grey band is
-always-TWAP.}
+agent-mix markets against the number of own executions per strategy, with 95\% market-bootstrap bands (grey band:
+always-TWAP), on development markets (a) and Test~A (b); (c) successive halving against the total number of executions.}
 \label{fig:own}
-\end{figure}
+\end{figure*}
 
+%=====================================================================================================================
 \section{Discussion}
 \label{sec:discussion}
 
@@ -438,19 +594,38 @@ where the policy goes \cite{dong2023local,dann2026policyaware}.
 \subsection{Practical Implications}
 A simulator's promised saving over trading evenly is not evidence on its own. A simulator should be trusted for execution
 only where its mechanisms are known to match the market's, which is also the only case in which it makes a desk's own
-execution data go further.
+execution data go further. Validation that is meant to support execution decisions should measure decisions: the
+regret of a simulator's recommendations in markets with known answers, not only its realism.
+
+\subsection{External Validity}
+Fig.~\ref{fig:nasdaq}(a) compares the persistence of the price response to trades in our synthetic families with Nasdaq.
+The synthetic families match Nasdaq on diffusion and short-horizon return dependence, but their response to trades is
+far more persistent (median $R(100)/R(1)$ of 9 to 17 by family, against 1.9) and their impact is close to linear in size
+(exponent about 1.0, against 0.33 to 0.43 measured with synthetic metaorders). A pre-specified screen drew 400 parameter
+sets from widened ranges of the latent-liquidity and agent-mix families and accepted those whose observable statistics
+fell within the empirical ranges (Fig.~\ref{fig:nasdaq}(b)); none did, so the planned sensitivity study was not run.
+Concave impact was reachable in about one draw in nine, a short-lived price response almost never, and never both
+together. Our conclusions are therefore restricted to markets with persistent impact.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/f09_nasdaq.pdf}
+\caption{\textbf{The synthetic families sit far from Nasdaq on the persistence of impact.} (a) $R(100)/R(1)$ by market
+family and on three Nasdaq stocks (bars are medians; grey: acceptance range). (b) The external-validity screen: 400
+draws from widened ranges; draws with a frozen price or undefined statistics are not shown.}
+\label{fig:nasdaq}
+\end{figure*}
 
 \subsection{Limitations}
 Real-data results cover three large US stocks, eight public sample days and sell orders, and real data cannot say which
-simulator is right. The synthetic markets are of our own design. Their price response to trades is far more persistent
-than Nasdaq's (the ratio of the response after 100 trades to that after one is 7 to 38 by family, against 1.9) and their
-impact is close to linear in size (exponent about 1.0, against 0.33 to 0.43). A pre-specified external-validity screen
-drew 400 parameter sets from widened ranges and accepted those whose observable statistics fell within the empirical
-ranges; none did, so the planned sensitivity study was not run and our conclusions are restricted to markets with
-persistent impact. Several comparisons rest on few markets; the TRADES comparison and the direct estimator are
-descriptive. Test~B used a reduced set of candidate designs and no rules based on probe trades; these and every other
-deviation were recorded before the data were read.
+simulator is right. The synthetic markets are of our own design and, as above, differ from Nasdaq in their response to
+trades. Several comparisons rest on few markets: the well-specified family has six, and the development intervals of the
+second study are optimistic because many development markets are variants of two base markets. The TRADES comparison and
+the direct estimator are descriptive. Test~B used a reduced set of candidate designs and no rules based on probe trades,
+and one ABIDES decision run of one Test~B market did not complete; these and every other deviation were recorded before
+the data were read (Table~\ref{tab:deviations}).
 
+%=====================================================================================================================
 \section{Conclusion}
 \label{sec:conclusion}
 Across real and synthetic markets, the realism of a limit order book simulator did not indicate whether its execution
@@ -459,11 +634,132 @@ checks, mechanism correction, a learned generator nor a trader's own executions 
 markets whose mechanisms the simulators lacked. The released benchmark measures simulators by the quality of the
 decisions they support rather than by how realistic they look.
 
+\appendix
+
+\section{Strategies, Candidates and Markets}
+\label{app:details}
+
+Table~\ref{tab:strategies} defines the twelve strategies; $n=20$ decisions, $k$ the current decision, $Q$ the parent
+quantity. Table~\ref{tab:candidates} lists the candidate designs and Table~\ref{tab:ranges} the parameter ranges of the
+market families.
+
+\begin{table}
+\caption{\textbf{Execution strategies}}
+\label{tab:strategies}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|p{58pt}|p{165pt}|}
+\hline
+Strategy & Rule \\
+\hline
+TWAP & schedule with weights $w_k\propto 1$ \\
+Sell at once & sell up to the visible five-level depth at each decision until done \\
+Front-loaded $b=2,4$ & schedule with $w_k\propto e^{-bk/n}$ \\
+Back-loaded $b=-2$ & schedule with $w_k\propto e^{2k/n}$ \\
+POV $1\times$, $2\times$ & sell a fixed fraction of the previous slice's market volume (rate $s/(1-s)$ and twice that, $s$ the size fraction) \\
+Liquidity-aware & deadline pace scaled by (median spread / current spread) $\times$ (current depth / mean depth), clipped to [0.25, 3] \\
+Signal momentum, reversal & deadline pace scaled by $1\pm\sigma$, $\sigma$ the mean of the previous slice's signed order-flow imbalance and return sign against the order, clipped to [0.25, 3] \\
+Risk-averse 0.5, 2 & sell the fraction $1-\sinh(\kappa(m-1))/\sinh(\kappa m)$ of the remainder, $m$ decisions left, $\kappa$ = risk aversion $\times$ realised volatility / spread \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}
+\caption{\textbf{Candidate simulator designs in the synthetic markets}}
+\label{tab:candidates}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|p{70pt}|p{153pt}|}
+\hline
+Design & Description \\
+\hline
+Hawkes (24) & six event types (limit, market, cancel by side), exponential kernels fitted by maximum likelihood; every combination of spread closing, gap filling and multi-timescale kernels (8 structures), each with market-order excitation scaled by 0.5, 1 or 2; stability cap 0.9 \\
+Hawkes caps (4) & plain and full structure with stability caps 0.8 and 0.95 \\
+ABIDES (1) & noise, value, market-maker and momentum agents; configuration chosen on an 18-point grid by simulated moments \\
+Queue-reactive & intensities depending on spread and ten-level depth imbalance (second study) \\
+Compound Hawkes & twelve event types by side and position, sizes with point masses at 100, 200 and 500 shares, in-spread intensity $\propto(s-1)^\beta$ \cite{jain2024compound} \\
+Recalibrated & two Hawkes designs refitted on 24 episodes \\
+Corrected Hawkes & full Hawkes design plus a latent random-walk value with market orders at rate $f|V-\mathrm{mid}|^p$ and withdrawal at rate proportional to recent signed flow; four parameters by simulated moments \\
+TRADES & diffusion generator trained on 24 episodes (addendum 11) \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}
+\caption{\textbf{Parameter ranges of the drawn market families (log-uniform unless stated)}}
+\label{tab:ranges}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|p{46pt}|p{177pt}|}
+\hline
+Family & Ranges \\
+\hline
+Queue-reactive & join 0.5--2.5; $q_0$ 800--4000; deep 0.25--1.0; cancel 0.3--0.9; market 0.08--0.18; $\theta$ 0.8--3.0 (uniform); initial depth 400--1500 \\
+Agent-mix & fundamentalist rate 0.03--0.30, power 1.2--2.2 (uniform); trend 0.02--0.12, boost 2--7 (uniform); regime switch 1/900--1/200 s$^{-1}$; withdrawal 1--5; limit rate 0.9--1.8; value volatility 0.10--0.30 \\
+Latent & relaxation $\tau$ 20--600 s; limit 0.8--2.5; market 0.06--0.20; run exponent 1.3--2.5 (uniform); placement 0.25--0.6 (uniform); drift 0.05--0.3 \\
+Grid & fundamentalist $\{0.025, 0.1, 0.4\}$; trend $\{0.0125, 0.05, 0.2\}$; withdrawal $\{0.5, 2, 6\}$; limit $\{0.7, 1.4, 2.8\}$ \\
+Widened screen & latent $\tau$ 2--600 s, limit 0.8--5, run exponent 1.1--2.5, placement 0.1--0.6, drift 0.02--0.3; agent-mix fundamentalist 0.005--0.3, trend 0.002--0.12, withdrawal 0.1--5, limit 0.9--4, value volatility 0.02--0.3 \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Pre-Registration, Audit and Deviations}
+\label{app:prereg}
+
+Table~\ref{tab:timeline} lists the pre-registered documents. Every file was checksummed before the results it governs
+existed; the checksums and dates are in the repository.
+
+\begin{table}
+\caption{\textbf{Pre-registration timeline (2026)}}
+\label{tab:timeline}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|p{34pt}|p{189pt}|}
+\hline
+Date & Document \\
+\hline
+31 Oct & Confirmatory replication on CSCO and MSFT (H1--H5); Goal 2 design \\
+1 Nov & Measures design: realism and counterfactual measures \\
+2 Nov & Addenda 1--3: ABIDES rollouts, validation against the reference tool, three-level bootstrap, designed markets, stability rule \\
+3 Nov & Addenda 4--5: ten drawn markets and tests C1--C4; decision rules, validation profile, well-specified markets \\
+5 Nov & Addenda 6--7: positive control, mechanism ablation, out-of-family rules; 100-run reruns \\
+6 Nov & Addendum 8: decomposition, decision-aware measure, held-out family, matched mechanisms, 30-minute task \\
+7 Nov & Addendum 9: one mechanism removed; regret against budget \\
+12 Nov & Addendum 10 and amendment 1: trust rules, identifiability, mechanism correction, Test~B \\
+14 Nov & Addendum 11: TRADES robustness comparison \\
+15 Nov & Test~B freeze: hypotheses, inference, code checksums, deviations \\
+16--17 Nov & Exploratory direct estimator and own-execution study (gates fixed before running); external-validity screen \\
+\hline
+\end{tabular}
+\end{table}
+
+A statistical audit re-analysed Test~B: cross-fitted and full-truth estimates of every hypothesis (H10.1 $+1.00$ and
+$+0.81$\bp; H10.2 $+1.75$ and $+1.45$; H10.3 $-0.82$ and $-0.72$; H10.4 $-1.34$ and $-0.94$); the truth's sampling noise
+added a standard error of 0.14 to 0.23\bp{} to the 0.32 to 0.71\bp{} from markets and decision runs; and Holm's procedure
+was implemented as pre-registered. No conclusion changed. Table~\ref{tab:deviations} lists the main deviations and
+corrected errors.
+
+\begin{table}
+\caption{\textbf{Main deviations and corrected errors}}
+\label{tab:deviations}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|p{100pt}|p{123pt}|}
+\hline
+Item & Effect and handling \\
+\hline
+Goal 1 base versions ran 60 runs instead of 20 & tests use the pre-registered 20 \\
+Two code paths broke exact ties differently & one rule everywhere; one cell changed \\
+Corrected model first fitted on scale-free features only & markets 3.5 times too volatile; volatility and spread added during development \\
+Test~B design set reduced (compute) & no share-of-gain figure; no recalibrated arm on Test~B \\
+One Test~B ABIDES run did not complete & 99 of 100 runs used for that design and market \\
+One Test~B queue-reactive fit produced no trades & design treated as unavailable in that market (recorded before the rerun) \\
+Opportunity-rich Test~B family and probe-trade rules & not run (secondary) \\
+\hline
+\end{tabular}
+\end{table}
+
 \section*{Data and Code Availability}
 The Nasdaq TotalView-ITCH sample files are publicly available from Nasdaq (\url{https://emi.nasdaq.com/ITCH/}) and are
 not redistributed. The code, the synthetic reference markets, the pre-registrations with their SHA-256 checksums and the
 summary results will be released at REPOSITORY-URL, the code under the MIT licence and the data under the Creative
-Commons Attribution 4.0 licence. Raw simulation outputs can be regenerated from their seeds.
+Commons Attribution 4.0 licence. Raw simulation outputs can be regenerated from their seeds; every figure is produced by
+a script from the released result files.
 
 \section*{Acknowledgment}
 The author used Claude Code (Anthropic; Claude Opus models) throughout this work: to write and run the experiment and
