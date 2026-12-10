@@ -1,0 +1,9 @@
+,count
+sample stocks,500
+stocks with no TAQ link (dropped),18
+linked stocks,482
+trading days,249
+stock-days of linked stocks,120018
+stock-days with a file,119196
+stock-days without a link,822
+stock-days with a permanent pull failure,0

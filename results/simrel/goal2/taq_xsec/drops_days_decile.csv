@@ -1,0 +1,46 @@
+variant,reason,decile,stock_days
+C-filtered,fewer than 50 trades,1,7657
+C-filtered,fewer than 50 trades,2,1545
+C-filtered,fewer than 50 trades,3,626
+C-filtered,fewer than 50 trades,4,349
+C-filtered,fewer than 50 trades,5,200
+C-filtered,fewer than 50 trades,8,4
+C-filtered,fewer than 50 trades,10,10
+C-filtered,invalid NBBO at more than 5% of grid points,1,17
+C-filtered,invalid NBBO at more than 5% of grid points,2,19
+C-filtered,invalid NBBO at more than 5% of grid points,3,101
+C-filtered,invalid NBBO at more than 5% of grid points,4,5
+C-filtered,invalid NBBO at more than 5% of grid points,5,8
+C-filtered,invalid NBBO at more than 5% of grid points,7,2
+C-filtered,invalid NBBO at more than 5% of grid points,8,354
+C-filtered,invalid NBBO at more than 5% of grid points,9,73
+C-filtered,invalid NBBO at more than 5% of grid points,10,241
+C-filtered,no link,1,349
+C-filtered,no link,2,150
+C-filtered,no link,3,178
+C-filtered,no link,4,34
+C-filtered,no link,5,49
+C-filtered,no link,6,62
+D,fewer than 50 trades,1,9435
+D,fewer than 50 trades,2,3445
+D,fewer than 50 trades,3,1909
+D,fewer than 50 trades,4,883
+D,fewer than 50 trades,5,295
+D,fewer than 50 trades,6,18
+D,fewer than 50 trades,8,175
+D,fewer than 50 trades,10,249
+D,invalid NBBO at more than 5% of grid points,1,7
+D,invalid NBBO at more than 5% of grid points,2,10
+D,invalid NBBO at more than 5% of grid points,3,50
+D,invalid NBBO at more than 5% of grid points,4,5
+D,invalid NBBO at more than 5% of grid points,5,7
+D,invalid NBBO at more than 5% of grid points,7,2
+D,invalid NBBO at more than 5% of grid points,8,183
+D,invalid NBBO at more than 5% of grid points,9,73
+D,invalid NBBO at more than 5% of grid points,10,2
+D,no link,1,349
+D,no link,2,150
+D,no link,3,178
+D,no link,4,34
+D,no link,5,49
+D,no link,6,62

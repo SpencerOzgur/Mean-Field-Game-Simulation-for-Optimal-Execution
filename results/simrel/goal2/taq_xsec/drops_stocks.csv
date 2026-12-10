@@ -1,0 +1,5 @@
+variant,reason,stocks
+C-filtered,fewer than 100 valid days,43
+C-filtered,no TAQ link in 2019,18
+D,fewer than 100 valid days,64
+D,no TAQ link in 2019,18

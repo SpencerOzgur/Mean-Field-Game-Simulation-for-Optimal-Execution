@@ -1,0 +1,109 @@
+variant,comparison,family,statistic,family_value,n_stocks,share_stocks_below_family
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",agent-mix,C1_30sw,0.3373982006566324,439,0.9316628701594533
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",agent-mix,C2_30sw,0.19710734463276836,439,0.7995444191343963
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",agent-mix,C5_30sw,0.03847209264036002,439,0.5353075170842825
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",agent-mix,C10_30sw,-0.014752281060799864,439,0.0
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",agent-mix,R1_30sw,0.4690141952734851,439,0.15261958997722094
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",agent-mix,R2_30sw,0.7923552861058052,439,0.3348519362186788
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",agent-mix,R5_30sw,1.0390543169235373,439,0.4031890660592255
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",agent-mix,R10_30sw,0.9992525041112273,439,0.37813211845102507
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",agent-mix,R10_R1_30sw,2.1305378689627017,439,0.9134396355353075
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),agent-mix,C1_30s,0.3414247377409124,439,0.9362186788154897
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),agent-mix,C2_30s,0.21855365282739928,439,0.8109339407744874
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),agent-mix,C5_30s,0.04669112995065165,439,0.6082004555808656
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),agent-mix,C10_30s,0.0037921628634156076,439,0.0
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),agent-mix,R1_30s,0.3876795332136445,439,0.11161731207289294
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),agent-mix,R2_30s,0.6797724184782609,439,0.2733485193621868
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),agent-mix,R5_30s,0.9599790588098424,439,0.3735763097949886
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),agent-mix,R10_30s,0.9763791526973483,439,0.36446469248291574
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),agent-mix,R10_R1_30s,2.518521276074897,439,0.9658314350797267
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",latent,C1_30sw,0.6668239735724398,439,1.0
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",latent,C2_30sw,0.5590850064928579,439,0.9977220956719818
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",latent,C5_30sw,0.4460344409410623,439,0.9863325740318907
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",latent,C10_30sw,0.3352229780801209,439,0.9202733485193622
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",latent,R1_30sw,0.08024800708591674,439,0.002277904328018223
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",latent,R2_30sw,0.11061243571762505,439,0.002277904328018223
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",latent,R5_30sw,0.21039048473967684,439,0.004555808656036446
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",latent,R10_30sw,0.3105449041372351,439,0.018223234624145785
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",latent,R10_R1_30sw,3.8698145338955676,439,0.9954441913439636
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),latent,C1_30s,0.6668239735724398,439,1.0
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),latent,C2_30s,0.5616725402419278,439,0.9977220956719818
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),latent,C5_30s,0.4491276220348951,439,0.9863325740318907
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),latent,C10_30s,0.3506547066707908,439,0.9339407744874715
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),latent,R1_30s,0.08024800708591674,439,0.002277904328018223
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),latent,R2_30s,0.10994460328806291,439,0.002277904328018223
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),latent,R5_30s,0.2184947223497017,439,0.004555808656036446
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),latent,R10_30s,0.384966817351159,439,0.04555808656036447
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),latent,R10_R1_30s,4.797213430347224,439,1.0
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",queue-reactive,C1_30sw,0.1509397024275646,439,0.715261958997722
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",queue-reactive,C2_30sw,0.0525116519937856,439,0.3917995444191344
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",queue-reactive,C5_30sw,0.0037669512807634357,439,0.0
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",queue-reactive,C10_30sw,0.010176125244618396,439,0.0
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",queue-reactive,R1_30sw,0.19464027476500362,439,0.009111617312072893
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",queue-reactive,R2_30sw,0.2832378223495702,439,0.02050113895216401
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",queue-reactive,R5_30sw,0.33610124842515177,439,0.022779043280182234
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",queue-reactive,R10_30sw,0.35441404233350543,439,0.029612756264236904
+C-filtered,"primary: within-window pairs, both sides (addendum 2)",queue-reactive,R10_R1_30sw,1.8208669442200622,439,0.8792710706150342
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),queue-reactive,C1_30s,0.1506629168340699,439,0.7175398633257403
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),queue-reactive,C2_30s,0.052844705405952624,439,0.3917995444191344
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),queue-reactive,C5_30s,0.006461025427261359,439,0.0
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),queue-reactive,C10_30s,0.021803440341842884,439,0.0387243735763098
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),queue-reactive,R1_30s,0.18641631896152064,439,0.00683371298405467
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),queue-reactive,R2_30s,0.26775189447095143,439,0.018223234624145785
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),queue-reactive,R5_30s,0.32134961068922424,439,0.02050113895216401
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),queue-reactive,R10_30s,0.3041377227423739,439,0.018223234624145785
+C-filtered,sensitivity: all pairs in the day vs complete episodes (addendum 1),queue-reactive,R10_R1_30s,1.6314973090159175,439,0.8405466970387244
+D,"primary: within-window pairs, both sides (addendum 2)",agent-mix,C1_30sw,0.3373982006566324,418,0.9186602870813397
+D,"primary: within-window pairs, both sides (addendum 2)",agent-mix,C2_30sw,0.19710734463276836,418,0.8492822966507177
+D,"primary: within-window pairs, both sides (addendum 2)",agent-mix,C5_30sw,0.03847209264036002,418,0.6028708133971292
+D,"primary: within-window pairs, both sides (addendum 2)",agent-mix,C10_30sw,-0.014752281060799864,418,0.0
+D,"primary: within-window pairs, both sides (addendum 2)",agent-mix,R1_30sw,0.4690141952734851,418,0.21770334928229665
+D,"primary: within-window pairs, both sides (addendum 2)",agent-mix,R2_30sw,0.7923552861058052,418,0.3349282296650718
+D,"primary: within-window pairs, both sides (addendum 2)",agent-mix,R5_30sw,1.0390543169235373,418,0.4043062200956938
+D,"primary: within-window pairs, both sides (addendum 2)",agent-mix,R10_30sw,0.9992525041112273,418,0.3923444976076555
+D,"primary: within-window pairs, both sides (addendum 2)",agent-mix,R10_R1_30sw,2.1305378689627017,418,0.9641148325358851
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),agent-mix,C1_30s,0.3414247377409124,418,0.9210526315789473
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),agent-mix,C2_30s,0.21855365282739928,418,0.8660287081339713
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),agent-mix,C5_30s,0.04669112995065165,418,0.6770334928229665
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),agent-mix,C10_30s,0.0037921628634156076,418,0.0
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),agent-mix,R1_30s,0.3876795332136445,418,0.17464114832535885
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),agent-mix,R2_30s,0.6797724184782609,418,0.284688995215311
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),agent-mix,R5_30s,0.9599790588098424,418,0.39473684210526316
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),agent-mix,R10_30s,0.9763791526973483,418,0.38516746411483255
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),agent-mix,R10_R1_30s,2.518521276074897,418,0.9856459330143541
+D,"primary: within-window pairs, both sides (addendum 2)",latent,C1_30sw,0.6668239735724398,418,1.0
+D,"primary: within-window pairs, both sides (addendum 2)",latent,C2_30sw,0.5590850064928579,418,0.992822966507177
+D,"primary: within-window pairs, both sides (addendum 2)",latent,C5_30sw,0.4460344409410623,418,0.992822966507177
+D,"primary: within-window pairs, both sides (addendum 2)",latent,C10_30sw,0.3352229780801209,418,0.9521531100478469
+D,"primary: within-window pairs, both sides (addendum 2)",latent,R1_30sw,0.08024800708591674,418,0.01674641148325359
+D,"primary: within-window pairs, both sides (addendum 2)",latent,R2_30sw,0.11061243571762505,418,0.019138755980861243
+D,"primary: within-window pairs, both sides (addendum 2)",latent,R5_30sw,0.21039048473967684,418,0.045454545454545456
+D,"primary: within-window pairs, both sides (addendum 2)",latent,R10_30sw,0.3105449041372351,418,0.09808612440191387
+D,"primary: within-window pairs, both sides (addendum 2)",latent,R10_R1_30sw,3.8698145338955676,418,1.0
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),latent,C1_30s,0.6668239735724398,418,1.0
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),latent,C2_30s,0.5616725402419278,418,0.992822966507177
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),latent,C5_30s,0.4491276220348951,418,0.992822966507177
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),latent,C10_30s,0.3506547066707908,418,0.9569377990430622
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),latent,R1_30s,0.08024800708591674,418,0.01674641148325359
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),latent,R2_30s,0.10994460328806291,418,0.0215311004784689
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),latent,R5_30s,0.2184947223497017,418,0.04784688995215311
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),latent,R10_30s,0.384966817351159,418,0.14832535885167464
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),latent,R10_R1_30s,4.797213430347224,418,1.0
+D,"primary: within-window pairs, both sides (addendum 2)",queue-reactive,C1_30sw,0.1509397024275646,418,0.7177033492822966
+D,"primary: within-window pairs, both sides (addendum 2)",queue-reactive,C2_30sw,0.0525116519937856,418,0.45933014354066987
+D,"primary: within-window pairs, both sides (addendum 2)",queue-reactive,C5_30sw,0.0037669512807634357,418,0.004784688995215311
+D,"primary: within-window pairs, both sides (addendum 2)",queue-reactive,C10_30sw,0.010176125244618396,418,0.009569377990430622
+D,"primary: within-window pairs, both sides (addendum 2)",queue-reactive,R1_30sw,0.19464027476500362,418,0.045454545454545456
+D,"primary: within-window pairs, both sides (addendum 2)",queue-reactive,R2_30sw,0.2832378223495702,418,0.0861244019138756
+D,"primary: within-window pairs, both sides (addendum 2)",queue-reactive,R5_30sw,0.33610124842515177,418,0.1076555023923445
+D,"primary: within-window pairs, both sides (addendum 2)",queue-reactive,R10_30sw,0.35441404233350543,418,0.12679425837320574
+D,"primary: within-window pairs, both sides (addendum 2)",queue-reactive,R10_R1_30sw,1.8208669442200622,418,0.9282296650717703
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),queue-reactive,C1_30s,0.1506629168340699,418,0.715311004784689
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),queue-reactive,C2_30s,0.052844705405952624,418,0.45215311004784686
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),queue-reactive,C5_30s,0.006461025427261359,418,0.009569377990430622
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),queue-reactive,C10_30s,0.021803440341842884,418,0.09090909090909091
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),queue-reactive,R1_30s,0.18641631896152064,418,0.0430622009569378
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),queue-reactive,R2_30s,0.26775189447095143,418,0.07416267942583732
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),queue-reactive,R5_30s,0.32134961068922424,418,0.10287081339712918
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),queue-reactive,R10_30s,0.3041377227423739,418,0.09808612440191387
+D,sensitivity: all pairs in the day vs complete episodes (addendum 1),queue-reactive,R10_R1_30s,1.6314973090159175,418,0.8875598086124402
