@@ -23,6 +23,7 @@ import multiprocessing as mp
 import os
 import signal
 import sys
+import threading
 import time
 import traceback
 from pathlib import Path
@@ -36,7 +37,6 @@ DAYS_DIR = OUT / "days"
 SEED, SEED_PILOT = 20261129, 7
 N_PER_DECILE, N_DECILES = 50, 10
 HALF_DAYS = {"2019-07-03", "2019-11-29", "2019-12-24"}
-RETRY_WAIT_S = (30, 120)
 USER = "sozgur"
 
 T0, T1 = (9 * 3600 + 45 * 60) * 10**9, (15 * 3600 + 45 * 60) * 10**9
@@ -92,23 +92,47 @@ select g.seq::int as i, g.qb::float8 as qb, g.qa::float8 as qa, (coalesce(g.okin
  order by 1
 """
 INT_COLS = [f"{m}_{v}" for v in "cfd" for m in ("n", "sh", "vs", "sv")]
+EXPECTED_COLS = ["i", "qb", "qa", "bad"] + INT_COLS + [f"dv_{v}" for v in "cfd"]
+N_GRID = 4321
 BIN_COLS = ", ".join(f"b.{c}" for c in INT_COLS + [f"dv_{v}" for v in "cfd"])
+
+
+def _num(col: pd.Series) -> pd.Series:
+    """NULL-safe cast: raw_sql's numpy_nullable backend types an all-NULL column as a string array (no trades or no
+    valid quote all day), on which fillna(0) raises; go through object and to_numeric instead."""
+    return pd.to_numeric(col.astype(object), errors="raise")
 
 
 def query(db, sym_root: str, sym_suffix, day: str) -> pd.DataFrame:
     suf = "sym_suffix is null" if sym_suffix is None or pd.isna(sym_suffix) or sym_suffix == "" else "sym_suffix = %(x)s"
     df = db.raw_sql(SQL.format(d=day.replace("-", ""), suf=suf, cols=BIN_COLS), params={"s": sym_root, "x": sym_suffix})
+    df["i"] = _num(df["i"]).astype(np.int64)
+    for c in ("qb", "qa"):
+        df[c] = _num(df[c]).astype(float)  # NaN where no valid quote yet
     for c in INT_COLS:
-        df[c] = df[c].fillna(0).astype(np.int64)
+        df[c] = _num(df[c]).fillna(0).astype(np.int64)
     for v in "cfd":
-        df[f"dv_{v}"] = df[f"dv_{v}"].fillna(0.0).astype(float)
-    df["bad"] = df["bad"].astype(bool)
-    return df
+        df[f"dv_{v}"] = _num(df[f"dv_{v}"]).fillna(0.0).astype(float)
+    df["bad"] = df["bad"].astype("boolean").fillna(True).astype(bool)
+    return df[EXPECTED_COLS]
+
+
+STATEMENT_TIMEOUT_S = 1800  # the slowest pilot query took 19 s; a dead socket otherwise blocks for an hour (run 2)
 
 
 def connect():
+    """wrds.Connection(wrds_username='sozgur') without the library's interactive fallback: its first attempt is made
+    with raise_err=True, so a failure raises the real error (network, authentication) instead of prompting for a
+    username on stdin (the EOFError of run 2). TCP keepalives and a statement timeout bound a dead connection."""
+    import sqlalchemy as sa
     import wrds
-    return wrds.Connection(wrds_username=USER)
+    import wrds.sql
+    args = dict(wrds.sql.WRDS_CONNECT_ARGS)
+    args.update(connect_timeout=30, keepalives=1, keepalives_idle=30, keepalives_interval=10, keepalives_count=6)
+    db = wrds.Connection(wrds_username=USER, autoconnect=False, wrds_connect_args=args)
+    db._Connection__make_sa_engine_conn(raise_err=True)
+    db.connection.execute(sa.text(f"set statement_timeout = '{STATEMENT_TIMEOUT_S}s'"))
+    return db
 
 
 # ---------------------------------------------------------------- universe
@@ -192,125 +216,347 @@ def tasks(kind: str) -> pd.DataFrame:
 
 
 # ---------------------------------------------------------------- workers
+# Robust pull (2026-12-10, after run 2): reconnect with backoff, error classes, permanent-failure record, heartbeat,
+# completion marker. Retry policy differs from plan section 9 ("retried twice"); reported as a deviation.
+BACKOFF_S = (5, 15, 60, 300)
+MAX_RETRIES = 4  # per stock-day and run: one attempt and up to four retries
+MAX_TRANSIENT_TOTAL = 15  # query-level transient failures of one stock-day, over all runs, before it counts as permanent
+HEARTBEAT_S = 60
+FAILED_PERMANENT = OUT / "failed_permanent.csv"
+TRANSIENT_LOG = OUT / "transient_failures.csv"
+PULL_COMPLETE = OUT / "PULL_COMPLETE"
+ALERT = OUT / "ALERT.md"
+PERM_COLS = ["permno", "day", "sym_root", "sym_suffix", "reason", "error", "time"]
+AUTH_PAT = ("password authentication failed", "no password supplied", "fe_sendauth", "authentication failed",
+            "permission denied", "pg_hba.conf", "role \"", "account is locked",
+            "account locked", "not authorized", "duo", "too many authentication")
+TRANSIENT_PAT = ("timeout", "timed out", "server closed", "connection", "ssl", "could not receive", "could not send",
+                 "could not connect", "could not translate host", "network", "terminating", "busy", "too many",
+                 "reserved", "temporarily", "canceling statement", "broken pipe", "reset by peer", "eof")
+TRANSIENT_TYPES = ("OperationalError", "InterfaceError", "DisconnectionError", "TimeoutError", "ConnectionError",
+                   "BrokenPipeError", "ConnectionResetError", "OSError", "EOFError", "AdminShutdown", "QueryCanceled")
+
+
+def _msg(e: BaseException) -> str:
+    return f"{type(e).__name__}: {str(e)[:300]}".replace("\n", " ")
+
+
+def classify(e: BaseException) -> str:
+    """'auth' (stop everything), 'permanent' (table or symbol missing: record, never retry), 'transient' (network,
+    timeout, server busy: retry) or 'processing' (a Python-level error on the returned data)."""
+    m = f"{type(e).__name__}: {e}".lower()
+    if any(p in m for p in AUTH_PAT):
+        return "auth"
+    if "does not exist" in m or "undefinedtable" in m or "no such table" in m:
+        return "permanent"
+    names = {c.__name__ for c in type(e).__mro__} | {type(getattr(e, "orig", None)).__name__}
+    if names & set(TRANSIENT_TYPES) or any(p in m for p in TRANSIENT_PAT):
+        return "transient"
+    return "processing"
+
+
 def _path(d: Path, permno: int, day: str) -> Path:
     return d / f"{permno}_{day.replace('-', '')}.parquet"
 
 
-def _worker(wid: int, q_in, q_out, out_dir: str) -> None:
+def valid_file(p: Path) -> bool:
+    """A completed stock-day: opens, has the expected columns in order and all 4,321 grid rows."""
+    import pyarrow.parquet as pq
+    try:
+        pf = pq.ParquetFile(p)
+        return pf.metadata.num_rows == N_GRID and pf.schema_arrow.names == EXPECTED_COLS
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def write_atomic(df: pd.DataFrame, p: Path) -> None:
+    tmp = p.with_name(p.name + ".tmp")
+    df.to_parquet(tmp, index=False)
+    os.replace(tmp, p)
+
+
+def _worker(wid: int, q_in, q_out, out_dir: str, active) -> None:
+    import queue as _queue
     out_dir = Path(out_dir)
+    parent = os.getppid()
     db = None
+
+    def drop():
+        nonlocal db
+        try:
+            if db is not None:
+                db.close()
+        except Exception:  # noqa: BLE001
+            pass
+        db = None
+        active[wid] = 0
+
+    def ensure() -> bool:
+        """Connect, backing off 5, 15, 60, 300, 300 ... s on transient failures; False on an auth error or orphaning.
+        Connection failures are not charged to the stock-day."""
+        nonlocal db
+        k = 0
+        while db is None:
+            try:
+                db = connect()
+                active[wid] = 1
+            except Exception as e:  # noqa: BLE001
+                kind = classify(e)
+                if kind == "auth":
+                    q_out.put({"kind": "auth", "worker": wid, "error": _msg(e)})
+                    return False
+                q_out.put({"kind": "conn_error", "worker": wid, "error": _msg(e)})
+                time.sleep(BACKOFF_S[min(k, len(BACKOFF_S) - 1)])
+                k += 1
+                if os.getppid() != parent:
+                    return False
+        return True
+
     while True:
-        job = q_in.get()
+        try:
+            job = q_in.get(timeout=30)
+        except _queue.Empty:
+            if os.getppid() != parent:  # the main process died: do not hold a WRDS connection
+                break
+            continue
         if job is None:
             break
         permno, day, root, suf = job
-        err, n_err = "", 0
-        for attempt in range(len(RETRY_WAIT_S) + 1):
+        base = {"permno": permno, "day": day, "sym_root": root, "sym_suffix": suf, "worker": wid}
+        errs, n_trans, n_proc, result = [], 0, 0, None
+        for attempt in range(MAX_RETRIES + 1):
+            if not ensure():
+                drop()
+                return
+            t0 = time.time()
             try:
-                if db is None:
-                    db = connect()
-                t0 = time.time()
                 df = query(db, root, suf, day)
+                if len(df) != N_GRID:
+                    raise ValueError(f"{len(df)} grid rows, expected {N_GRID}")
                 dt = time.time() - t0
-                p = _path(out_dir, permno, day)
-                tmp = p.with_name(p.name + ".tmp")
-                df.to_parquet(tmp, index=False)
-                os.replace(tmp, p)
-                q_out.put({"permno": permno, "day": day, "ok": True, "seconds": round(dt, 3), "rows": len(df), "errors": n_err,
-                           "trades_c": int(df["n_c"].sum()), "trades_f": int(df["n_f"].sum()), "trades_d": int(df["n_d"].sum()),
-                           "bad_share": float(df["bad"].mean()), "worker": wid, "error": err})
+                write_atomic(df, _path(out_dir, permno, day))
+                result = {**base, "kind": "ok", "seconds": round(dt, 3), "rows": len(df), "errors": len(errs),
+                          "trades_c": int(df["n_c"].sum()), "trades_f": int(df["n_f"].sum()),
+                          "trades_d": int(df["n_d"].sum()), "bad_share": float(df["bad"].mean()),
+                          "error": errs[-1] if errs else ""}
                 break
             except Exception as e:  # noqa: BLE001
-                n_err += 1
-                err = f"{type(e).__name__}: {str(e)[:300]}".replace("\n", " ")
-                try:
-                    if db is not None:
-                        db.close()
-                except Exception:  # noqa: BLE001
-                    pass
-                db = None
-                if attempt < len(RETRY_WAIT_S):
-                    time.sleep(RETRY_WAIT_S[attempt])
-        else:
-            q_out.put({"permno": permno, "day": day, "ok": False, "seconds": np.nan, "rows": 0, "errors": n_err,
-                       "trades_c": 0, "trades_f": 0, "trades_d": 0, "bad_share": np.nan, "worker": wid, "error": err})
-    if db is not None:
-        db.close()
+                kind, msg = classify(e), _msg(e)
+                errs.append(msg)
+                if kind == "auth":
+                    q_out.put({"kind": "auth", "worker": wid, "error": msg})
+                    drop()
+                    return
+                if kind == "permanent":
+                    result = {**base, "kind": "permanent", "reason": "table or symbol missing for that date", "error": msg}
+                    break
+                if kind == "processing":
+                    n_proc += 1
+                    if n_proc >= 2:  # deterministic: the same data fails twice
+                        result = {**base, "kind": "permanent", "reason": "processing error on the returned data",
+                                  "error": msg}
+                        break
+                else:
+                    n_trans += 1
+                drop()  # reconnect after any failed query
+                if attempt < MAX_RETRIES:
+                    time.sleep(BACKOFF_S[attempt])
+        if result is None:
+            result = {**base, "kind": "transient", "n_transient": n_trans, "errors": len(errs), "error": errs[-1]}
+        q_out.put(result)
+    drop()
 
 
 LOG_COLS = ["permno", "day", "ok", "seconds", "rows", "errors", "trades_c", "trades_f", "trades_d", "bad_share", "worker", "error"]
 
 
-def run_jobs(jobs: pd.DataFrame, out_dir: Path, workers: int, log_csv: Path, progress=None, label: str = "") -> pd.DataFrame:
-    """Pull every job not yet on disk with `workers` connections; one CSV row per finished job."""
-    out_dir.mkdir(parents=True, exist_ok=True)
-    total = len(jobs)
-    todo = [(int(r.permno), r.day, r.sym_root, None if pd.isna(r.sym_suffix) else r.sym_suffix) for r in jobs.itertuples()
-            if not _path(out_dir, int(r.permno), r.day).exists()]
-    on_disk = total - len(todo)
-    ctx = mp.get_context("spawn")
-    q_in, q_out = ctx.Queue(), ctx.Queue()
-    for j in todo:
-        q_in.put(j)
-    for _ in range(workers):
-        q_in.put(None)
-    procs = [ctx.Process(target=_worker, args=(w, q_in, q_out, str(out_dir)), daemon=True) for w in range(workers)]
-    for p in procs:
-        p.start()
+def _append_csv(path: Path, cols: list, row: dict) -> None:
+    new = not path.exists()
+    with open(path, "a", newline="") as fh:
+        w = csv.DictWriter(fh, cols, extrasaction="ignore")
+        if new:
+            w.writeheader()
+        w.writerow(row)
 
-    def stop(signum, frame):  # kill / Ctrl-C: stop the workers too; finished files are complete (atomic rename)
-        for p in procs:
-            p.terminate()
-        print(f"stopped by signal {signum}", flush=True)
+
+def read_permanent() -> set:
+    if not FAILED_PERMANENT.exists():
+        return set()
+    f = pd.read_csv(FAILED_PERMANENT)
+    return set(zip(f["permno"].astype(int), f["day"].astype(str)))
+
+
+def scan(jobs: pd.DataFrame, out_dir: Path, permanent: set, quarantine: bool = True):
+    """Completed (valid file), permanent failures and to-do jobs. An invalid final file is renamed *.corrupt (kept)."""
+    done, perm, todo = [], [], []
+    for r in jobs.itertuples():
+        key = (int(r.permno), r.day)
+        p = _path(out_dir, *key)
+        if p.exists():
+            if valid_file(p):
+                done.append(key)
+                continue
+            if quarantine:
+                os.replace(p, p.with_name(p.name + f".corrupt{int(time.time())}"))
+        if key in permanent:
+            perm.append(key)
+        else:
+            todo.append((key[0], key[1], r.sym_root, None if pd.isna(r.sym_suffix) else r.sym_suffix))
+    return done, perm, todo
+
+
+def write_alert(text: str) -> None:
+    with open(ALERT, "a") as fh:
+        fh.write(f"\n## {time.strftime('%Y-%m-%d %H:%M:%S')}\n\n{text}\n")
+
+
+def run_jobs(jobs: pd.DataFrame, out_dir: Path, workers: int, log_csv: Path, progress=None, label: str = "",
+             marker: bool = False) -> int:
+    """Pull every job that is neither completed nor a permanent failure. Returns 0 when nothing is left, 3 when
+    stock-days remain (transient failures; a rerun resumes), 2 on an authentication error (ALERT.md written)."""
+    import collections
+    workers = min(int(workers), 3)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for t in out_dir.glob("*.parquet.tmp"):  # partial files of a killed run
+        t.unlink()
+    trans_count = collections.Counter()
+    if TRANSIENT_LOG.exists():
+        tl = pd.read_csv(TRANSIENT_LOG)
+        for r in tl.itertuples():
+            trans_count[(int(r.permno), str(r.day))] += int(r.n_transient)
+    permanent = read_permanent()
+    done0, perm0, todo = scan(jobs, out_dir, permanent)
+    total = len(jobs)
+    state = {"done": len(done0), "perm": len(perm0), "processed": 0, "conn_err": 0}
+    times = collections.deque()
+    lock = threading.Lock()
+    t_start = time.time()
+    ctx = mp.get_context("spawn")
+    active = ctx.Array("i", workers)
+    q_in, q_out = ctx.Queue(maxsize=4 * workers), ctx.Queue()  # bounded: a macOS Queue holds at most 32,767 items
+    procs = [ctx.Process(target=_worker, args=(w, q_in, q_out, str(out_dir), active), daemon=True) for w in range(workers)]
+
+    def line(tag=""):
+        now = time.time()
+        with lock:
+            while times and now - times[0] > 600:
+                times.popleft()
+            win = min(600.0, now - t_start)
+            rate = len(times) / win * 3600 if win > 0 else 0.0
+            rem = total - state["done"] - state["perm"]
+            eta = rem / rate if rate > 0 else float("nan")
+            s = (f"{time.strftime('%Y-%m-%d %H:%M:%S')} {label}heartbeat completed {state['done']}/{total} "
+                 f"failed_permanent {state['perm']} remaining {rem} rate_10min {rate:.0f}/h eta {eta:.2f} h "
+                 f"active_connections {sum(active[:])}/{workers} conn_errors {state['conn_err']}{tag}")
         if progress:
             with open(progress, "a") as fh:
-                fh.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {label}STOPPED by signal {signum}; rerun to resume\n")
-        sys.exit(1)
+                fh.write(s + "\n")
+        print(s, flush=True)
+
+    stop_evt = threading.Event()
+
+    def beat():
+        while not stop_evt.wait(HEARTBEAT_S):
+            line()
+
+    def stop(signum, frame):  # kill / Ctrl-C: stop the workers too; finished files are complete (atomic rename)
+        stop_evt.set()
+        for p in procs:
+            p.terminate()
+        for p in procs:
+            p.join(timeout=10)
+        for t in out_dir.glob("*.parquet.tmp"):
+            t.unlink()
+        line(f" STOPPED by signal {signum}; rerun to resume")
+        os._exit(143)
 
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
-    new = not log_csv.exists()
-    res, t_start, last = [], time.time(), 0.0
-    done = failed = 0
-
-    def report(final=False):
-        el = time.time() - t_start
-        rate = done / el * 3600 if el > 0 else 0.0
-        left = len(todo) - done - failed
-        eta = left / (done / el) / 3600 if done else float("nan")
-        line = (f"{time.strftime('%Y-%m-%d %H:%M:%S')} {label}done {on_disk + done}/{total} (this run {done}, on disk before {on_disk}), "
-                f"failed {failed}, rate {rate:.0f}/h, elapsed {el / 3600:.2f} h, est. left {eta:.1f} h{' FINISHED' if final else ''}")
-        if progress:
-            with open(progress, "a") as fh:
-                fh.write(line + "\n")
-        print(line, flush=True)
-
-    with open(log_csv, "a", newline="") as fh:
-        w = csv.DictWriter(fh, LOG_COLS)
-        if new:
-            w.writeheader()
-        while done + failed < len(todo):
-            try:
-                r = q_out.get(timeout=60)
-            except Exception:  # noqa: BLE001  (queue.Empty)
-                if not any(p.is_alive() for p in procs):
-                    print("all workers exited early", flush=True)
-                    break
-                report()
-                last = time.time()
-                continue
-            w.writerow(r)
-            fh.flush()
-            res.append(r)
-            done += r["ok"]
-            failed += not r["ok"]
-            if time.time() - last > 60 or (done + failed) in (1, 10, 50):
-                report()
-                last = time.time()
+    line(f" START pid {os.getpid()} workers {workers} todo {len(todo)}")
+    if not todo:
+        stop_evt.set()
+        return _finish(jobs, out_dir, marker, line)
     for p in procs:
-        p.join(timeout=30)
-    report(final=True)
-    return pd.DataFrame(res, columns=LOG_COLS)
+        p.start()
+
+    def feed():  # in a thread, so the main loop collects results while jobs are handed out in order
+        for j in todo:
+            q_in.put(j)
+        for _ in range(workers):
+            q_in.put(None)
+
+    threading.Thread(target=feed, daemon=True).start()
+    threading.Thread(target=beat, daemon=True).start()
+    import queue as _queue
+    rc = None
+    while state["processed"] < len(todo):
+        try:
+            r = q_out.get(timeout=5)
+        except _queue.Empty:
+            if not any(p.is_alive() for p in procs):
+                print("all workers exited early", flush=True)
+                break
+            continue
+        k = r["kind"]
+        if k == "auth":
+            write_alert(f"WRDS authentication/permission error in worker {r['worker']}; all WRDS access stopped.\n\n"
+                        f"    {r['error']}\n\nCheck ~/.pgpass and the WRDS account (password, Duo, lock) before "
+                        f"restarting. Do not restart until fixed: repeated failed logins can lock the account.")
+            line(" AUTH ERROR: stopping all workers, ALERT.md written")
+            rc = 2
+            break
+        if k == "conn_error":
+            with lock:
+                state["conn_err"] += 1
+            print(f"{time.strftime('%H:%M:%S')} worker {r['worker']} connect failed (backing off): {r['error']}", flush=True)
+            continue
+        key = (int(r["permno"]), r["day"])
+        row = {"permno": key[0], "day": key[1], "ok": k == "ok", "seconds": r.get("seconds", np.nan),
+               "rows": r.get("rows", 0), "errors": r.get("errors", 0), "trades_c": r.get("trades_c", 0),
+               "trades_f": r.get("trades_f", 0), "trades_d": r.get("trades_d", 0), "bad_share": r.get("bad_share", np.nan),
+               "worker": r["worker"], "error": ("" if k == "ok" else f"[{k}] ") + r.get("error", "")}
+        _append_csv(log_csv, LOG_COLS, row)
+        with lock:
+            state["processed"] += 1
+            if k == "ok":
+                state["done"] += 1
+                times.append(time.time())
+        if k == "permanent":
+            _append_csv(FAILED_PERMANENT, PERM_COLS, {**r, "time": time.strftime("%Y-%m-%d %H:%M:%S")})
+            with lock:
+                state["perm"] += 1
+        elif k == "transient":
+            _append_csv(TRANSIENT_LOG, ["permno", "day", "n_transient", "error", "time"],
+                        {**r, "time": time.strftime("%Y-%m-%d %H:%M:%S")})
+            trans_count[key] += int(r["n_transient"])
+            if trans_count[key] >= MAX_TRANSIENT_TOTAL:
+                _append_csv(FAILED_PERMANENT, PERM_COLS,
+                            {**r, "reason": f"{trans_count[key]} transient failures over several runs",
+                             "time": time.strftime("%Y-%m-%d %H:%M:%S")})
+                with lock:
+                    state["perm"] += 1
+    stop_evt.set()
+    if rc == 2:
+        for p in procs:
+            p.terminate()
+        for p in procs:
+            p.join(timeout=10)
+        return 2
+    for p in procs:
+        p.join(timeout=60)
+        if p.is_alive():
+            p.terminate()
+    return _finish(jobs, out_dir, marker, line)
+
+
+def _finish(jobs: pd.DataFrame, out_dir: Path, marker: bool, line) -> int:
+    done, perm, todo = scan(jobs, out_dir, read_permanent(), quarantine=False)
+    line(f" END completed {len(done)} failed_permanent {len(perm)} remaining {len(todo)}"
+         + (" FINISHED" if not todo else ""))
+    if not todo and marker:
+        PULL_COMPLETE.write_text(f"{time.strftime('%Y-%m-%d %H:%M:%S')}\nlinked stock-days {len(jobs)}\n"
+                                 f"completed {len(done)}\nfailed_permanent {len(perm)}\n")
+    return 0 if not todo else 3
 
 
 # ---------------------------------------------------------------- check against the TAQ check's files
@@ -385,7 +631,8 @@ def pilot() -> None:
     for w in (1, 2, 3):
         d = OUT / "pilot" / f"c{w}"
         t0 = time.time()
-        r = run_jobs(jobs, d, w, OUT / "pilot" / f"log_c{w}.csv", label=f"[pilot c{w}] ")
+        run_jobs(jobs, d, w, OUT / "pilot" / f"log_c{w}.csv", label=f"[pilot c{w}] ")
+        r = pd.read_csv(OUT / "pilot" / f"log_c{w}.csv")
         wall = time.time() - t0
         rows.append(summ(r, w, wall, jobs))
     pd.DataFrame(rows).to_csv(OUT / "pilot" / "summary.csv", index=False)
@@ -405,10 +652,15 @@ def summ(r: pd.DataFrame, w: int, wall: float, jobs: pd.DataFrame) -> dict:
             "drop_badquote_gt5pct": int((ok["bad_share"] > 0.05).sum())}
 
 
-def pull(workers: int) -> None:
+def pull(workers: int, only: str | None = None) -> int:
+    """Every linked sample stock-day (or, with `only`, the stock-days listed in that CSV: a test; no marker)."""
     jobs = tasks("full")
-    print(f"pull: {len(jobs)} linked stock-days, {workers} connections", flush=True)
-    run_jobs(jobs, DAYS_DIR, workers, OUT / "pull_log.csv", progress=OUT / "progress.log")
+    if only:
+        sel = pd.read_csv(only)[["permno", "day"]].astype({"permno": int, "day": str})
+        jobs = jobs.merge(sel, on=["permno", "day"], how="inner")
+    print(f"pull: {len(jobs)} linked stock-days{' (subset ' + only + ')' if only else ''}, {workers} connections", flush=True)
+    return run_jobs(jobs, DAYS_DIR, workers, OUT / "pull_log.csv", progress=OUT / "progress.log", marker=only is None,
+                    label="[test] " if only else "")
 
 
 if __name__ == "__main__":
@@ -422,4 +674,10 @@ if __name__ == "__main__":
     elif cmd == "pilot":
         pilot()
     elif cmd == "pull":
-        pull(int(sys.argv[2]) if len(sys.argv) > 2 else 3)
+        args = sys.argv[2:]
+        only = None
+        if "--only" in args:
+            i = args.index("--only")
+            only = args[i + 1]
+            del args[i:i + 2]
+        sys.exit(pull(int(args[0]) if args else 3, only))
