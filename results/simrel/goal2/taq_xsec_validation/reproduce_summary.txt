@@ -1,0 +1,5 @@
+A's Q: {'INTC': 12600, 'CSCO': 9100, 'MSFT': 18000}  D's Q (TAQ check): {'INTC': 12600, 'CSCO': 9100, 'MSFT': 18000}
+server-side file CSCO 2019-07-30 equal to the local build: True (exact in 16 columns; dollar volume to rtol 1e-12, as taq_xsec_pull.check_local: server numeric vs local float summation order)
+server-side file INTC 2019-01-30 equal to the local build: True (exact in 16 columns; dollar volume to rtol 1e-12, as taq_xsec_pull.check_local: server numeric vs local float summation order)
+server-side file MSFT 2019-10-18 equal to the local build: True (exact in 16 columns; dollar volume to rtol 1e-12, as taq_xsec_pull.check_local: server numeric vs local float summation order)
+max |diff| S3 1.11e-16, S4 2.78e-17 (tolerance 1e-09); Q of D here = TAQ check's: {'INTC': 12600, 'CSCO': 9100, 'MSFT': 18000}. REPRODUCTION PASSED

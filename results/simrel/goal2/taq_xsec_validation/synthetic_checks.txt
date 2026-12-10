@@ -1,0 +1,119 @@
+PASS  drops C-filtered: fewer than 50 trades (planted 20, found 20)
+PASS  drops C-filtered: invalid NBBO at more than 5% of grid points (planted 3, found 3)
+PASS  drops C-filtered: no link (planted 2, found 2)
+PASS  drops C-filtered: pull failed after all retries (planted 1, found 1)
+PASS  drops D: fewer than 50 trades (planted 20, found 20)
+PASS  drops D: invalid NBBO at more than 5% of grid points (planted 3, found 3)
+PASS  drops D: no link (planted 2, found 2)
+PASS  drops D: pull failed after all retries (planted 1, found 1)
+PASS  stock drop C-filtered: thin stock dropped (<100 valid days) (dropped [1001])
+PASS  stock drop C-filtered: unlinked stock recorded 
+PASS  stock drop D: thin stock dropped (<100 valid days) (dropped [1001])
+PASS  stock drop D: unlinked stock recorded 
+PASS  addendum cont: C(1) mean 0.9402 vs planted 0.9400 
+PASS  addendum cont: R(1) mean 0.2995 vs planted 0.3000 (interval coverage 1.00) 
+PASS  addendum cont: C(2) mean 0.8840 vs planted 0.8836 
+PASS  addendum cont: R(2) mean 0.5811 vs planted 0.5820 (interval coverage 1.00) 
+PASS  addendum cont: C(5) mean 0.7345 vs planted 0.7339 
+PASS  addendum cont: R(5) mean 1.3282 vs planted 1.3305 (interval coverage 1.00) 
+PASS  addendum cont: C(10) mean 0.5391 vs planted 0.5386 
+PASS  addendum cont: R(10) mean 2.3017 vs planted 2.3069 (interval coverage 1.00) 
+PASS  addendum cont: C(20) mean 0.2894 vs planted 0.2901 
+PASS  addendum cont: R(20) mean 3.5400 vs planted 3.5495 (interval coverage 1.00) 
+PASS  addendum cont: C(50) mean 0.0463 vs planted 0.0453 
+PASS  addendum cont: R(50) mean 4.7635 vs planted 4.7733 (interval coverage 0.88) 
+PASS  addendum cont: R20/R1 median 11.840 vs planted 11.832 
+PASS  addendum persist: C(1) mean 0.9398 vs planted 0.9400 
+PASS  addendum persist: R(1) mean -0.0001 vs planted 0.0000 (interval coverage 1.00) 
+PASS  addendum persist: C(2) mean 0.8832 vs planted 0.8836 
+PASS  addendum persist: R(2) mean -0.0004 vs planted 0.0000 (interval coverage 1.00) 
+PASS  addendum persist: C(5) mean 0.7331 vs planted 0.7339 
+PASS  addendum persist: R(5) mean -0.0007 vs planted 0.0000 (interval coverage 1.00) 
+PASS  addendum persist: C(10) mean 0.5371 vs planted 0.5386 
+PASS  addendum persist: R(10) mean -0.0002 vs planted 0.0000 (interval coverage 1.00) 
+PASS  addendum persist: C(20) mean 0.2882 vs planted 0.2901 
+PASS  addendum persist: R(20) mean 0.0031 vs planted 0.0000 (interval coverage 1.00) 
+PASS  addendum persist: C(50) mean 0.0481 vs planted 0.0453 
+PASS  addendum persist: R(50) mean 0.0020 vs planted 0.0000 (interval coverage 1.00) 
+PASS  addendum null: C(1) mean -0.0003 vs planted 0.0000 
+PASS  addendum null: R(1) mean 0.0001 vs planted 0.0000 (interval coverage 0.89) 
+PASS  addendum null: C(2) mean -0.0005 vs planted 0.0000 
+PASS  addendum null: R(2) mean 0.0003 vs planted 0.0000 (interval coverage 0.96) 
+PASS  addendum null: C(5) mean 0.0003 vs planted 0.0000 
+PASS  addendum null: R(5) mean 0.0005 vs planted 0.0000 (interval coverage 0.96) 
+PASS  addendum null: C(10) mean -0.0002 vs planted 0.0000 
+PASS  addendum null: R(10) mean 0.0004 vs planted 0.0000 (interval coverage 0.96) 
+PASS  addendum null: C(20) mean 0.0002 vs planted 0.0000 
+PASS  addendum null: R(20) mean 0.0003 vs planted 0.0000 (interval coverage 1.00) 
+PASS  addendum null: C(50) mean 0.0001 vs planted 0.0000 
+PASS  addendum null: R(50) mean 0.0004 vs planted 0.0000 (interval coverage 1.00) 
+PASS  planted: S3 30 s > 0 in every continuation stock (S3 ticks [1.572, 1.574, 1.571, 1.578, 1.57, 1.584, 1.574, 1.579])
+PASS  planted: S4 30 s interval < 0 in every continuation stock (S4 ticks [-1.873, -1.833, -1.821, -1.852, -1.774, -1.823, -1.859, -1.786])
+PASS  null stocks: S4 30 s interval covers 0 in >= 85% (0.96 of 27)
+PASS  persistent-flow, no-impact stocks: S4 30 s interval covers 0 (1.00 of 4; S4 [-0.008, 0.003, -0.002, -0.002])
+PASS  primary agent-mix: k = direct count of retained stocks with hi <= point (k 8/39)
+PASS  primary agent-mix: classified stocks are the planted ones (planted classified 8/8, others 0)
+PASS  primary agent-mix decile 1: k and n 
+PASS  primary agent-mix decile 2: k and n 
+PASS  primary agent-mix decile 3: k and n 
+PASS  primary agent-mix decile 4: k and n 
+PASS  primary agent-mix decile 5: k and n 
+PASS  primary agent-mix decile 6: k and n 
+PASS  primary agent-mix decile 7: k and n 
+PASS  primary agent-mix decile 8: k and n 
+PASS  primary agent-mix decile 9: k and n 
+PASS  primary agent-mix decile 10: k and n 
+PASS  primary latent: k = direct count of retained stocks with hi <= point (k 8/39)
+PASS  primary latent: classified stocks are the planted ones (planted classified 8/8, others 0)
+PASS  primary latent decile 1: k and n 
+PASS  primary latent decile 2: k and n 
+PASS  primary latent decile 3: k and n 
+PASS  primary latent decile 4: k and n 
+PASS  primary latent decile 5: k and n 
+PASS  primary latent decile 6: k and n 
+PASS  primary latent decile 7: k and n 
+PASS  primary latent decile 8: k and n 
+PASS  primary latent decile 9: k and n 
+PASS  primary latent decile 10: k and n 
+PASS  primary queue-reactive: k = direct count of retained stocks with hi <= point (k 8/39)
+PASS  primary queue-reactive: classified stocks are the planted ones (planted classified 8/8, others 0)
+PASS  primary queue-reactive decile 1: k and n 
+PASS  primary queue-reactive decile 2: k and n 
+PASS  primary queue-reactive decile 3: k and n 
+PASS  primary queue-reactive decile 4: k and n 
+PASS  primary queue-reactive decile 5: k and n 
+PASS  primary queue-reactive decile 6: k and n 
+PASS  primary queue-reactive decile 7: k and n 
+PASS  primary queue-reactive decile 8: k and n 
+PASS  primary queue-reactive decile 9: k and n 
+PASS  primary queue-reactive decile 10: k and n 
+PASS  BH: every continuation stock flagged (flagged [100, 101, 102, 103, 200, 201, 202, 203])
+PASS  BH: at most one non-continuation stock flagged 
+PASS  Wilson 8/40 = [0.1050, 0.3476] (0.10500, 0.34757)
+PASS  BH on a known vector 
+PASS  two-way clustered OLS: slope mean 2.005 (true 2), mean SE / SD of estimates 0.96 
+PASS  addendum: simulated family 30 s values computed (all 480 episodes in the within-window version) (episodes [280, 100, 100], complete 358)
+PASS  addendum cont: 30 s C(1) all-pairs 0.7080 vs within-window 0.7078 
+PASS  addendum cont: 30 s R(1) all-pairs 1.6504 vs within-window 1.6509 
+PASS  addendum cont: 30 s C(2) all-pairs 0.4879 vs within-window 0.4878 
+PASS  addendum cont: 30 s R(2) all-pairs 2.9126 vs within-window 2.9128 
+PASS  addendum cont: 30 s C(5) all-pairs 0.1596 vs within-window 0.1597 
+PASS  addendum cont: 30 s R(5) all-pairs 4.7975 vs within-window 4.7996 
+PASS  addendum cont: 30 s C(10) all-pairs 0.0259 vs within-window 0.0233 
+PASS  addendum cont: 30 s R(10) all-pairs 5.5768 vs within-window 5.5891 
+PASS  addendum persist: 30 s C(1) all-pairs 0.7067 vs within-window 0.7077 
+PASS  addendum persist: 30 s R(1) all-pairs -0.0008 vs within-window -0.0004 
+PASS  addendum persist: 30 s C(2) all-pairs 0.4865 vs within-window 0.4876 
+PASS  addendum persist: 30 s R(2) all-pairs -0.0011 vs within-window -0.0008 
+PASS  addendum persist: 30 s C(5) all-pairs 0.1624 vs within-window 0.1613 
+PASS  addendum persist: 30 s R(5) all-pairs 0.0008 vs within-window -0.0018 
+PASS  addendum persist: 30 s C(10) all-pairs 0.0274 vs within-window 0.0277 
+PASS  addendum persist: 30 s R(10) all-pairs 0.0006 vs within-window 0.0077 
+PASS  addendum null: 30 s C(1) all-pairs -0.0005 vs within-window -0.0007 
+PASS  addendum null: 30 s R(1) all-pairs -0.0003 vs within-window -0.0002 
+PASS  addendum null: 30 s C(2) all-pairs -0.0007 vs within-window -0.0005 
+PASS  addendum null: 30 s R(2) all-pairs -0.0003 vs within-window -0.0001 
+PASS  addendum null: 30 s C(5) all-pairs -0.0010 vs within-window -0.0013 
+PASS  addendum null: 30 s R(5) all-pairs -0.0005 vs within-window 0.0009 
+PASS  addendum null: 30 s C(10) all-pairs 0.0008 vs within-window -0.0004 
+PASS  addendum null: 30 s R(10) all-pairs 0.0005 vs within-window -0.0009 
