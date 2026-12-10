@@ -1,0 +1,33 @@
+panel,series,lag_s,value,lo,hi,band,note
+a,"all exchanges (C-filtered), 439 stocks",30,0.09623038343310145,0.05512103056128459,0.1703448441995155,interquartile range across stocks,"C(l), stocks"
+a,"all exchanges (C-filtered), 439 stocks",60,0.07159289592343793,0.0330843729172956,0.16364766865875702,interquartile range across stocks,"C(l), stocks"
+a,"all exchanges (C-filtered), 439 stocks",150,0.0352761303527613,0.024988194604763918,0.07951482457351738,interquartile range across stocks,"C(l), stocks"
+a,"all exchanges (C-filtered), 439 stocks",300,0.04567514854628748,0.03162524618328401,0.092846443499647,interquartile range across stocks,"C(l), stocks"
+b,"all exchanges (C-filtered), 439 stocks",30,1.0,1.0,1.0,interquartile range across stocks,"R(l)/R(30 s), stocks; each stock divided by its own R(30 s), then median and quartiles"
+b,"all exchanges (C-filtered), 439 stocks",60,1.1083193092428028,1.0780895948933769,1.1707936751210561,interquartile range across stocks,"R(l)/R(30 s), stocks; each stock divided by its own R(30 s), then median and quartiles"
+b,"all exchanges (C-filtered), 439 stocks",150,1.1842375700098453,1.1085349411094652,1.327500711243782,interquartile range across stocks,"R(l)/R(30 s), stocks; each stock divided by its own R(30 s), then median and quartiles"
+b,"all exchanges (C-filtered), 439 stocks",300,1.1765092868268245,1.084909046375489,1.3624732906507613,interquartile range across stocks,"R(l)/R(30 s), stocks; each stock divided by its own R(30 s), then median and quartiles"
+a,agent-mix,30,0.3373982006566324,0.2923901882715222,0.3805925606731986,"95% interval, markets then episodes (committed)",
+a,agent-mix,60,0.19710734463276836,0.1383005616077058,0.24825165729707846,"95% interval, markets then episodes (committed)",
+a,agent-mix,150,0.03847209264036002,0.004591151295776284,0.07341000081946272,"95% interval, markets then episodes (committed)",
+a,agent-mix,300,-0.014752281060799864,-0.04589988939535857,0.013507717027894751,"95% interval, markets then episodes (committed)",
+b,agent-mix,30,1.0,,,1 by construction,"R(l)/R(30 s) with R(30 s) = 0.469014 ticks [0.358111, 0.590349]"
+b,agent-mix,60,1.689405766586186,,,none: the committed outputs hold no interval for R(l)/R(30 s) at this lag,"R(l)/R(30 s) with R(30 s) = 0.469014 ticks [0.358111, 0.590349]"
+b,agent-mix,150,2.2154005729350223,,,none: the committed outputs hold no interval for R(l)/R(30 s) at this lag,"R(l)/R(30 s) with R(30 s) = 0.469014 ticks [0.358111, 0.590349]"
+b,agent-mix,300,2.1305378689627017,1.7338877846607226,2.655059019219669,95% interval of R10/R1 (committed addendum1_families.csv),"R(l)/R(30 s) with R(30 s) = 0.469014 ticks [0.358111, 0.590349]"
+a,latent,30,0.6668239735724398,0.4941352193151222,0.826627825458409,"95% interval, markets then episodes (committed)",
+a,latent,60,0.5590850064928579,0.36268566840626254,0.7472599880956985,"95% interval, markets then episodes (committed)",
+a,latent,150,0.4460344409410623,0.23808036101885122,0.6564319257514336,"95% interval, markets then episodes (committed)",
+a,latent,300,0.3352229780801209,0.11754592390617105,0.5593220619038903,"95% interval, markets then episodes (committed)",
+b,latent,30,1.0,,,1 by construction,"R(l)/R(30 s) with R(30 s) = 0.080248 ticks [0.0345855, 0.133597]; UNSTABLE: R(30 s) is near zero (its interval reaches 0.035), so the normalised curve is dominated by the denominator; drawn dashed, and its 300 s interval [-3.1058, 6.3009] is not drawn (it would set the y-axis)"
+b,latent,60,1.3783823391302283,,,none: the committed outputs hold no interval for R(l)/R(30 s) at this lag,"R(l)/R(30 s) with R(30 s) = 0.080248 ticks [0.0345855, 0.133597]; UNSTABLE: R(30 s) is near zero (its interval reaches 0.035), so the normalised curve is dominated by the denominator; drawn dashed, and its 300 s interval [-3.1058, 6.3009] is not drawn (it would set the y-axis)"
+b,latent,150,2.6217533915131916,,,none: the committed outputs hold no interval for R(l)/R(30 s) at this lag,"R(l)/R(30 s) with R(30 s) = 0.080248 ticks [0.0345855, 0.133597]; UNSTABLE: R(30 s) is near zero (its interval reaches 0.035), so the normalised curve is dominated by the denominator; drawn dashed, and its 300 s interval [-3.1058, 6.3009] is not drawn (it would set the y-axis)"
+b,latent,300,3.8698145338955676,-3.1057966297283923,6.3008852769409485,95% interval of R10/R1 (committed addendum1_families.csv),"R(l)/R(30 s) with R(30 s) = 0.080248 ticks [0.0345855, 0.133597]; UNSTABLE: R(30 s) is near zero (its interval reaches 0.035), so the normalised curve is dominated by the denominator; drawn dashed, and its 300 s interval [-3.1058, 6.3009] is not drawn (it would set the y-axis)"
+a,queue-reactive,30,0.1509397024275646,0.12162175286778705,0.1790396338437727,"95% interval, markets then episodes (committed)",
+a,queue-reactive,60,0.0525116519937856,0.019781500457967813,0.08812557453449342,"95% interval, markets then episodes (committed)",
+a,queue-reactive,150,0.0037669512807634357,-0.02054877089618217,0.027701354604146185,"95% interval, markets then episodes (committed)",
+a,queue-reactive,300,0.010176125244618396,-0.01830018920369264,0.041153332207588815,"95% interval, markets then episodes (committed)",
+b,queue-reactive,30,1.0,,,1 by construction,"R(l)/R(30 s) with R(30 s) = 0.19464 ticks [0.0474459, 0.357199]"
+b,queue-reactive,60,1.4551861000583444,,,none: the committed outputs hold no interval for R(l)/R(30 s) at this lag,"R(l)/R(30 s) with R(30 s) = 0.19464 ticks [0.0474459, 0.357199]"
+b,queue-reactive,150,1.726781617170132,,,none: the committed outputs hold no interval for R(l)/R(30 s) at this lag,"R(l)/R(30 s) with R(30 s) = 0.19464 ticks [0.0474459, 0.357199]"
+b,queue-reactive,300,1.8208669442200622,1.4460063578397668,2.1940451099972558,95% interval of R10/R1 (committed addendum1_families.csv),"R(l)/R(30 s) with R(30 s) = 0.19464 ticks [0.0474459, 0.357199]"
