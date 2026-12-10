@@ -1,0 +1,25 @@
+variant,part,family_values,family,family_bp,n_stocks,k,share,wilson_lo,wilson_hi,n_interval_nan
+C-filtered,open,"requested (reversal_check S4, lot 100)",agent-mix,-1.98,439,0,0.0,0.0,0.008674569067955145,0
+C-filtered,open,"requested (reversal_check S4, lot 100)",latent,-1.41,439,6,0.01366742596810934,0.006278555741072483,0.02949374720201828,0
+C-filtered,open,"requested (reversal_check S4, lot 100)",queue-reactive,-0.36,439,114,0.25968109339407747,0.22087560881872215,0.30265590387680974,0
+C-filtered,open,lot 1 (horizons.csv S4_lot1_both),agent-mix,-1.885108806239922,439,0,0.0,0.0,0.008674569067955145,0
+C-filtered,open,lot 1 (horizons.csv S4_lot1_both),latent,-1.3766494890384986,439,6,0.01366742596810934,0.006278555741072483,0.02949374720201828,0
+C-filtered,open,lot 1 (horizons.csv S4_lot1_both),queue-reactive,-0.32608547698949586,439,133,0.30296127562642367,0.2618361695644057,0.3475048337357223,0
+C-filtered,rest,"requested (reversal_check S4, lot 100)",agent-mix,-1.98,439,0,0.0,0.0,0.008674569067955145,0
+C-filtered,rest,"requested (reversal_check S4, lot 100)",latent,-1.41,439,0,0.0,0.0,0.008674569067955145,0
+C-filtered,rest,"requested (reversal_check S4, lot 100)",queue-reactive,-0.36,439,21,0.04783599088838269,0.031497731390703554,0.07201890624022625,0
+C-filtered,rest,lot 1 (horizons.csv S4_lot1_both),agent-mix,-1.885108806239922,439,0,0.0,0.0,0.008674569067955145,0
+C-filtered,rest,lot 1 (horizons.csv S4_lot1_both),latent,-1.3766494890384986,439,0,0.0,0.0,0.008674569067955145,0
+C-filtered,rest,lot 1 (horizons.csv S4_lot1_both),queue-reactive,-0.32608547698949586,439,29,0.06605922551252848,0.04638524490531136,0.09326170455913262,0
+D,open,"requested (reversal_check S4, lot 100)",agent-mix,-1.98,418,0,0.0,0.0,0.009106404172395386,0
+D,open,"requested (reversal_check S4, lot 100)",latent,-1.41,418,0,0.0,0.0,0.009106404172395386,0
+D,open,"requested (reversal_check S4, lot 100)",queue-reactive,-0.36,418,74,0.17703349282296652,0.1434316244112355,0.21651748833169934,0
+D,open,lot 1 (horizons.csv S4_lot1_both),agent-mix,-1.885108806239922,418,0,0.0,0.0,0.009106404172395386,0
+D,open,lot 1 (horizons.csv S4_lot1_both),latent,-1.3766494890384986,418,0,0.0,0.0,0.009106404172395386,0
+D,open,lot 1 (horizons.csv S4_lot1_both),queue-reactive,-0.32608547698949586,418,83,0.19856459330143542,0.16314287200234245,0.2394762998910634,0
+D,rest,"requested (reversal_check S4, lot 100)",agent-mix,-1.98,418,0,0.0,0.0,0.009106404172395386,0
+D,rest,"requested (reversal_check S4, lot 100)",latent,-1.41,418,0,0.0,0.0,0.009106404172395386,0
+D,rest,"requested (reversal_check S4, lot 100)",queue-reactive,-0.36,418,8,0.019138755980861243,0.00972910664406797,0.03730623899541276,0
+D,rest,lot 1 (horizons.csv S4_lot1_both),agent-mix,-1.885108806239922,418,0,0.0,0.0,0.009106404172395386,0
+D,rest,lot 1 (horizons.csv S4_lot1_both),latent,-1.3766494890384986,418,0,0.0,0.0,0.009106404172395386,0
+D,rest,lot 1 (horizons.csv S4_lot1_both),queue-reactive,-0.32608547698949586,418,11,0.02631578947368421,0.014756648259487064,0.04650205043015067,0
