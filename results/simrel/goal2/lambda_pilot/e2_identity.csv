@@ -1,0 +1,6 @@
+arm,n,samples_bit_identical_to_lam0
+lam0,120,120
+all_dose,120,0
+all_band_low,120,0
+all_max_feasible,120,0
+trader_band_low,120,120

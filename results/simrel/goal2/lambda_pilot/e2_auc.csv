@@ -1,0 +1,36 @@
+arm,market,n_on,n_off,auc,auc_sd_over_repeats,role,perm_p95,perm_p_value
+lam0,XLP_pilot_a01,20,20,0.39937500000000004,0.06516265705908561,"null (lambda 0 against lambda 0, other seeds)",,
+all_dose,XLP_pilot_a01,20,20,0.43425,0.06703590455867663,arm against lambda 0,,
+all_band_low,XLP_pilot_a01,20,20,0.56075,0.049219533723919004,arm against lambda 0,,
+all_max_feasible,XLP_pilot_a01,20,20,0.73425,0.040195615432531945,arm against lambda 0,,
+trader_band_low,XLP_pilot_a01,20,20,0.38575000000000004,0.08066946448316116,arm against lambda 0,,
+lam0,XLP_pilot_a04,20,20,0.52475,0.05604629782599383,"null (lambda 0 against lambda 0, other seeds)",,
+all_dose,XLP_pilot_a04,20,20,0.37849999999999995,0.07432361670424818,arm against lambda 0,,
+all_band_low,XLP_pilot_a04,20,20,0.568375,0.04754126497054955,arm against lambda 0,,
+all_max_feasible,XLP_pilot_a04,20,20,0.545375,0.0602768353100924,arm against lambda 0,,
+trader_band_low,XLP_pilot_a04,20,20,0.5117499999999999,0.057118845401496,arm against lambda 0,,
+lam0,XLP_pilot_a06,20,20,0.7195,0.040816663263917106,"null (lambda 0 against lambda 0, other seeds)",,
+all_dose,XLP_pilot_a06,20,20,0.60075,0.05065878502293556,arm against lambda 0,,
+all_band_low,XLP_pilot_a06,20,20,0.7987500000000001,0.02974369681125734,arm against lambda 0,,
+all_max_feasible,XLP_pilot_a06,20,20,0.77925,0.03182078723099099,arm against lambda 0,,
+trader_band_low,XLP_pilot_a06,20,20,0.717125,0.03938809306122853,arm against lambda 0,,
+lam0,XLP_pilot_a09,20,20,0.559375,0.05830884902825642,"null (lambda 0 against lambda 0, other seeds)",,
+all_dose,XLP_pilot_a09,20,20,0.576375,0.03479830276033589,arm against lambda 0,,
+all_band_low,XLP_pilot_a09,20,20,0.46575000000000005,0.06790204341549672,arm against lambda 0,,
+all_max_feasible,XLP_pilot_a09,20,20,0.613875,0.05348758617660737,arm against lambda 0,,
+trader_band_low,XLP_pilot_a09,20,20,0.5395,0.06552957347640835,arm against lambda 0,,
+lam0,XLP_pilot_a11,20,20,0.47437500000000005,0.06424987840455419,"null (lambda 0 against lambda 0, other seeds)",,
+all_dose,XLP_pilot_a11,20,20,0.42612500000000003,0.0771705700056699,arm against lambda 0,,
+all_band_low,XLP_pilot_a11,20,20,0.53825,0.035769225599668775,arm against lambda 0,,
+all_max_feasible,XLP_pilot_a11,20,20,0.8001250000000001,0.027104831211427965,arm against lambda 0,,
+trader_band_low,XLP_pilot_a11,20,20,0.44600000000000006,0.0586376585480696,arm against lambda 0,,
+lam0,XLP_pilot_a15,20,20,0.29787499999999995,0.07109094087856764,"null (lambda 0 against lambda 0, other seeds)",,
+all_dose,XLP_pilot_a15,20,20,0.42374999999999996,0.06588104810945254,arm against lambda 0,,
+all_band_low,XLP_pilot_a15,20,20,0.403625,0.06622157409032196,arm against lambda 0,,
+all_max_feasible,XLP_pilot_a15,20,20,0.541625,0.04299182335049305,arm against lambda 0,,
+trader_band_low,XLP_pilot_a15,20,20,0.29787499999999995,0.07109094087856764,arm against lambda 0,,
+lam0,pooled,120,120,0.46828472222222217,0.02452232798553691,"null (lambda 0 against lambda 0, other seeds)",0.5684513888888889,0.7213930348258707
+all_dose,pooled,120,120,0.47402430555555564,0.02666064814714322,arm against lambda 0,0.5650000000000001,0.6865671641791045
+all_band_low,pooled,120,120,0.5899131944444445,0.01976563681805629,arm against lambda 0,0.5710624999999998,0.03482587064676617
+all_max_feasible,pooled,120,120,0.6654861111111111,0.011609025929193688,arm against lambda 0,0.5850243055555555,0.004975124378109453
+trader_band_low,pooled,120,120,0.47536805555555545,0.021612413155221125,arm against lambda 0,0.5783229166666667,0.6716417910447762
