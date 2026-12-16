@@ -40,6 +40,37 @@ class Book:
         book = self.bids if side == "bid" else self.asks
         return sorted(book, reverse=(side == "bid"))[:levels]
 
+    def prices_within(self, side: str, ticks: int) -> list[int]:
+        """Occupied prices within `ticks` ticks of the best quote on a side (best first). Small-tick pilot helper."""
+        book = self.bids if side == "bid" else self.asks
+        if not book:
+            return []
+        if side == "bid":
+            best = max(book)
+            return sorted((p for p in book if p > best - ticks), reverse=True)
+        best = min(book)
+        return sorted(p for p in book if p < best + ticks)
+
+    def depth_within(self, side: str, ticks: int) -> int:
+        """Shares resting within `ticks` ticks of the best quote on a side. Small-tick pilot helper."""
+        book = self.bids if side == "bid" else self.asks
+        if not book:
+            return 0
+        if side == "bid":
+            lim = max(book) - ticks
+            return sum(o[1] for p, q in book.items() if p > lim for o in q)
+        lim = min(book) + ticks
+        return sum(o[1] for p, q in book.items() if p < lim for o in q)
+
+    def first_gap(self, side: str, best: int) -> int:
+        """Distance in ticks from the best quote to the first empty price behind it (>= 1). Small-tick pilot helper."""
+        book = self.bids if side == "bid" else self.asks
+        step = -1 if side == "bid" else 1
+        j = 1
+        while best + step * j in book:
+            j += 1
+        return j
+
     # ---- updates
     def _match(self, taker_is_buy: bool, qty: int, limit: int | None) -> list[tuple[int, int, object]]:
         """Consume resting liquidity; returns fills as (price, qty, passive_owner)."""

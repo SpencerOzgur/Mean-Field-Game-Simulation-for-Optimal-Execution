@@ -1,0 +1,34 @@
+{
+  "kept": {
+    "am": [],
+    "latent": []
+  },
+  "l_setting": {
+    "am": {
+      "setting": {
+        "inside_prob": 0.8,
+        "level_p_ticks": 0.35,
+        "limit_size_mult": 1
+      },
+      "sum_sq_log_err": 5.01668494353785,
+      "markets": [
+        "XST_a01",
+        "XST_a02",
+        "XST_a03"
+      ]
+    },
+    "latent": {
+      "setting": {
+        "level_p_ticks": 0.35,
+        "limit_size_mult": 1
+      },
+      "sum_sq_log_err": 11.13578259847474,
+      "markets": [
+        "XST_l01",
+        "XST_l02",
+        "XST_l03"
+      ]
+    }
+  },
+  "stop_at_step_2": true
+}

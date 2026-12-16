@@ -1,0 +1,13 @@
+regime         arm            
+L              off                 4.2
+               rational_strong     4.4
+L_gaps         off                 4.0
+T_large        off                 5.2
+               rational_strong     5.4
+T_medium       off                 7.6
+               rational_strong     7.5
+T_small        off                 9.9
+               rational_strong    10.1
+T_small_nogap  off                 9.0
+ref            off                 4.2
+               rational_strong     4.4

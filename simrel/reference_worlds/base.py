@@ -68,10 +68,24 @@ class ThinnedWorld(FlowModel):
         if self.log is not None:
             self.log.append((t, kind, size, level, price) + self._pre)
 
-    def seed_book(self, book: Book, levels: int, qty: int) -> None:
-        for k in range(levels):
-            book.limit(True, self.p0 - 1 - k, qty)
-            book.limit(False, self.p0 + 1 + k, qty)
+    def set_tick(self, tick_bp: float | None) -> None:
+        """Small-tick pilot: tick_bp None keeps the class tick (p0 = 1000, 10 bp) and k = 1; otherwise p0 = round(1e4 /
+        tick_bp) and k = p0 / 1000 ticks per reference tick, used to keep price-denominated parameters fixed in bp."""
+        if tick_bp is None:
+            self.k = 1.0
+            return
+        self.p0 = int(round(1e4 / float(tick_bp)))
+        self.k = self.p0 / 1000.0
+
+    def seed_book(self, book: Book, levels: int, qty: int, spacing: int = 1) -> None:
+        if spacing == 1:
+            for k in range(levels):
+                book.limit(True, self.p0 - 1 - k, qty)
+                book.limit(False, self.p0 + 1 + k, qty)
+        else:  # small-tick pilot: the same levels at the reference's bp spacing
+            for k in range(levels):
+                book.limit(True, self.p0 - spacing * (1 + k), qty)
+                book.limit(False, self.p0 + spacing * (1 + k), qty)
         book.last_price = self.p0
 
     @staticmethod

@@ -1,0 +1,303 @@
+[    0.0 min] family am: first three viable draws
+[    0.1 min]   reference viability XST_a01: viable=True fail=0.00 wild=0.00 volume=63422
+[    0.1 min]   reference viability XST_a02: viable=True fail=0.00 wild=0.05 volume=107130
+[    0.1 min]   reference viability XST_a03: viable=True fail=0.00 wild=0.00 volume=77090
+[    0.4 min]   L grid am setting 0: {'inside_prob': 0.4, 'level_p_ticks': 0.35, 'limit_size_mult': 1}
+[    0.8 min]   L grid am setting 1: {'inside_prob': 0.4, 'level_p_ticks': 0.35, 'limit_size_mult': 2}
+[    1.2 min]   L grid am setting 2: {'inside_prob': 0.4, 'level_p_ticks': 0.35, 'limit_size_mult': 3}
+[    1.5 min]   L grid am setting 3: {'inside_prob': 0.4, 'level_p_ticks': 0.5, 'limit_size_mult': 1}
+[    1.8 min]   L grid am setting 4: {'inside_prob': 0.4, 'level_p_ticks': 0.5, 'limit_size_mult': 2}
+[    2.1 min]   L grid am setting 5: {'inside_prob': 0.4, 'level_p_ticks': 0.5, 'limit_size_mult': 3}
+[    2.3 min]   L grid am setting 6: {'inside_prob': 0.4, 'level_p_ticks': 0.7, 'limit_size_mult': 1}
+[    2.6 min]   L grid am setting 7: {'inside_prob': 0.4, 'level_p_ticks': 0.7, 'limit_size_mult': 2}
+[    2.9 min]   L grid am setting 8: {'inside_prob': 0.4, 'level_p_ticks': 0.7, 'limit_size_mult': 3}
+[    3.2 min]   L grid am setting 9: {'inside_prob': 0.6, 'level_p_ticks': 0.35, 'limit_size_mult': 1}
+[    3.5 min]   L grid am setting 10: {'inside_prob': 0.6, 'level_p_ticks': 0.35, 'limit_size_mult': 2}
+[    3.8 min]   L grid am setting 11: {'inside_prob': 0.6, 'level_p_ticks': 0.35, 'limit_size_mult': 3}
+[    4.1 min]   L grid am setting 12: {'inside_prob': 0.6, 'level_p_ticks': 0.5, 'limit_size_mult': 1}
+[    4.4 min]   L grid am setting 13: {'inside_prob': 0.6, 'level_p_ticks': 0.5, 'limit_size_mult': 2}
+[    4.7 min]   L grid am setting 14: {'inside_prob': 0.6, 'level_p_ticks': 0.5, 'limit_size_mult': 3}
+[    5.0 min]   L grid am setting 15: {'inside_prob': 0.6, 'level_p_ticks': 0.7, 'limit_size_mult': 1}
+[    5.2 min]   L grid am setting 16: {'inside_prob': 0.6, 'level_p_ticks': 0.7, 'limit_size_mult': 2}
+[    5.5 min]   L grid am setting 17: {'inside_prob': 0.6, 'level_p_ticks': 0.7, 'limit_size_mult': 3}
+[    5.8 min]   L grid am setting 18: {'inside_prob': 0.8, 'level_p_ticks': 0.35, 'limit_size_mult': 1}
+[    6.0 min]   L grid am setting 19: {'inside_prob': 0.8, 'level_p_ticks': 0.35, 'limit_size_mult': 2}
+[    6.3 min]   L grid am setting 20: {'inside_prob': 0.8, 'level_p_ticks': 0.35, 'limit_size_mult': 3}
+[    6.6 min]   L grid am setting 21: {'inside_prob': 0.8, 'level_p_ticks': 0.5, 'limit_size_mult': 1}
+[    6.8 min]   L grid am setting 22: {'inside_prob': 0.8, 'level_p_ticks': 0.5, 'limit_size_mult': 2}
+[    7.1 min]   L grid am setting 23: {'inside_prob': 0.8, 'level_p_ticks': 0.5, 'limit_size_mult': 3}
+[    7.3 min]   L grid am setting 24: {'inside_prob': 0.8, 'level_p_ticks': 0.7, 'limit_size_mult': 1}
+[    7.6 min]   L grid am setting 25: {'inside_prob': 0.8, 'level_p_ticks': 0.7, 'limit_size_mult': 2}
+[    7.8 min]   L grid am setting 26: {'inside_prob': 0.8, 'level_p_ticks': 0.7, 'limit_size_mult': 3}
+[    7.8 min]   L setting frozen for am: {'inside_prob': 0.8, 'level_p_ticks': 0.35, 'limit_size_mult': 1} (sum of squared log-errors 5.017)
+[    8.9 min]   T check XST_a01 done
+[    9.6 min]   T check XST_a02 done
+[   10.3 min]   T check XST_a03 done
+[   10.3 min] family latent: first three viable draws
+[   10.3 min]   reference viability XST_l01: viable=True fail=0.00 wild=0.00 volume=24818
+[   10.4 min]   reference viability XST_l02: viable=True fail=0.00 wild=0.00 volume=33402
+[   10.4 min]   reference viability XST_l03: viable=True fail=0.00 wild=0.00 volume=21120
+[   10.6 min]   L grid latent setting 0: {'inside_prob': 0.4, 'level_p_ticks': 0.35, 'limit_size_mult': 1}
+[   10.8 min]   L grid latent setting 1: {'inside_prob': 0.4, 'level_p_ticks': 0.35, 'limit_size_mult': 2}
+[   11.0 min]   L grid latent setting 2: {'inside_prob': 0.4, 'level_p_ticks': 0.35, 'limit_size_mult': 3}
+[   11.2 min]   L grid latent setting 3: {'inside_prob': 0.4, 'level_p_ticks': 0.5, 'limit_size_mult': 1}
+[   11.3 min]   L grid latent setting 4: {'inside_prob': 0.4, 'level_p_ticks': 0.5, 'limit_size_mult': 2}
+[   11.5 min]   L grid latent setting 5: {'inside_prob': 0.4, 'level_p_ticks': 0.5, 'limit_size_mult': 3}
+[   11.7 min]   L grid latent setting 6: {'inside_prob': 0.4, 'level_p_ticks': 0.7, 'limit_size_mult': 1}
+[   11.8 min]   L grid latent setting 7: {'inside_prob': 0.4, 'level_p_ticks': 0.7, 'limit_size_mult': 2}
+[   12.0 min]   L grid latent setting 8: {'inside_prob': 0.4, 'level_p_ticks': 0.7, 'limit_size_mult': 3}
+[   12.0 min]   L setting frozen for latent: {'level_p_ticks': 0.35, 'limit_size_mult': 1} (sum of squared log-errors 11.136)
+[   12.7 min]   T check XST_l01 done
+[   13.2 min]   T check XST_l02 done
+[   14.0 min]   T check XST_l03 done
+[   14.5 min]     XST_a01 L fund_vol 0.12600 -> ratio 0.7600
+[   15.0 min]     XST_a01 L fund_vol 0.15159 -> ratio 1.1084
+[   15.5 min]     XST_a01 L fund_vol 0.14412 -> ratio 0.9957
+[   15.7 min]   XST_a01 L: passes=False top of book | ratio 0.987 [0.933, 1.034] spread 1.04 t / 1.97 bp (ref 10.59) tob/v10 0.0649
+[   16.1 min]     XST_a02 L fund_vol 0.24457 -> ratio 0.0696
+[   16.4 min]     XST_a02 L fund_vol 0.97234 -> ratio 0.0335
+[   16.7 min]     XST_a02 L fund_vol 1.22287 -> ratio 0.0321
+[   16.7 min]     XST_a02 L fund_vol 1.22287 -> ratio 0.0321
+[   16.8 min]   XST_a02 L: passes=False variance not matched | ratio 0.029 [0.024, 0.036] spread 1.15 t / 2.18 bp (ref 15.67) tob/v10 0.0129
+[   17.2 min]     XST_a03 L fund_vol 0.18888 -> ratio 0.3975
+[   17.6 min]     XST_a03 L fund_vol 0.31419 -> ratio 0.6615
+[   17.9 min]     XST_a03 L fund_vol 0.40515 -> ratio 0.6252
+[   18.4 min]     XST_a03 L fund_vol 0.53742 -> ratio 0.4900
+[   18.5 min]   XST_a03 L: passes=False variance not matched; top of book | ratio 0.457 [0.346, 0.587] spread 1.14 t / 2.18 bp (ref 12.70) tob/v10 0.0156
+[   19.4 min]     XST_a04 L fund_vol 0.11985 -> ratio 0.1740
+[   19.7 min]     XST_a04 L fund_vol 0.30136 -> ratio 0.3528
+[   20.1 min]     XST_a04 L fund_vol 0.53213 -> ratio 0.2814
+[   20.4 min]     XST_a04 L fund_vol 0.59927 -> ratio 0.2683
+[   20.5 min]   XST_a04 L: passes=False variance not matched | ratio 0.337 [0.243, 0.516] spread 1.16 t / 2.20 bp (ref 12.14) tob/v10 0.0117
+[   21.6 min]     XST_a05 L fund_vol 0.17353 -> ratio 0.4787
+[   22.1 min]     XST_a05 L fund_vol 0.26304 -> ratio 0.8052
+[   22.4 min]     XST_a05 L fund_vol 0.30744 -> ratio 0.8996
+[   22.9 min]     XST_a05 L fund_vol 0.33997 -> ratio 0.9245
+[   23.0 min]   XST_a05 L: passes=False variance not matched; top of book | ratio 0.896 [0.599, 1.345] spread 1.13 t / 2.16 bp (ref 11.69) tob/v10 0.0173
+[   23.9 min]     XST_a06 L fund_vol 0.16921 -> ratio 0.5334
+[   24.3 min]     XST_a06 L fund_vol 0.24300 -> ratio 1.0113
+[   24.5 min]   XST_a06 L: passes=False top of book | ratio 0.962 [0.827, 1.098] spread 1.08 t / 2.05 bp (ref 10.58) tob/v10 0.0407
+[   25.3 min]     XST_a07 L fund_vol 0.28552 -> ratio 0.4200
+[   25.7 min]     XST_a07 L fund_vol 0.46206 -> ratio 0.3802
+[   26.0 min]     XST_a07 L fund_vol 0.78592 -> ratio 0.2955
+[   26.3 min]     XST_a07 L fund_vol 1.42761 -> ratio 0.2595
+[   26.5 min]   XST_a07 L: passes=False variance not matched | ratio 0.240 [0.201, 0.288] spread 1.15 t / 2.19 bp (ref 12.13) tob/v10 0.0110
+[   27.5 min]     XST_a08 L fund_vol 0.14452 -> ratio 0.4876
+[   27.9 min]     XST_a08 L fund_vol 0.21706 -> ratio 1.3135
+[   28.3 min]     XST_a08 L fund_vol 0.19276 -> ratio 0.9811
+[   28.4 min]   XST_a08 L: passes=False top of book | ratio 0.992 [0.900, 1.083] spread 1.03 t / 1.96 bp (ref 10.16) tob/v10 0.0874
+[   29.4 min]     XST_a09 L fund_vol 0.13595 -> ratio 0.8472
+[   29.9 min]     XST_a09 L fund_vol 0.15491 -> ratio 1.1058
+[   30.3 min]     XST_a09 L fund_vol 0.14745 -> ratio 0.9951
+[   30.4 min]   XST_a09 L: passes=False top of book | ratio 1.003 [0.966, 1.039] spread 1.05 t / 1.99 bp (ref 10.45) tob/v10 0.0508
+[   31.3 min]     XST_a10 L fund_vol 0.29273 -> ratio 0.5211
+[   31.7 min]     XST_a10 L fund_vol 0.42530 -> ratio 0.6207
+[   32.0 min]     XST_a10 L fund_vol 0.56618 -> ratio 0.5526
+[   32.4 min]     XST_a10 L fund_vol 0.79882 -> ratio 0.4422
+[   32.5 min]   XST_a10 L: passes=False variance not matched | ratio 0.404 [0.306, 0.536] spread 1.17 t / 2.23 bp (ref 12.35) tob/v10 0.0123
+[   33.5 min]     XST_a11 L fund_vol 0.15102 -> ratio 0.8148
+[   33.9 min]     XST_a11 L fund_vol 0.17548 -> ratio 1.0610
+[   34.3 min]     XST_a11 L fund_vol 0.16975 -> ratio 1.0079
+[   34.5 min]   XST_a11 L: passes=False top of book | ratio 1.006 [0.904, 1.088] spread 1.06 t / 2.02 bp (ref 11.01) tob/v10 0.0403
+[   35.4 min]     XST_a12 L fund_vol 0.15529 -> ratio 0.4741
+[   35.8 min]     XST_a12 L fund_vol 0.23654 -> ratio 1.2094
+[   36.1 min]     XST_a12 L fund_vol 0.21653 -> ratio 1.0105
+[   36.3 min]   XST_a12 L: passes=False top of book | ratio 1.040 [0.944, 1.134] spread 1.05 t / 2.00 bp (ref 10.51) tob/v10 0.0540
+[   37.1 min]     XST_a13 L fund_vol 0.11650 -> ratio 0.7689
+[   37.5 min]     XST_a13 L fund_vol 0.13934 -> ratio 1.0609
+[   37.9 min]     XST_a13 L fund_vol 0.13490 -> ratio 1.0239
+[   38.2 min]     XST_a13 L fund_vol 0.13328 -> ratio 0.9876
+[   38.3 min]   XST_a13 L: passes=False top of book | ratio 0.968 [0.911, 1.023] spread 1.05 t / 2.00 bp (ref 10.49) tob/v10 0.0507
+[   39.3 min]     XST_a14 L fund_vol 0.19187 -> ratio 0.6801
+[   39.7 min]     XST_a14 L fund_vol 0.24401 -> ratio 1.0233
+[   40.1 min]     XST_a14 L fund_vol 0.24083 -> ratio 1.0005
+[   40.2 min]   XST_a14 L: passes=False top of book | ratio 1.023 [0.955, 1.088] spread 1.06 t / 2.02 bp (ref 10.68) tob/v10 0.0450
+[   41.0 min]     XST_a15 L fund_vol 0.10884 -> ratio 0.0674
+[   41.3 min]     XST_a15 L fund_vol 0.43983 -> ratio 0.0599
+[   41.6 min]     XST_a15 L fund_vol 0.54419 -> ratio 0.0508
+[   41.6 min]     XST_a15 L fund_vol 0.54419 -> ratio 0.0508
+[   41.7 min]   XST_a15 L: passes=False variance not matched | ratio 0.043 [0.034, 0.055] spread 1.16 t / 2.20 bp (ref 12.97) tob/v10 0.0130
+[   42.5 min]     XST_a16 L fund_vol 0.15738 -> ratio 0.2437
+[   42.8 min]     XST_a16 L fund_vol 0.33438 -> ratio 0.1964
+[   43.1 min]     XST_a16 L fund_vol 0.78689 -> ratio 0.1084
+[   43.1 min]     XST_a16 L fund_vol 0.78689 -> ratio 0.1084
+[   43.2 min]   XST_a16 L: passes=False variance not matched | ratio 0.123 [0.087, 0.177] spread 1.15 t / 2.18 bp (ref 12.38) tob/v10 0.0138
+[   44.0 min]     XST_a17 L fund_vol 0.21676 -> ratio 0.3246
+[   44.3 min]     XST_a17 L fund_vol 0.39900 -> ratio 0.2444
+[   44.6 min]     XST_a17 L fund_vol 0.84653 -> ratio 0.1568
+[   44.9 min]     XST_a17 L fund_vol 1.08381 -> ratio 0.1503
+[   45.0 min]   XST_a17 L: passes=False variance not matched | ratio 0.111 [0.084, 0.153] spread 1.14 t / 2.18 bp (ref 12.95) tob/v10 0.0126
+[   45.8 min]     XST_a18 L fund_vol 0.24311 -> ratio 0.3721
+[   46.2 min]     XST_a18 L fund_vol 0.41802 -> ratio 0.3047
+[   46.5 min]     XST_a18 L fund_vol 0.79420 -> ratio 0.1855
+[   46.8 min]     XST_a18 L fund_vol 1.21555 -> ratio 0.1582
+[   46.9 min]   XST_a18 L: passes=False variance not matched | ratio 0.131 [0.102, 0.167] spread 1.15 t / 2.18 bp (ref 12.21) tob/v10 0.0124
+[   47.9 min]     XST_a19 L fund_vol 0.25186 -> ratio 0.6593
+[   48.3 min]     XST_a19 L fund_vol 0.32531 -> ratio 0.8730
+[   48.7 min]     XST_a19 L fund_vol 0.36516 -> ratio 0.9563
+[   49.1 min]     XST_a19 L fund_vol 0.39164 -> ratio 0.9966
+[   49.3 min]   XST_a19 L: passes=False variance not matched | ratio 0.895 [0.742, 1.047] spread 1.16 t / 2.20 bp (ref 12.00) tob/v10 0.0130
+[   50.1 min]     XST_a20 L fund_vol 0.10083 -> ratio 0.3608
+[   50.5 min]     XST_a20 L fund_vol 0.17605 -> ratio 1.0347
+[   50.8 min]     XST_a20 L fund_vol 0.17298 -> ratio 1.0002
+[   51.0 min]   XST_a20 L: passes=False top of book | ratio 0.959 [0.822, 1.106] spread 1.06 t / 2.01 bp (ref 11.70) tob/v10 0.0518
+[   51.7 min]     XST_a21 L fund_vol 0.11888 -> ratio 0.0582
+[   52.0 min]     XST_a21 L fund_vol 0.51664 -> ratio 0.0411
+[   52.3 min]     XST_a21 L fund_vol 0.59439 -> ratio 0.0381
+[   52.3 min]     XST_a21 L fund_vol 0.59439 -> ratio 0.0381
+[   52.4 min]   XST_a21 L: passes=False variance not matched | ratio 0.047 [0.037, 0.061] spread 1.15 t / 2.19 bp (ref 13.22) tob/v10 0.0129
+[   53.4 min]     XST_a22 L fund_vol 0.13865 -> ratio 0.7661
+[   53.8 min]     XST_a22 L fund_vol 0.16614 -> ratio 1.1027
+[   54.2 min]     XST_a22 L fund_vol 0.15826 -> ratio 1.0059
+[   54.4 min]   XST_a22 L: passes=False top of book | ratio 1.014 [0.963, 1.064] spread 1.05 t / 1.99 bp (ref 10.45) tob/v10 0.0619
+[   55.2 min]     XST_a23 L fund_vol 0.16800 -> ratio 0.5188
+[   55.5 min]     XST_a23 L fund_vol 0.24461 -> ratio 0.9937
+[   55.7 min]   XST_a23 L: passes=False top of book | ratio 1.010 [0.917, 1.099] spread 1.09 t / 2.07 bp (ref 11.59) tob/v10 0.0363
+[   56.6 min]     XST_a24 L fund_vol 0.18014 -> ratio 0.5774
+[   57.0 min]     XST_a24 L fund_vol 0.24863 -> ratio 1.0664
+[   57.4 min]     XST_a24 L fund_vol 0.24047 -> ratio 1.0156
+[   57.5 min]   XST_a24 L: passes=False top of book | ratio 1.073 [0.997, 1.149] spread 1.08 t / 2.05 bp (ref 11.26) tob/v10 0.0422
+[   58.6 min]     XST_a25 L fund_vol 0.10926 -> ratio 0.6052
+[   59.0 min]     XST_a25 L fund_vol 0.14730 -> ratio 1.2561
+[   59.5 min]     XST_a25 L fund_vol 0.13363 -> ratio 0.9944
+[   59.6 min]   XST_a25 L: passes=False top of book | ratio 1.037 [0.977, 1.094] spread 1.02 t / 1.94 bp (ref 10.16) tob/v10 0.0963
+[   60.5 min]     XST_a26 L fund_vol 0.19415 -> ratio 0.5904
+[   60.9 min]     XST_a26 L fund_vol 0.26500 -> ratio 0.9902
+[   61.0 min]   XST_a26 L: passes=False top of book | ratio 0.960 [0.882, 1.041] spread 1.09 t / 2.08 bp (ref 11.35) tob/v10 0.0365
+[   62.1 min]     XST_a27 L fund_vol 0.10869 -> ratio 0.5053
+[   62.6 min]     XST_a27 L fund_vol 0.16037 -> ratio 1.3040
+[   63.1 min]     XST_a27 L fund_vol 0.14292 -> ratio 1.0054
+[   63.2 min]   XST_a27 L: passes=False top of book | ratio 1.053 [0.948, 1.161] spread 1.02 t / 1.94 bp (ref 10.34) tob/v10 0.1019
+[   64.2 min]     XST_a28 L fund_vol 0.10514 -> ratio 0.5950
+[   64.7 min]     XST_a28 L fund_vol 0.14296 -> ratio 1.2770
+[   65.1 min]     XST_a28 L fund_vol 0.12894 -> ratio 0.9919
+[   65.2 min]   XST_a28 L: passes=False top of book | ratio 0.992 [0.916, 1.063] spread 1.02 t / 1.95 bp (ref 10.18) tob/v10 0.0897
+[   66.1 min]     XST_a29 L fund_vol 0.19255 -> ratio 0.1620
+[   66.4 min]     XST_a29 L fund_vol 0.50172 -> ratio 0.1504
+[   66.7 min]     XST_a29 L fund_vol 0.96277 -> ratio 0.1351
+[   66.7 min]     XST_a29 L fund_vol 0.96277 -> ratio 0.1351
+[   66.8 min]   XST_a29 L: passes=False variance not matched | ratio 0.097 [0.077, 0.127] spread 1.16 t / 2.20 bp (ref 13.75) tob/v10 0.0109
+[   67.8 min]     XST_a30 L fund_vol 0.22384 -> ratio 0.6130
+[   68.2 min]     XST_a30 L fund_vol 0.29983 -> ratio 0.9781
+[   68.7 min]     XST_a30 L fund_vol 0.31798 -> ratio 1.0520
+[   69.1 min]     XST_a30 L fund_vol 0.30533 -> ratio 1.0166
+[   69.3 min]   XST_a30 L: passes=False top of book | ratio 1.043 [0.971, 1.118] spread 1.09 t / 2.06 bp (ref 11.61) tob/v10 0.0329
+[   69.6 min]     XST_l01 L fund_vol 0.13236 -> ratio 1.1188
+[   69.9 min]     XST_l01 L fund_vol 0.00000 -> ratio 0.0000
+[   70.2 min]     XST_l01 L fund_vol 0.12513 -> ratio 0.9954
+[   70.3 min]   XST_l01 L: passes=False spread; top of book | ratio 1.046 [1.011, 1.084] spread 1.36 t / 2.59 bp (ref 10.23) tob/v10 0.0844
+[   70.6 min]     XST_l02 L fund_vol 0.07103 -> ratio 0.9776
+[   70.8 min]     XST_l02 L fund_vol 0.07535 -> ratio 1.1025
+[   71.0 min]     XST_l02 L fund_vol 0.07182 -> ratio 0.9993
+[   71.1 min]   XST_l02 L: passes=False spread; top of book | ratio 0.971 [0.935, 1.013] spread 1.30 t / 2.48 bp (ref 10.34) tob/v10 0.0622
+[   71.4 min]     XST_l03 L fund_vol 0.13354 -> ratio 1.2174
+[   71.7 min]     XST_l03 L fund_vol 0.00000 -> ratio 0.0000
+[   71.9 min]     XST_l03 L fund_vol 0.12103 -> ratio 0.9872
+[   72.0 min]   XST_l03 L: passes=False spread; top of book | ratio 1.029 [0.979, 1.085] spread 1.28 t / 2.43 bp (ref 10.12) tob/v10 0.1095
+[   72.5 min]     XST_l04 L fund_vol 0.14103 -> ratio 1.0048
+[   72.5 min]   XST_l04 L: passes=False spread; top of book | ratio 0.998 [0.982, 1.013] spread 1.93 t / 3.66 bp (ref 11.28) tob/v10 0.0317
+[   73.1 min]     XST_l05 L fund_vol 0.20226 -> ratio 1.0527
+[   73.4 min]     XST_l05 L fund_vol 0.00000 -> ratio 0.0000
+[   73.6 min]     XST_l05 L fund_vol 0.19713 -> ratio 0.9989
+[   73.7 min]   XST_l05 L: passes=False spread; top of book | ratio 1.012 [1.001, 1.023] spread 1.87 t / 3.55 bp (ref 10.53) tob/v10 0.0540
+[   74.2 min]     XST_l06 L fund_vol 0.15940 -> ratio 1.0372
+[   74.4 min]     XST_l06 L fund_vol 0.00000 -> ratio 0.0000
+[   74.6 min]     XST_l06 L fund_vol 0.15652 -> ratio 0.9997
+[   74.7 min]   XST_l06 L: passes=False spread; top of book | ratio 0.987 [0.972, 1.001] spread 1.82 t / 3.46 bp (ref 10.69) tob/v10 0.0431
+[   75.1 min]     XST_l07 L fund_vol 0.07790 -> ratio 0.9008
+[   75.3 min]     XST_l07 L fund_vol 0.08608 -> ratio 1.0963
+[   75.5 min]     XST_l07 L fund_vol 0.08215 -> ratio 1.0000
+[   75.5 min]   XST_l07 L: passes=False spread; top of book | ratio 1.020 [0.985, 1.059] spread 1.70 t / 3.23 bp (ref 11.85) tob/v10 0.0288
+[   76.0 min]     XST_l08 L fund_vol 0.05739 -> ratio 1.2227
+[   76.2 min]     XST_l08 L fund_vol 0.00000 -> ratio 0.0011
+[   76.4 min]     XST_l08 L fund_vol 0.05190 -> ratio 1.0075
+[   76.5 min]   XST_l08 L: passes=False top of book | ratio 1.034 [0.945, 1.141] spread 1.23 t / 2.34 bp (ref 10.13) tob/v10 0.0650
+[   77.0 min]     XST_l09 L fund_vol 0.08194 -> ratio 1.0579
+[   77.2 min]     XST_l09 L fund_vol 0.00000 -> ratio 0.0019
+[   77.4 min]     XST_l09 L fund_vol 0.07966 -> ratio 1.0104
+[   77.5 min]   XST_l09 L: passes=False spread; top of book | ratio 0.934 [0.869, 1.005] spread 1.56 t / 2.96 bp (ref 10.75) tob/v10 0.0302
+[   77.9 min]     XST_l10 L fund_vol 0.14749 -> ratio 1.0161
+[   78.0 min]   XST_l10 L: passes=False spread; top of book | ratio 1.012 [0.996, 1.028] spread 1.94 t / 3.68 bp (ref 11.11) tob/v10 0.0395
+[   78.5 min]     XST_l11 L fund_vol 0.05045 -> ratio 0.9235
+[   78.7 min]     XST_l11 L fund_vol 0.05506 -> ratio 1.0999
+[   78.9 min]     XST_l11 L fund_vol 0.05250 -> ratio 1.0007
+[   79.0 min]   XST_l11 L: passes=False top of book | ratio 1.029 [0.995, 1.064] spread 1.17 t / 2.22 bp (ref 10.07) tob/v10 0.1065
+[   79.8 min]     XST_l12 L fund_vol 0.14641 -> ratio 1.0491
+[   80.3 min]     XST_l12 L fund_vol 0.00000 -> ratio 0.0000
+[   80.6 min]     XST_l12 L fund_vol 0.14294 -> ratio 0.9991
+[   80.7 min]   XST_l12 L: passes=False spread; top of book | ratio 1.013 [0.998, 1.028] spread 1.42 t / 2.69 bp (ref 10.27) tob/v10 0.0557
+[   81.2 min]     XST_l13 L fund_vol 0.23565 -> ratio 1.2826
+[   81.5 min]     XST_l13 L fund_vol 0.00000 -> ratio 0.0000
+[   81.7 min]     XST_l13 L fund_vol 0.20808 -> ratio 0.9782
+[   81.9 min]     XST_l13 L fund_vol 0.21017 -> ratio 0.9989
+[   82.0 min]   XST_l13 L: passes=False spread; top of book | ratio 0.984 [0.936, 1.030] spread 1.63 t / 3.10 bp (ref 10.41) tob/v10 0.0478
+[   82.5 min]     XST_l14 L fund_vol 0.17135 -> ratio 1.1585
+[   82.7 min]     XST_l14 L fund_vol 0.00000 -> ratio 0.0000
+[   83.0 min]     XST_l14 L fund_vol 0.15920 -> ratio 0.9928
+[   83.0 min]   XST_l14 L: passes=False spread; top of book | ratio 1.044 [1.004, 1.086] spread 1.54 t / 2.92 bp (ref 10.37) tob/v10 0.0624
+[   83.5 min]     XST_l15 L fund_vol 0.24554 -> ratio 0.6500
+[   83.7 min]     XST_l15 L fund_vol 0.31942 -> ratio 1.0996
+[   83.8 min]     XST_l15 L fund_vol 0.30460 -> ratio 0.9977
+[   83.9 min]   XST_l15 L: passes=False spread; top of book | ratio 1.118 [1.047, 1.197] spread 2.95 t / 5.61 bp (ref 16.10) tob/v10 0.0166
+[   84.5 min]     XST_l16 L fund_vol 0.15714 -> ratio 1.0619
+[   84.9 min]     XST_l16 L fund_vol 0.00000 -> ratio 0.0000
+[   85.1 min]     XST_l16 L fund_vol 0.15249 -> ratio 0.9984
+[   85.2 min]   XST_l16 L: passes=False spread; top of book | ratio 1.009 [0.998, 1.020] spread 1.49 t / 2.84 bp (ref 10.23) tob/v10 0.0838
+[   86.0 min]     XST_l17 L fund_vol 0.12765 -> ratio 1.0307
+[   86.4 min]     XST_l17 L fund_vol 0.00000 -> ratio 0.0000
+[   86.7 min]     XST_l17 L fund_vol 0.12574 -> ratio 0.9986
+[   86.8 min]   XST_l17 L: passes=False spread; top of book | ratio 0.993 [0.981, 1.005] spread 1.36 t / 2.59 bp (ref 10.27) tob/v10 0.0738
+[   87.3 min]     XST_l18 L fund_vol 0.13681 -> ratio 0.8997
+[   87.5 min]     XST_l18 L fund_vol 0.15128 -> ratio 1.1027
+[   87.7 min]     XST_l18 L fund_vol 0.14414 -> ratio 0.9976
+[   87.7 min]   XST_l18 L: passes=False spread; top of book | ratio 1.080 [1.001, 1.176] spread 1.47 t / 2.79 bp (ref 10.45) tob/v10 0.0513
+[   88.3 min]     XST_l19 L fund_vol 0.12898 -> ratio 1.1152
+[   88.6 min]     XST_l19 L fund_vol 0.00000 -> ratio 0.0000
+[   88.9 min]     XST_l19 L fund_vol 0.12213 -> ratio 0.9953
+[   89.0 min]   XST_l19 L: passes=False spread; top of book | ratio 1.016 [0.989, 1.042] spread 1.38 t / 2.63 bp (ref 10.19) tob/v10 0.0501
+[   89.4 min]     XST_l20 L fund_vol 0.14370 -> ratio 1.0505
+[   89.6 min]     XST_l20 L fund_vol 0.00000 -> ratio 0.0002
+[   89.7 min]     XST_l20 L fund_vol 0.14020 -> ratio 1.0016
+[   89.8 min]   XST_l20 L: passes=False spread; top of book | ratio 0.989 [0.961, 1.021] spread 1.81 t / 3.43 bp (ref 10.65) tob/v10 0.0373
+[   90.3 min]     XST_l21 L fund_vol 0.24206 -> ratio 0.8473
+[   90.5 min]     XST_l21 L fund_vol 0.27581 -> ratio 1.1070
+[   90.7 min]     XST_l21 L fund_vol 0.26243 -> ratio 1.0026
+[   90.8 min]   XST_l21 L: passes=False spread; top of book | ratio 1.060 [1.009, 1.116] spread 2.54 t / 4.81 bp (ref 13.23) tob/v10 0.0172
+[   91.5 min]     XST_l22 L fund_vol 0.27020 -> ratio 1.2407
+[   91.8 min]     XST_l22 L fund_vol 0.00000 -> ratio 0.0000
+[   92.1 min]     XST_l22 L fund_vol 0.24258 -> ratio 0.9892
+[   92.2 min]   XST_l22 L: passes=False spread; top of book | ratio 0.995 [0.971, 1.020] spread 1.78 t / 3.39 bp (ref 10.60) tob/v10 0.0566
+[   93.1 min]     XST_l23 L fund_vol 0.07384 -> ratio 1.0615
+[   93.5 min]     XST_l23 L fund_vol 0.00000 -> ratio 0.0000
+[   93.8 min]     XST_l23 L fund_vol 0.07167 -> ratio 0.9996
+[   94.0 min]   XST_l23 L: passes=False top of book | ratio 1.043 [1.004, 1.085] spread 1.09 t / 2.08 bp (ref 10.05) tob/v10 0.1810
+[   94.6 min]     XST_l24 L fund_vol 0.16496 -> ratio 0.6236
+[   94.8 min]     XST_l24 L fund_vol 0.21908 -> ratio 1.1367
+[   95.0 min]     XST_l24 L fund_vol 0.20605 -> ratio 0.9991
+[   95.1 min]   XST_l24 L: passes=False spread; top of book | ratio 1.082 [0.991, 1.186] spread 1.73 t / 3.29 bp (ref 11.28) tob/v10 0.0294
+[   96.0 min]     XST_l25 L fund_vol 0.06043 -> ratio 3.2948
+[   96.4 min]     XST_l25 L fund_vol 0.00000 -> ratio 0.0000
+[   96.8 min]     XST_l25 L fund_vol 0.03329 -> ratio 0.9314
+[   97.2 min]     XST_l25 L fund_vol 0.03438 -> ratio 1.0183
+[   97.4 min]   XST_l25 L: passes=False variance not matched; top of book | ratio 1.136 [0.874, 1.531] spread 1.01 t / 1.93 bp (ref 10.01) tob/v10 0.3137
+[   98.1 min]     XST_l26 L fund_vol 0.15497 -> ratio 1.0364
+[   98.5 min]     XST_l26 L fund_vol 0.00000 -> ratio 0.0000
+[   98.8 min]     XST_l26 L fund_vol 0.15222 -> ratio 0.9996
+[   98.9 min]   XST_l26 L: passes=False spread; top of book | ratio 1.042 [1.005, 1.080] spread 1.49 t / 2.83 bp (ref 10.59) tob/v10 0.0549
+[   99.5 min]     XST_l27 L fund_vol 0.18732 -> ratio 1.0255
+[   99.8 min]     XST_l27 L fund_vol 0.00000 -> ratio 0.0000
+[  100.0 min]     XST_l27 L fund_vol 0.18498 -> ratio 1.0001
+[  100.1 min]   XST_l27 L: passes=False spread; top of book | ratio 1.014 [1.001, 1.027] spread 1.97 t / 3.74 bp (ref 11.37) tob/v10 0.0335
+[  100.9 min]     XST_l28 L fund_vol 0.11490 -> ratio 1.0599
+[  101.3 min]     XST_l28 L fund_vol 0.00000 -> ratio 0.0000
+[  101.7 min]     XST_l28 L fund_vol 0.11160 -> ratio 0.9987
+[  101.8 min]   XST_l28 L: passes=False top of book | ratio 1.012 [0.992, 1.031] spread 1.21 t / 2.31 bp (ref 10.06) tob/v10 0.1364
+[  102.7 min]     XST_l29 L fund_vol 0.12143 -> ratio 1.0915
+[  103.1 min]     XST_l29 L fund_vol 0.00000 -> ratio 0.0000
+[  103.4 min]     XST_l29 L fund_vol 0.11622 -> ratio 0.9959
+[  103.5 min]   XST_l29 L: passes=False top of book | ratio 1.017 [0.990, 1.045] spread 1.24 t / 2.37 bp (ref 10.20) tob/v10 0.0753
+[  104.1 min]     XST_l30 L fund_vol 0.29276 -> ratio 1.2401
+[  104.3 min]     XST_l30 L fund_vol 0.00000 -> ratio 0.0000
+[  104.6 min]     XST_l30 L fund_vol 0.26290 -> ratio 0.9814
+[  104.6 min]   XST_l30 L: passes=False spread; top of book | ratio 0.993 [0.952, 1.041] spread 1.82 t / 3.46 bp (ref 10.70) tob/v10 0.0616
+[  104.6 min] kept: {'am': [], 'latent': []}; stop at step 2: True

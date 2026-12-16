@@ -22,7 +22,7 @@ market participant observes.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 import numpy as np
 
@@ -54,6 +54,11 @@ class AMParams:
     market_size_p: float = 0.35
     init_levels: int = 10
     init_qty: int = 800
+    # small-tick pilot (simrel/reports/small_tick_pilot_plan.md); the defaults leave the world unchanged
+    tick_bp: float | None = None  # None: 10 bp (p0 = 1000); otherwise price-denominated parameters are kept fixed in bp
+    level_p_ticks: float | None = None  # placement parameter in ticks of the new grid (liquid regime); None: bp-preserving
+    limit_size_mult: int = 1  # multiplier on limit-order and cancel sizes
+    contiguous: bool = False  # no new limit order opens a gap behind the best quote
 
 
 class AgentMix(ThinnedWorld):
@@ -64,6 +69,12 @@ class AgentMix(ThinnedWorld):
         lam_max = [2 * p.limit, 2 * p.limit, 8 * p.cancel, 8 * p.cancel, 2 * p.noise_market, 2 * p.noise_market,
                    3.0, 3.0, 3.0, 3.0]
         super().__init__(10, np.maximum(lam_max, 0.5), seed, stream=2)
+        self.set_tick(p.tick_bp)
+        if self.k != 1.0:  # same mechanisms in bp on a finer grid: k ticks per reference tick
+            k = self.k
+            p = replace(p, fund_vol=p.fund_vol * k, fund=p.fund * k ** (-p.fund_power), trend=p.trend / k,
+                        level_p=p.level_p_ticks if p.level_p_ticks is not None else 1.0 - (1.0 - p.level_p) ** (1.0 / k))
+        self.span = int(round(10 * self.k))  # the bp range of ten reference ticks, in ticks (used only when k != 1)
         self.p = p
         self.exo = np.random.default_rng([seed, 2, 99])  # fundamental and regime: never touched by orders
         self.exo_t = 0.0
@@ -75,7 +86,17 @@ class AgentMix(ThinnedWorld):
         self.last_mid = float(self.p0)
 
     def init_book(self, book: Book) -> None:
-        self.seed_book(book, self.p.init_levels, self.p.init_qty)
+        if self.k == 1.0 and self.p.limit_size_mult == 1:
+            self.seed_book(book, self.p.init_levels, self.p.init_qty)
+        else:
+            self.seed_book(book, self.p.init_levels, self.p.init_qty * self.p.limit_size_mult,
+                           spacing=1 if self.p.contiguous else max(int(round(self.k)), 1))
+
+    def _depth(self, book: Book, side: str) -> int:
+        return book.depth(side, 10) if self.k == 1.0 else book.depth_within(side, self.span)
+
+    def _prices(self, book: Book, side: str) -> list:
+        return book.prices(side, 10) if self.k == 1.0 else book.prices_within(side, self.span)
 
     # ---- exogenous state and signals
     def tick(self, book: Book, t: float) -> None:
@@ -103,7 +124,7 @@ class AgentMix(ThinnedWorld):
         if i in (CAN_B, CAN_A):
             side = "bid" if i == CAN_B else "ask"
             adverse = max(-self.flow, 0.0) if i == CAN_B else max(self.flow, 0.0)  # bids flee sell pressure
-            return p.cancel * book.depth(side, 10) / p.q_ref * (1.0 + p.withdraw * adverse / p.v_ref)
+            return p.cancel * self._depth(book, side) / p.q_ref * (1.0 + p.withdraw * adverse / p.v_ref)
         if (ba if i in (NOISE_MB, FUND_MB, TREND_MB) else bb) is None:
             return 0.0
         if i in (NOISE_MB, NOISE_MS):
@@ -122,7 +143,7 @@ class AgentMix(ThinnedWorld):
         if i in (LIM_B, LIM_A):
             is_buy = i == LIM_B
             same = bb if is_buy else ba
-            size = self.lot * geometric(u[0], p.limit_size_p)
+            size = self.lot * geometric(u[0], p.limit_size_p) * p.limit_size_mult
             level = 0
             if same is None:
                 price = (ba - 1 if ba is not None else ref - 1) if is_buy else (bb + 1 if bb is not None else ref + 1)
@@ -132,17 +153,19 @@ class AgentMix(ThinnedWorld):
                     level = -(1 + int(u[2] * (spread - 1)))
                 else:
                     level = geometric(u[2], p.level_p) - 1
+                    if p.contiguous and level >= 1:
+                        level = min(level, book.first_gap("bid" if is_buy else "ask", same))
                 price = same - level if is_buy else same + level
             if price > 0:
                 book.limit(is_buy, price, size)
                 self.record(t, LB if is_buy else LS, size, level, price)
         elif i in (CAN_B, CAN_A):
             side = "bid" if i == CAN_B else "ask"
-            prices = book.prices(side, 10)
+            prices = self._prices(book, side)
             if prices:
                 vols = np.cumsum([book.level_qty(side, x) for x in prices], dtype=float)
                 level = min(int(np.searchsorted(vols, u[1] * vols[-1], side="right")), len(prices) - 1)
-                size = self.lot * geometric(u[0], p.limit_size_p)
+                size = self.lot * geometric(u[0], p.limit_size_p) * p.limit_size_mult
                 book.cancel(side, prices[level], size)
                 self.record(t, CB if i == CAN_B else CS, size, level, prices[level])
         else:
