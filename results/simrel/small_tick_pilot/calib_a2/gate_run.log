@@ -137,3 +137,40 @@
 [   69.3 min]     XST_a09 T_small_nogap fund_vol 0.13595 -> ratio 0.6627
 [   70.2 min]     XST_a09 T_small_nogap fund_vol 0.17516 -> ratio 0.7523
 [   71.1 min]     XST_a09 T_small_nogap fund_vol 0.21179 -> ratio 0.6848
+[   72.0 min]     XST_a09 T_small_nogap fund_vol 0.26843 -> ratio 0.5493
+[   72.3 min]   XST_a09 T_small_nogap: variance ok=False ratio 0.446 [0.329, 0.588] depth/bp 111.8 (ref 110.8)
+[   73.1 min]     XST_a10 T_small_nogap fund_vol 0.29273 -> ratio 0.1413
+[   73.8 min]     XST_a10 T_small_nogap fund_vol 0.58546 -> ratio 0.0600
+[   74.0 min]   XST_a10 T_small_nogap: variance ok=False ratio 0.047 [0.034, 0.063] depth/bp 87.0 (ref 77.7)
+[   75.0 min]     XST_a12 T_small_nogap fund_vol 0.15529 -> ratio 0.3948
+[   75.8 min]     XST_a12 T_small_nogap fund_vol 0.25921 -> ratio 0.6098
+[   76.5 min]     XST_a12 T_small_nogap fund_vol 0.31059 -> ratio 0.5836
+[   76.7 min]   XST_a12 T_small_nogap: variance ok=False ratio 0.506 [0.399, 0.643] depth/bp 104.8 (ref 97.2)
+[   77.4 min]     XST_a13 T_small_nogap fund_vol 0.11650 -> ratio 0.4897
+[   78.1 min]     XST_a13 T_small_nogap fund_vol 0.17460 -> ratio 0.4039
+[   78.6 min]     XST_a13 T_small_nogap fund_vol 0.23299 -> ratio 0.3045
+[   78.8 min]   XST_a13 T_small_nogap: variance ok=False ratio 0.226 [0.166, 0.300] depth/bp 82.7 (ref 87.4)
+[   79.5 min]     XST_l01 T_small_nogap fund_vol 0.13236 -> ratio 0.7074
+[   80.1 min]     XST_l01 T_small_nogap fund_vol 0.16505 -> ratio 1.0392
+[   80.7 min]     XST_l01 T_small_nogap fund_vol 0.16153 -> ratio 1.0085
+[   80.9 min]   XST_l01 T_small_nogap: variance ok=True ratio 1.064 [1.029, 1.099] depth/bp 184.2 (ref 151.2)
+[   81.3 min]     XST_l02 T_small_nogap fund_vol 0.07103 -> ratio 0.7715
+[   81.8 min]     XST_l02 T_small_nogap fund_vol 0.08481 -> ratio 1.0572
+[   82.2 min]     XST_l02 T_small_nogap fund_vol 0.08224 -> ratio 0.9995
+[   82.3 min]   XST_l02 T_small_nogap: variance ok=True ratio 0.985 [0.937, 1.037] depth/bp 133.3 (ref 107.1)
+[   82.9 min]     XST_l03 T_small_nogap fund_vol 0.13354 -> ratio 0.7478
+[   83.5 min]     XST_l03 T_small_nogap fund_vol 0.16196 -> ratio 1.0549
+[   84.1 min]     XST_l03 T_small_nogap fund_vol 0.15726 -> ratio 0.9979
+[   84.4 min]   XST_l03 T_small_nogap: variance ok=True ratio 1.060 [1.005, 1.120] depth/bp 185.4 (ref 155.6)
+[   84.7 min]     XST_l04 T_small_nogap fund_vol 0.14103 -> ratio 0.8477
+[   85.1 min]     XST_l04 T_small_nogap fund_vol 0.16065 -> ratio 1.0831
+[   85.5 min]     XST_l04 T_small_nogap fund_vol 0.15401 -> ratio 1.0029
+[   85.6 min]   XST_l04 T_small_nogap: variance ok=True ratio 1.020 [1.001, 1.039] depth/bp 109.0 (ref 93.2)
+[   86.1 min]     XST_l05 T_small_nogap fund_vol 0.20226 -> ratio 0.7888
+[   86.6 min]     XST_l05 T_small_nogap fund_vol 0.23885 -> ratio 1.0675
+[   87.0 min]     XST_l05 T_small_nogap fund_vol 0.23052 -> ratio 1.0030
+[   87.2 min]   XST_l05 T_small_nogap: variance ok=True ratio 1.027 [1.014, 1.040] depth/bp 142.0 (ref 125.8)
+[   87.6 min]     XST_l06 T_small_nogap fund_vol 0.15940 -> ratio 0.7253
+[   88.0 min]     XST_l06 T_small_nogap fund_vol 0.19631 -> ratio 1.0447
+[   88.3 min]     XST_l06 T_small_nogap fund_vol 0.19157 -> ratio 1.0027
+[   88.5 min]   XST_l06 T_small_nogap: variance ok=True ratio 1.016 [0.991, 1.040] depth/bp 112.1 (ref 98.9)

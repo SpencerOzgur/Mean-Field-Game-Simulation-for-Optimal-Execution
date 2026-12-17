@@ -1,0 +1,528 @@
+{
+  "addendum": "small_tick_pilot_addendum2.md (b5365df)",
+  "agent_mix_kept": [
+    "XST_a06",
+    "XST_a08",
+    "XST_a09",
+    "XST_a10",
+    "XST_a12",
+    "XST_a13"
+  ],
+  "latent_kept": [
+    "XST_l01",
+    "XST_l02",
+    "XST_l03",
+    "XST_l04",
+    "XST_l05",
+    "XST_l06"
+  ],
+  "latent_only": false,
+  "markets": [
+    "XST_a06",
+    "XST_a08",
+    "XST_a09",
+    "XST_a10",
+    "XST_a12",
+    "XST_a13",
+    "XST_l01",
+    "XST_l02",
+    "XST_l03",
+    "XST_l04",
+    "XST_l05",
+    "XST_l06"
+  ],
+  "configs": {
+    "XST_a06": {
+      "ref": {
+        "kw": {},
+        "fund_vol": null,
+        "volume": 44275.0,
+        "calibrated": true
+      },
+      "T_large": {
+        "kw": {
+          "tick_bp": 4.3308791684712
+        },
+        "fund_vol": 0.1692107659157821,
+        "volume": 43390.0,
+        "calibrated": true
+      },
+      "T_medium": {
+        "kw": {
+          "tick_bp": 0.99000099000099
+        },
+        "fund_vol": 0.1742552229043046,
+        "volume": 43387.5,
+        "calibrated": true
+      },
+      "T_small": {
+        "kw": {
+          "tick_bp": 0.3000030000300003
+        },
+        "fund_vol": 0.1773033098807307,
+        "volume": 45417.5,
+        "calibrated": true
+      },
+      "T_small_nogap": {
+        "kw": {
+          "tick_bp": 0.3000030000300003,
+          "contiguous": true
+        },
+        "fund_vol": 0.3384215318315643,
+        "volume": 109272.5,
+        "calibrated": false
+      }
+    },
+    "XST_a08": {
+      "ref": {
+        "kw": {},
+        "fund_vol": null,
+        "volume": 42282.5,
+        "calibrated": true
+      },
+      "T_large": {
+        "kw": {
+          "tick_bp": 4.3308791684712
+        },
+        "fund_vol": 0.1445192755209923,
+        "volume": 39835.0,
+        "calibrated": true
+      },
+      "T_medium": {
+        "kw": {
+          "tick_bp": 0.99000099000099
+        },
+        "fund_vol": 0.1510449842895927,
+        "volume": 40367.5,
+        "calibrated": true
+      },
+      "T_small": {
+        "kw": {
+          "tick_bp": 0.3000030000300003
+        },
+        "fund_vol": 0.1565687941636332,
+        "volume": 42330.0,
+        "calibrated": true
+      },
+      "T_small_nogap": {
+        "kw": {
+          "tick_bp": 0.3000030000300003,
+          "contiguous": true
+        },
+        "fund_vol": 0.2460091360157741,
+        "volume": 80782.5,
+        "calibrated": false
+      }
+    },
+    "XST_a09": {
+      "ref": {
+        "kw": {},
+        "fund_vol": null,
+        "volume": 64917.5,
+        "calibrated": true
+      },
+      "T_large": {
+        "kw": {
+          "tick_bp": 4.3308791684712
+        },
+        "fund_vol": 0.1359473959044622,
+        "volume": 60517.5,
+        "calibrated": true
+      },
+      "T_medium": {
+        "kw": {
+          "tick_bp": 0.99000099000099
+        },
+        "fund_vol": 0.1378641860408371,
+        "volume": 59655.0,
+        "calibrated": true
+      },
+      "T_small": {
+        "kw": {
+          "tick_bp": 0.3000030000300003
+        },
+        "fund_vol": 0.1359473959044622,
+        "volume": 61707.5,
+        "calibrated": true
+      },
+      "T_small_nogap": {
+        "kw": {
+          "tick_bp": 0.3000030000300003,
+          "contiguous": true
+        },
+        "fund_vol": 0.2684286893168046,
+        "volume": 153222.5,
+        "calibrated": false
+      }
+    },
+    "XST_a10": {
+      "ref": {
+        "kw": {},
+        "fund_vol": null,
+        "volume": 97590.0,
+        "calibrated": true
+      },
+      "T_large": {
+        "kw": {
+          "tick_bp": 4.3308791684712
+        },
+        "fund_vol": 0.2777815418192185,
+        "volume": 104145.0,
+        "calibrated": true
+      },
+      "T_medium": {
+        "kw": {
+          "tick_bp": 0.99000099000099
+        },
+        "fund_vol": 0.2824523971232644,
+        "volume": 104267.5,
+        "calibrated": true
+      },
+      "T_small": {
+        "kw": {
+          "tick_bp": 0.3000030000300003
+        },
+        "fund_vol": 0.2851734273816824,
+        "volume": 106235.0,
+        "calibrated": true
+      },
+      "T_small_nogap": {
+        "kw": {
+          "tick_bp": 0.3000030000300003,
+          "contiguous": true
+        },
+        "fund_vol": 0.585456989151421,
+        "volume": 146217.5,
+        "calibrated": false
+      }
+    },
+    "XST_a12": {
+      "ref": {
+        "kw": {},
+        "fund_vol": null,
+        "volume": 50767.5,
+        "calibrated": true
+      },
+      "T_large": {
+        "kw": {
+          "tick_bp": 4.3308791684712
+        },
+        "fund_vol": 0.153409013231789,
+        "volume": 48955.0,
+        "calibrated": true
+      },
+      "T_medium": {
+        "kw": {
+          "tick_bp": 0.99000099000099
+        },
+        "fund_vol": 0.1603029777748705,
+        "volume": 48367.5,
+        "calibrated": true
+      },
+      "T_small": {
+        "kw": {
+          "tick_bp": 0.3000030000300003
+        },
+        "fund_vol": 0.1655524950243433,
+        "volume": 49562.5,
+        "calibrated": true
+      },
+      "T_small_nogap": {
+        "kw": {
+          "tick_bp": 0.3000030000300003,
+          "contiguous": true
+        },
+        "fund_vol": 0.3105895768471088,
+        "volume": 102227.5,
+        "calibrated": false
+      }
+    },
+    "XST_a13": {
+      "ref": {
+        "kw": {},
+        "fund_vol": null,
+        "volume": 49642.5,
+        "calibrated": true
+      },
+      "T_large": {
+        "kw": {
+          "tick_bp": 4.3308791684712
+        },
+        "fund_vol": 0.1164962625519287,
+        "volume": 49557.5,
+        "calibrated": true
+      },
+      "T_medium": {
+        "kw": {
+          "tick_bp": 0.99000099000099
+        },
+        "fund_vol": 0.1164962625519287,
+        "volume": 47445.0,
+        "calibrated": true
+      },
+      "T_small": {
+        "kw": {
+          "tick_bp": 0.3000030000300003
+        },
+        "fund_vol": 0.1196910564986266,
+        "volume": 48147.5,
+        "calibrated": true
+      },
+      "T_small_nogap": {
+        "kw": {
+          "tick_bp": 0.3000030000300003,
+          "contiguous": true
+        },
+        "fund_vol": 0.2329925251038575,
+        "volume": 127880.0,
+        "calibrated": false
+      }
+    },
+    "XST_l01": {
+      "ref": {
+        "kw": {},
+        "fund_vol": null,
+        "volume": 24817.5,
+        "calibrated": true
+      },
+      "T_large": {
+        "kw": {
+          "tick_bp": 4.3308791684712
+        },
+        "fund_vol": 0.1270940289339832,
+        "volume": 24817.5,
+        "calibrated": true
+      },
+      "T_medium": {
+        "kw": {
+          "tick_bp": 0.99000099000099
+        },
+        "fund_vol": 0.1274837068311702,
+        "volume": 24817.5,
+        "calibrated": true
+      },
+      "T_small": {
+        "kw": {
+          "tick_bp": 0.3000030000300003
+        },
+        "fund_vol": 0.1323563185548655,
+        "volume": 24817.5,
+        "calibrated": true
+      },
+      "T_small_nogap": {
+        "kw": {
+          "tick_bp": 0.3000030000300003,
+          "contiguous": true
+        },
+        "fund_vol": 0.1615328478314159,
+        "volume": 24817.5,
+        "calibrated": true
+      }
+    },
+    "XST_l02": {
+      "ref": {
+        "kw": {},
+        "fund_vol": null,
+        "volume": 33402.5,
+        "calibrated": true
+      },
+      "T_large": {
+        "kw": {
+          "tick_bp": 4.3308791684712
+        },
+        "fund_vol": 0.0696525269487517,
+        "volume": 33402.5,
+        "calibrated": true
+      },
+      "T_medium": {
+        "kw": {
+          "tick_bp": 0.99000099000099
+        },
+        "fund_vol": 0.0694672409621265,
+        "volume": 33402.5,
+        "calibrated": true
+      },
+      "T_small": {
+        "kw": {
+          "tick_bp": 0.3000030000300003
+        },
+        "fund_vol": 0.0710311061584788,
+        "volume": 33402.5,
+        "calibrated": true
+      },
+      "T_small_nogap": {
+        "kw": {
+          "tick_bp": 0.3000030000300003,
+          "contiguous": true
+        },
+        "fund_vol": 0.0822411679622074,
+        "volume": 33402.5,
+        "calibrated": true
+      }
+    },
+    "XST_l03": {
+      "ref": {
+        "kw": {},
+        "fund_vol": null,
+        "volume": 21120.0,
+        "calibrated": true
+      },
+      "T_large": {
+        "kw": {
+          "tick_bp": 4.3308791684712
+        },
+        "fund_vol": 0.1257787206113223,
+        "volume": 21120.0,
+        "calibrated": true
+      },
+      "T_medium": {
+        "kw": {
+          "tick_bp": 0.99000099000099
+        },
+        "fund_vol": 0.1258858267636435,
+        "volume": 21120.0,
+        "calibrated": true
+      },
+      "T_small": {
+        "kw": {
+          "tick_bp": 0.3000030000300003
+        },
+        "fund_vol": 0.1314306987971719,
+        "volume": 21120.0,
+        "calibrated": true
+      },
+      "T_small_nogap": {
+        "kw": {
+          "tick_bp": 0.3000030000300003,
+          "contiguous": true
+        },
+        "fund_vol": 0.157256490455092,
+        "volume": 21120.0,
+        "calibrated": true
+      }
+    },
+    "XST_l04": {
+      "ref": {
+        "kw": {},
+        "fund_vol": null,
+        "volume": 42785.0,
+        "calibrated": true
+      },
+      "T_large": {
+        "kw": {
+          "tick_bp": 4.3308791684712
+        },
+        "fund_vol": 0.1410305147357264,
+        "volume": 42785.0,
+        "calibrated": true
+      },
+      "T_medium": {
+        "kw": {
+          "tick_bp": 0.99000099000099
+        },
+        "fund_vol": 0.1410305147357264,
+        "volume": 42785.0,
+        "calibrated": true
+      },
+      "T_small": {
+        "kw": {
+          "tick_bp": 0.3000030000300003
+        },
+        "fund_vol": 0.143782973306344,
+        "volume": 42785.0,
+        "calibrated": true
+      },
+      "T_small_nogap": {
+        "kw": {
+          "tick_bp": 0.3000030000300003,
+          "contiguous": true
+        },
+        "fund_vol": 0.1540089302772816,
+        "volume": 42785.0,
+        "calibrated": true
+      }
+    },
+    "XST_l05": {
+      "ref": {
+        "kw": {},
+        "fund_vol": null,
+        "volume": 26447.5,
+        "calibrated": true
+      },
+      "T_large": {
+        "kw": {
+          "tick_bp": 4.3308791684712
+        },
+        "fund_vol": 0.2022574398224458,
+        "volume": 26447.5,
+        "calibrated": true
+      },
+      "T_medium": {
+        "kw": {
+          "tick_bp": 0.99000099000099
+        },
+        "fund_vol": 0.2022574398224458,
+        "volume": 26447.5,
+        "calibrated": true
+      },
+      "T_small": {
+        "kw": {
+          "tick_bp": 0.3000030000300003
+        },
+        "fund_vol": 0.2071639356571498,
+        "volume": 26447.5,
+        "calibrated": true
+      },
+      "T_small_nogap": {
+        "kw": {
+          "tick_bp": 0.3000030000300003,
+          "contiguous": true
+        },
+        "fund_vol": 0.2305195233141098,
+        "volume": 26447.5,
+        "calibrated": true
+      }
+    },
+    "XST_l06": {
+      "ref": {
+        "kw": {},
+        "fund_vol": null,
+        "volume": 31140.0,
+        "calibrated": true
+      },
+      "T_large": {
+        "kw": {
+          "tick_bp": 4.3308791684712
+        },
+        "fund_vol": 0.1594042071991094,
+        "volume": 31140.0,
+        "calibrated": true
+      },
+      "T_medium": {
+        "kw": {
+          "tick_bp": 0.99000099000099
+        },
+        "fund_vol": 0.1594042071991094,
+        "volume": 31140.0,
+        "calibrated": true
+      },
+      "T_small": {
+        "kw": {
+          "tick_bp": 0.3000030000300003
+        },
+        "fund_vol": 0.1636591986345188,
+        "volume": 31140.0,
+        "calibrated": true
+      },
+      "T_small_nogap": {
+        "kw": {
+          "tick_bp": 0.3000030000300003,
+          "contiguous": true
+        },
+        "fund_vol": 0.1915702633425802,
+        "volume": 31140.0,
+        "calibrated": true
+      }
+    }
+  }
+}
