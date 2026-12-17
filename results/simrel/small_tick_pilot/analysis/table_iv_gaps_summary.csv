@@ -1,0 +1,5 @@
+markets,n,size_frac,quantity,value,lo,hi
+calibrated (latent),6,0.05,twap_regret_crossfit_bps: no gaps minus native,0.6601089377694048,-0.8322811988318161,1.6022126575093847
+calibrated (latent),6,0.05,twap_cost_bps: no gaps minus native,-0.4553892878820384,-0.9474529808796823,-0.0478681739690812
+calibrated (latent),6,0.15,twap_regret_crossfit_bps: no gaps minus native,0.6134120156808389,-0.44218131256088217,1.3955490803619637
+calibrated (latent),6,0.15,twap_cost_bps: no gaps minus native,-0.7104295149902731,-1.315804795850146,-0.2137946224399506
