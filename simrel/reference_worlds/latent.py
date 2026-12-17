@@ -48,7 +48,8 @@ class LatentParams:
     # small-tick pilot (simrel/reports/small_tick_pilot_plan.md); the defaults leave the world unchanged
     tick_bp: float | None = None  # None: 10 bp (p0 = 1000); otherwise price-denominated parameters are kept fixed in bp
     level_p_ticks: float | None = None  # placement parameter in ticks of the new grid (liquid regime); None: bp-preserving
-    limit_size_mult: int = 1  # multiplier on limit-order and cancel sizes
+    limit_size_mult: float = 1  # multiplier on limit-order, cancel and initial-book sizes (may be < 1: odd lots)
+    market_mult: float = 1.0  # multiplier on the noise market-order intensity and its cap (addendum 1)
     contiguous: bool = False  # no new limit order opens a gap behind the best quote
 
 
@@ -56,7 +57,7 @@ class LatentLiquidity(ThinnedWorld):
     name = "latent_liquidity"
 
     def __init__(self, params: LatentParams, seed: int) -> None:
-        p = params
+        p = params if params.market_mult == 1.0 else replace(params, market=params.market * params.market_mult)
         lam_max = [p.limit, p.limit, 8 * p.cancel, 8 * p.cancel, 2 * p.market]
         super().__init__(5, np.maximum(lam_max, 0.5), seed, stream=3)
         self.set_tick(p.tick_bp)
@@ -75,7 +76,7 @@ class LatentLiquidity(ThinnedWorld):
         if self.k == 1.0 and self.p.limit_size_mult == 1:
             self.seed_book(book, self.p.init_levels, self.p.init_qty)
         else:
-            self.seed_book(book, self.p.init_levels, self.p.init_qty * self.p.limit_size_mult,
+            self.seed_book(book, self.p.init_levels, int(round(self.p.init_qty * self.p.limit_size_mult)),
                            spacing=1 if self.p.contiguous else max(int(round(self.k)), 1))
 
     def _depth(self, book: Book, side: str) -> int:
@@ -106,7 +107,9 @@ class LatentLiquidity(ThinnedWorld):
         p = self.p
         if i in (LIM_B, LIM_A):
             is_buy = i == LIM_B
-            size = self.lot * geometric(u[0], p.limit_size_p) * p.limit_size_mult
+            size = self.lot * geometric(u[0], p.limit_size_p)
+            if p.limit_size_mult != 1:
+                size = int(round(size * p.limit_size_mult))
             level = geometric(u[2], p.level_p) - 1
             price = int(np.floor(self.r)) - level if is_buy else int(np.ceil(self.r)) + level
             same = book.best_bid() if is_buy else book.best_ask()
@@ -123,7 +126,9 @@ class LatentLiquidity(ThinnedWorld):
             if prices:
                 vols = np.cumsum([book.level_qty(side, x) for x in prices], dtype=float)
                 level = min(int(np.searchsorted(vols, u[1] * vols[-1], side="right")), len(prices) - 1)
-                size = self.lot * geometric(u[0], p.limit_size_p) * p.limit_size_mult
+                size = self.lot * geometric(u[0], p.limit_size_p)
+                if p.limit_size_mult != 1:
+                    size = int(round(size * p.limit_size_mult))
                 book.cancel(side, prices[level], size)
                 self.record(t, CB if i == CAN_B else CS, size, level, prices[level])
         else:

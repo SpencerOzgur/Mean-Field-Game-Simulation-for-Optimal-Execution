@@ -50,7 +50,11 @@ GATED = ["L", "T_large", "T_medium", "T_small"]  # calibration order (plan secti
 VARIANTS = {"T_small_nogap": "T_small", "L_gaps": "L"}  # gap variant -> its primary regime
 L_TARGETS = {"spread_ticks": 1.00, "tob_over_v10": 0.0121}
 L_GRID = [{"inside_prob": a, "level_p_ticks": b, "limit_size_mult": c}
-          for a in (0.4, 0.6, 0.8) for b in (0.35, 0.5, 0.7) for c in (1, 2, 3)]
+          for a in (0.4, 0.6, 0.8) for b in (0.35, 0.5, 0.7) for c in (1, 2, 3)]  # plan (step 2)
+# addendum 1: limit sizes x {0.25, 0.5, 1, 2, 3} and noise market orders x {1, 1.5, 2}
+L_GRID_A1 = [{"inside_prob": a, "level_p_ticks": b, "limit_size_mult": c, "market_mult": d}
+             for a in (0.4, 0.6, 0.8) for b in (0.35, 0.5, 0.7) for c in (0.25, 0.5, 1, 2, 3) for d in (1.0, 1.5, 2.0)]
+MAX_EMPTY_SIDE = 0.05  # addendum 1: each side of the book empty at most 5% of the 5 s grid samples (L)
 
 
 def tick_bp(regime: str) -> float:
@@ -111,6 +115,7 @@ def passive_job(args) -> dict:
     book, tape, t = Book(), [], 0.0
     model.init_book(book)
     mids, spr, tob, dpb, gaps, pairs = [], [], [], [], 0, 0
+    n_bid_empty = n_ask_empty = 0
     last, n_warm, k = float(model.p0), 0, 0
     span = int(round(10 * model.p0 / 1000))  # 100 bp in ticks
     while t < WARMUP_S + EPISODE_S - 1e-9:
@@ -120,6 +125,8 @@ def passive_job(args) -> dict:
             bb, ba = book.best_bid(), book.best_ask()
             last = model.mid(book, last)
             mids.append(last)
+            n_bid_empty += bb is None
+            n_ask_empty += ba is None
             if bb is not None and ba is not None:
                 spr.append(ba - bb)
                 tob.append(book.level_qty("bid", bb) + book.level_qty("ask", ba))
@@ -139,7 +146,8 @@ def passive_job(args) -> dict:
     return {"market": market, "seed": seed, "p0": model.p0, "mid": mid.astype(np.float64),
             "spread_ticks": float(np.mean(spr)) if spr else np.nan,
             "spread_bps": float(np.mean(np.asarray(spr) / mid[: len(spr)] * 1e4)) if spr else np.nan,
-            "one_sided_share": 1.0 - len(spr) / (len(mids) - 1), "tob": float(np.mean(tob)) if tob else np.nan,
+            "one_sided_share": 1.0 - len(spr) / (len(mids) - 1),
+            "bid_empty_share": n_bid_empty / (len(mids) - 1), "ask_empty_share": n_ask_empty / (len(mids) - 1), "tob": float(np.mean(tob)) if tob else np.nan,
             "v10": vol / (EPISODE_S / 600.0), "depth_per_bp": float(np.mean(dpb)), "gap_rate": gaps / pairs if pairs else np.nan,
             "n_levels_end": len(book.bids) + len(book.asks), "wall_s": time.time() - t_wall}
 
@@ -189,6 +197,8 @@ def summarise(rows: list) -> dict:
             "depth_per_bp": float(np.mean([r["depth_per_bp"] for r in rows])),
             "gap_rate": float(np.nanmean([r["gap_rate"] for r in rows])),
             "one_sided_share": float(np.mean([r["one_sided_share"] for r in rows])),
+            "bid_empty_share": float(np.mean([r.get("bid_empty_share", np.nan) for r in rows])),
+            "ask_empty_share": float(np.mean([r.get("ask_empty_share", np.nan) for r in rows])),
             "var_bp2": return_var_bp(rows), "wild_share": wild_share(rows),
             "episode_wall_s": float(np.mean([r["wall_s"] for r in rows]))}
 

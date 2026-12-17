@@ -1,0 +1,80 @@
+[    2.4 min]   L grid am: 9/135 points
+[    4.8 min]   L grid am: 18/135 points
+[    7.1 min]   L grid am: 27/135 points
+[    9.3 min]   L grid am: 36/135 points
+[   11.5 min]   L grid am: 45/135 points
+[   13.8 min]   L grid am: 54/135 points
+[   16.1 min]   L grid am: 63/135 points
+[   18.4 min]   L grid am: 72/135 points
+[   20.6 min]   L grid am: 81/135 points
+[   22.7 min]   L grid am: 90/135 points
+[   25.1 min]   L grid am: 99/135 points
+[   27.3 min]   L grid am: 108/135 points
+[   29.6 min]   L grid am: 117/135 points
+[   31.8 min]   L grid am: 126/135 points
+[   33.9 min]   L grid am: 135/135 points
+[   33.9 min]   am: L setting frozen None (err nan, 0 eligible points); L3 case 1: n/a
+[   35.6 min]   L grid latent: 9/45 points
+[   37.4 min]   L grid latent: 18/45 points
+[   39.0 min]   L grid latent: 27/45 points
+[   40.4 min]   L grid latent: 36/45 points
+[   41.7 min]   L grid latent: 45/45 points
+[   41.7 min]   latent: L setting frozen {'level_p_ticks': 0.35, 'limit_size_mult': 0.5, 'market_mult': 2.0} (err 2.149, 34 eligible points); L3 case 1: True
+[   41.7 min]   agent mix: no eligible L grid point; L cannot be run
+[   42.0 min]     XST_l01 T_large fund_vol 0.13236 -> ratio 1.0844
+[   42.3 min]     XST_l01 T_large fund_vol 0.00000 -> ratio 0.0010
+[   42.6 min]     XST_l01 T_large fund_vol 0.12709 -> ratio 1.0066
+[   42.7 min]   XST_l01 T_large: passes=True  | ratio 1.039 [1.002, 1.073] fv x0.96
+[   43.2 min]     XST_l01 T_medium fund_vol 0.13236 -> ratio 1.0765
+[   43.7 min]     XST_l01 T_medium fund_vol 0.00000 -> ratio 0.0174
+[   44.1 min]     XST_l01 T_medium fund_vol 0.12748 -> ratio 1.0067
+[   44.3 min]   XST_l01 T_medium: passes=True  | ratio 1.049 [1.009, 1.089] fv x0.96
+[   45.0 min]     XST_l01 T_small fund_vol 0.13236 -> ratio 1.0024
+[   45.2 min]   XST_l01 T_small: passes=True  | ratio 1.042 [1.001, 1.084] fv x1.00
+[   45.4 min]     XST_l02 T_large fund_vol 0.07103 -> ratio 1.0396
+[   45.7 min]     XST_l02 T_large fund_vol 0.00000 -> ratio 0.0105
+[   45.9 min]     XST_l02 T_large fund_vol 0.06965 -> ratio 1.0015
+[   46.0 min]   XST_l02 T_large: passes=True  | ratio 0.977 [0.930, 1.024] fv x0.98
+[   46.3 min]     XST_l02 T_medium fund_vol 0.07103 -> ratio 1.0434
+[   46.7 min]     XST_l02 T_medium fund_vol 0.00000 -> ratio 0.0479
+[   47.0 min]     XST_l02 T_medium fund_vol 0.06947 -> ratio 1.0014
+[   47.1 min]   XST_l02 T_medium: passes=True  | ratio 0.980 [0.923, 1.037] fv x0.98
+[   47.6 min]     XST_l02 T_small fund_vol 0.07103 -> ratio 0.9977
+[   47.8 min]   XST_l02 T_small: passes=True  | ratio 0.977 [0.918, 1.035] fv x1.00
+[   48.1 min]     XST_l03 T_large fund_vol 0.13354 -> ratio 1.1272
+[   48.4 min]     XST_l03 T_large fund_vol 0.00000 -> ratio 0.0003
+[   48.7 min]     XST_l03 T_large fund_vol 0.12578 -> ratio 1.0055
+[   48.8 min]   XST_l03 T_large: passes=True  | ratio 1.044 [0.995, 1.094] fv x0.94
+[   49.3 min]     XST_l03 T_medium fund_vol 0.13354 -> ratio 1.1242
+[   49.7 min]     XST_l03 T_medium fund_vol 0.00000 -> ratio 0.0088
+[   50.2 min]     XST_l03 T_medium fund_vol 0.12589 -> ratio 1.0090
+[   50.4 min]   XST_l03 T_medium: passes=True  | ratio 1.056 [1.002, 1.111] fv x0.94
+[   51.1 min]     XST_l03 T_small fund_vol 0.13354 -> ratio 1.0315
+[   51.8 min]     XST_l03 T_small fund_vol 0.00000 -> ratio 0.0252
+[   52.5 min]     XST_l03 T_small fund_vol 0.13143 -> ratio 1.0007
+[   52.7 min]   XST_l03 T_small: passes=True  | ratio 1.057 [1.001, 1.115] fv x0.98
+[   52.9 min]     XST_l04 T_large fund_vol 0.14103 -> ratio 0.9959
+[   53.0 min]   XST_l04 T_large: passes=True  | ratio 1.015 [1.003, 1.028] fv x1.00
+[   53.3 min]     XST_l04 T_medium fund_vol 0.14103 -> ratio 0.9819
+[   53.4 min]   XST_l04 T_medium: passes=True  | ratio 1.003 [0.991, 1.017] fv x1.00
+[   53.9 min]     XST_l04 T_small fund_vol 0.14103 -> ratio 0.9627
+[   54.3 min]     XST_l04 T_small fund_vol 0.15075 -> ratio 1.0977
+[   54.7 min]     XST_l04 T_small fund_vol 0.14378 -> ratio 1.0000
+[   54.8 min]   XST_l04 T_small: passes=True  | ratio 1.021 [1.009, 1.035] fv x1.02
+[   55.1 min]     XST_l05 T_large fund_vol 0.20226 -> ratio 1.0028
+[   55.2 min]   XST_l05 T_large: passes=True  | ratio 1.015 [1.006, 1.025] fv x1.00
+[   55.6 min]     XST_l05 T_medium fund_vol 0.20226 -> ratio 0.9842
+[   55.8 min]   XST_l05 T_medium: passes=True  | ratio 0.997 [0.989, 1.006] fv x1.00
+[   56.3 min]     XST_l05 T_small fund_vol 0.20226 -> ratio 0.9524
+[   56.9 min]     XST_l05 T_small fund_vol 0.21736 -> ratio 1.1025
+[   57.4 min]     XST_l05 T_small fund_vol 0.20716 -> ratio 0.9994
+[   57.6 min]   XST_l05 T_small: passes=True  | ratio 1.015 [1.006, 1.025] fv x1.02
+[   57.8 min]     XST_l06 T_large fund_vol 0.15940 -> ratio 1.0103
+[   57.9 min]   XST_l06 T_large: passes=True  | ratio 1.007 [0.993, 1.022] fv x1.00
+[   58.3 min]     XST_l06 T_medium fund_vol 0.15940 -> ratio 0.9876
+[   58.4 min]   XST_l06 T_medium: passes=True  | ratio 0.990 [0.975, 1.006] fv x1.00
+[   58.8 min]     XST_l06 T_small fund_vol 0.15940 -> ratio 0.9490
+[   59.2 min]     XST_l06 T_small fund_vol 0.17162 -> ratio 1.0989
+[   59.7 min]     XST_l06 T_small fund_vol 0.16366 -> ratio 0.9995
+[   59.8 min]   XST_l06 T_small: passes=True  | ratio 1.001 [0.983, 1.018] fv x1.03
+[   59.8 min] agent mix kept []; latent kept ['XST_l01', 'XST_l02', 'XST_l03', 'XST_l04', 'XST_l05', 'XST_l06'] (L3 case 1 (grid)); stop: True

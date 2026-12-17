@@ -1,0 +1,48 @@
+{
+  "am": {
+    "grid_markets": [
+      "XST_a01",
+      "XST_a02",
+      "XST_a03"
+    ],
+    "l_setting": null,
+    "sum_sq_log_err": NaN,
+    "eligible_points": 0,
+    "l3_case1": null,
+    "kept": []
+  },
+  "latent": {
+    "grid_markets": [
+      "XST_l01",
+      "XST_l02",
+      "XST_l03"
+    ],
+    "l_setting": {
+      "level_p_ticks": 0.35,
+      "limit_size_mult": 0.5,
+      "market_mult": 2.0
+    },
+    "sum_sq_log_err": 2.1485312704838,
+    "eligible_points": 34,
+    "l3_case1": true,
+    "kept": [
+      "XST_l01",
+      "XST_l02",
+      "XST_l03",
+      "XST_l04",
+      "XST_l05",
+      "XST_l06"
+    ],
+    "pass_all_four": [],
+    "pass_t_regimes": [
+      "XST_l01",
+      "XST_l02",
+      "XST_l03",
+      "XST_l04",
+      "XST_l05",
+      "XST_l06"
+    ],
+    "l3": "L3 case 1 (grid)"
+  },
+  "stop": true
+}
