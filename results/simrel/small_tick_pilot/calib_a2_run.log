@@ -1,0 +1,139 @@
+[    0.5 min]     XST_a01 T_large fund_vol 0.12600 -> ratio 1.0298
+[    1.1 min]     XST_a01 T_large fund_vol 0.00000 -> ratio 0.0319
+[    1.6 min]     XST_a01 T_large fund_vol 0.12411 -> ratio 1.0153
+[    1.9 min]   XST_a01 T_large: passes=True  | ratio 0.955 [0.915, 0.999] fv x0.98 spread 5.10 bp tob/v10 0.0334
+[    2.7 min]     XST_a01 T_medium fund_vol 0.12600 -> ratio 0.9976
+[    2.9 min]   XST_a01 T_medium: passes=True  | ratio 0.981 [0.943, 1.018] fv x1.00 spread 1.78 bp tob/v10 0.0107
+[    4.0 min]     XST_a01 T_small fund_vol 0.12600 -> ratio 0.9468
+[    5.0 min]     XST_a01 T_small fund_vol 0.13582 -> ratio 1.1057
+[    6.1 min]     XST_a01 T_small fund_vol 0.12938 -> ratio 0.9921
+[    6.4 min]   XST_a01 T_small: passes=False variance not matched | ratio 1.201 [0.990, 1.609] fv x1.03 spread 1.00 bp tob/v10 0.0075
+[    6.7 min]     XST_a02 T_large fund_vol 0.24457 -> ratio 1.0272
+[    7.1 min]     XST_a02 T_large fund_vol 0.00000 -> ratio 0.0744
+[    7.5 min]     XST_a02 T_large fund_vol 0.24106 -> ratio 1.0302
+[    7.8 min]     XST_a02 T_large fund_vol 0.23722 -> ratio 1.0481
+[    8.1 min]     XST_a02 T_large fund_vol 0.23129 -> ratio 1.0577
+[    8.5 min]     XST_a02 T_large fund_vol 0.22440 -> ratio 1.0948
+[    8.8 min]     XST_a02 T_large fund_vol 0.21372 -> ratio 0.9584
+[    9.2 min]     XST_a02 T_large fund_vol 0.21703 -> ratio 0.9662
+[    9.3 min]   XST_a02 T_large: passes=True  | ratio 0.975 [0.801, 1.224] fv x1.00 spread 12.07 bp tob/v10 0.0080
+[    9.7 min]     XST_a02 T_medium fund_vol 0.24457 -> ratio 0.8711
+[   10.2 min]     XST_a02 T_medium fund_vol 0.27484 -> ratio 0.8990
+[   10.6 min]     XST_a02 T_medium fund_vol 0.30401 -> ratio 0.9335
+[   11.0 min]     XST_a02 T_medium fund_vol 0.33002 -> ratio 0.9557
+[   11.2 min]   XST_a02 T_medium: passes=False variance not matched | ratio 0.913 [0.738, 1.161] fv x1.35 spread 10.84 bp tob/v10 0.0040
+[   11.5 min]     XST_a03 T_large fund_vol 0.18888 -> ratio 1.0356
+[   11.9 min]     XST_a03 T_large fund_vol 0.00000 -> ratio 0.3783
+[   12.2 min]     XST_a03 T_large fund_vol 0.18369 -> ratio 1.0380
+[   12.6 min]     XST_a03 T_large fund_vol 0.17832 -> ratio 1.0306
+[   12.9 min]     XST_a03 T_large fund_vol 0.17409 -> ratio 0.9768
+[   13.2 min]     XST_a03 T_large fund_vol 0.17593 -> ratio 1.0544
+[   13.6 min]     XST_a03 T_large fund_vol 0.17464 -> ratio 0.9369
+[   13.9 min]     XST_a03 T_large fund_vol 0.17533 -> ratio 1.0302
+[   14.0 min]   XST_a03 T_large: passes=False variance not matched | ratio 1.045 [0.816, 1.342] fv x0.92 spread 8.43 bp tob/v10 0.0111
+[   14.4 min]     XST_a04 T_large fund_vol 0.11985 -> ratio 2.3159
+[   14.8 min]     XST_a04 T_large fund_vol 0.00000 -> ratio 0.8565
+[   15.3 min]     XST_a04 T_large fund_vol 0.03758 -> ratio 1.1588
+[   15.7 min]     XST_a04 T_large fund_vol 0.02589 -> ratio 0.9278
+[   16.1 min]     XST_a04 T_large fund_vol 0.03004 -> ratio 1.2148
+[   16.5 min]     XST_a04 T_large fund_vol 0.02699 -> ratio 0.8509
+[   16.9 min]     XST_a04 T_large fund_vol 0.02828 -> ratio 1.0035
+[   17.0 min]   XST_a04 T_large: passes=False variance not matched | ratio 1.596 [0.877, 3.040] fv x0.24 spread 6.47 bp tob/v10 0.0196
+[   17.5 min]     XST_a05 T_large fund_vol 0.17353 -> ratio 1.8391
+[   17.9 min]     XST_a05 T_large fund_vol 0.00000 -> ratio 0.9168
+[   18.3 min]     XST_a05 T_large fund_vol 0.05211 -> ratio 0.8151
+[   18.8 min]     XST_a05 T_large fund_vol 0.08754 -> ratio 1.4992
+[   19.2 min]     XST_a05 T_large fund_vol 0.06366 -> ratio 0.8667
+[   19.7 min]     XST_a05 T_large fund_vol 0.06938 -> ratio 1.1178
+[   20.1 min]     XST_a05 T_large fund_vol 0.06676 -> ratio 0.9600
+[   20.5 min]     XST_a05 T_large fund_vol 0.06743 -> ratio 1.1587
+[   20.7 min]   XST_a05 T_large: passes=False variance not matched | ratio 1.139 [0.499, 2.191] fv x0.38 spread 6.50 bp tob/v10 0.0197
+[   21.1 min]     XST_a06 T_large fund_vol 0.16921 -> ratio 0.9984
+[   21.2 min]   XST_a06 T_large: passes=True  | ratio 0.993 [0.935, 1.047] fv x1.00 spread 5.17 bp tob/v10 0.0336
+[   21.8 min]     XST_a06 T_medium fund_vol 0.16921 -> ratio 0.9425
+[   22.4 min]     XST_a06 T_medium fund_vol 0.18280 -> ratio 1.1012
+[   22.9 min]     XST_a06 T_medium fund_vol 0.17426 -> ratio 0.9971
+[   23.1 min]   XST_a06 T_medium: passes=True  | ratio 1.008 [0.947, 1.067] fv x1.03 spread 1.92 bp tob/v10 0.0128
+[   23.9 min]     XST_a06 T_small fund_vol 0.16921 -> ratio 0.8999
+[   24.6 min]     XST_a06 T_small fund_vol 0.18708 -> ratio 1.1272
+[   25.3 min]     XST_a06 T_small fund_vol 0.17730 -> ratio 0.9913
+[   25.5 min]   XST_a06 T_small: passes=True  | ratio 1.005 [0.952, 1.059] fv x1.05 spread 1.17 bp tob/v10 0.0098
+[   25.9 min]     XST_a07 T_large fund_vol 0.28552 -> ratio 1.3398
+[   26.4 min]     XST_a07 T_large fund_vol 0.00000 -> ratio 0.0428
+[   26.8 min]     XST_a07 T_large fund_vol 0.24528 -> ratio 1.1237
+[   27.2 min]     XST_a07 T_large fund_vol 0.23082 -> ratio 0.7925
+[   27.6 min]     XST_a07 T_large fund_vol 0.23998 -> ratio 0.9944
+[   27.8 min]   XST_a07 T_large: passes=False variance not matched | ratio 0.861 [0.674, 1.079] fv x0.84 spread 7.19 bp tob/v10 0.0176
+[   28.3 min]     XST_a08 T_large fund_vol 0.14452 -> ratio 0.9983
+[   28.5 min]   XST_a08 T_large: passes=True  | ratio 0.936 [0.860, 1.016] fv x1.00 spread 4.58 bp tob/v10 0.0585
+[   29.2 min]     XST_a08 T_medium fund_vol 0.14452 -> ratio 0.9076
+[   30.0 min]     XST_a08 T_medium fund_vol 0.15910 -> ratio 1.1196
+[   30.7 min]     XST_a08 T_medium fund_vol 0.15104 -> ratio 0.9975
+[   31.0 min]   XST_a08 T_medium: passes=True  | ratio 0.952 [0.874, 1.039] fv x1.05 spread 1.34 bp tob/v10 0.0169
+[   32.0 min]     XST_a08 T_small fund_vol 0.14452 -> ratio 0.8327
+[   33.0 min]     XST_a08 T_small fund_vol 0.16610 -> ratio 1.1419
+[   34.1 min]     XST_a08 T_small fund_vol 0.15657 -> ratio 1.0014
+[   34.4 min]   XST_a08 T_small: passes=True  | ratio 0.975 [0.891, 1.064] fv x1.08 spread 0.64 bp tob/v10 0.0111
+[   34.9 min]     XST_a09 T_large fund_vol 0.13595 -> ratio 0.9891
+[   35.1 min]   XST_a09 T_large: passes=True  | ratio 0.988 [0.969, 1.006] fv x1.00 spread 4.90 bp tob/v10 0.0310
+[   35.8 min]     XST_a09 T_medium fund_vol 0.13595 -> ratio 0.9724
+[   36.6 min]     XST_a09 T_medium fund_vol 0.14459 -> ratio 1.0999
+[   37.3 min]     XST_a09 T_medium fund_vol 0.13786 -> ratio 1.0011
+[   37.6 min]   XST_a09 T_medium: passes=True  | ratio 1.003 [0.981, 1.024] fv x1.01 spread 1.65 bp tob/v10 0.0103
+[   38.5 min]     XST_a09 T_small fund_vol 0.13595 -> ratio 0.9808
+[   38.9 min]   XST_a09 T_small: passes=True  | ratio 0.965 [0.943, 0.986] fv x1.00 spread 0.94 bp tob/v10 0.0074
+[   39.3 min]     XST_a10 T_large fund_vol 0.29273 -> ratio 1.1020
+[   39.7 min]     XST_a10 T_large fund_vol 0.00000 -> ratio 0.0766
+[   40.1 min]     XST_a10 T_large fund_vol 0.27778 -> ratio 1.0008
+[   40.3 min]   XST_a10 T_large: passes=True  | ratio 0.996 [0.932, 1.085] fv x0.95 spread 7.79 bp tob/v10 0.0129
+[   40.9 min]     XST_a10 T_medium fund_vol 0.29273 -> ratio 1.0692
+[   41.5 min]     XST_a10 T_medium fund_vol 0.00000 -> ratio 0.0658
+[   42.0 min]     XST_a10 T_medium fund_vol 0.28245 -> ratio 1.0083
+[   42.2 min]   XST_a10 T_medium: passes=True  | ratio 1.018 [0.867, 1.197] fv x0.96 spread 4.70 bp tob/v10 0.0054
+[   43.0 min]     XST_a10 T_small fund_vol 0.29273 -> ratio 1.0323
+[   43.8 min]     XST_a10 T_small fund_vol 0.00000 -> ratio 0.0367
+[   44.5 min]     XST_a10 T_small fund_vol 0.28795 -> ratio 1.0727
+[   45.2 min]     XST_a10 T_small fund_vol 0.27766 -> ratio 0.9252
+[   46.0 min]     XST_a10 T_small fund_vol 0.28292 -> ratio 0.9736
+[   46.7 min]     XST_a10 T_small fund_vol 0.28427 -> ratio 0.9765
+[   47.4 min]     XST_a10 T_small fund_vol 0.28517 -> ratio 0.9937
+[   47.7 min]   XST_a10 T_small: passes=True  | ratio 0.995 [0.857, 1.134] fv x0.97 spread 3.62 bp tob/v10 0.0045
+[   48.2 min]     XST_a11 T_large fund_vol 0.15102 -> ratio 0.9844
+[   48.3 min]   XST_a11 T_large: passes=True  | ratio 1.037 [0.902, 1.207] fv x1.00 spread 5.65 bp tob/v10 0.0241
+[   49.1 min]     XST_a11 T_medium fund_vol 0.15102 -> ratio 1.0608
+[   49.8 min]     XST_a11 T_medium fund_vol 0.00000 -> ratio 0.0147
+[   50.6 min]     XST_a11 T_medium fund_vol 0.14657 -> ratio 0.9272
+[   51.3 min]     XST_a11 T_medium fund_vol 0.14901 -> ratio 1.0019
+[   51.6 min]   XST_a11 T_medium: passes=False variance not matched | ratio 1.342 [0.956, 1.867] fv x0.99 spread 2.43 bp tob/v10 0.0086
+[   52.0 min]     XST_a12 T_large fund_vol 0.15529 -> ratio 1.0232
+[   52.5 min]     XST_a12 T_large fund_vol 0.00000 -> ratio 0.0639
+[   52.9 min]     XST_a12 T_large fund_vol 0.15341 -> ratio 1.0035
+[   53.1 min]   XST_a12 T_large: passes=True  | ratio 0.982 [0.924, 1.046] fv x0.99 spread 5.13 bp tob/v10 0.0340
+[   53.7 min]     XST_a12 T_medium fund_vol 0.15529 -> ratio 0.9366
+[   54.4 min]     XST_a12 T_medium fund_vol 0.16829 -> ratio 1.1053
+[   55.1 min]     XST_a12 T_medium fund_vol 0.16030 -> ratio 0.9948
+[   55.3 min]   XST_a12 T_medium: passes=True  | ratio 1.043 [0.991, 1.102] fv x1.03 spread 1.89 bp tob/v10 0.0119
+[   56.1 min]     XST_a12 T_small fund_vol 0.15529 -> ratio 0.8635
+[   57.0 min]     XST_a12 T_small fund_vol 0.17527 -> ratio 1.1374
+[   57.8 min]     XST_a12 T_small fund_vol 0.16555 -> ratio 1.0166
+[   58.1 min]   XST_a12 T_small: passes=True  | ratio 1.030 [0.972, 1.092] fv x1.07 spread 1.12 bp tob/v10 0.0088
+[   58.5 min]     XST_a13 T_large fund_vol 0.11650 -> ratio 0.9817
+[   58.7 min]   XST_a13 T_large: passes=True  | ratio 1.001 [0.947, 1.083] fv x1.00 spread 5.06 bp tob/v10 0.0338
+[   59.3 min]     XST_a13 T_medium fund_vol 0.11650 -> ratio 0.9922
+[   59.5 min]   XST_a13 T_medium: passes=True  | ratio 0.941 [0.912, 0.969] fv x1.00 spread 1.75 bp tob/v10 0.0127
+[   60.2 min]     XST_a13 T_small fund_vol 0.11650 -> ratio 0.9448
+[   61.0 min]     XST_a13 T_small fund_vol 0.12570 -> ratio 1.1078
+[   61.8 min]     XST_a13 T_small fund_vol 0.11969 -> ratio 0.9990
+[   62.0 min]   XST_a13 T_small: passes=True  | ratio 1.002 [0.949, 1.079] fv x1.03 spread 1.04 bp tob/v10 0.0093
+[   62.0 min] agent mix kept ['XST_a06', 'XST_a08', 'XST_a09', 'XST_a10', 'XST_a12', 'XST_a13']; markets used ['XST_a06', 'XST_a08', 'XST_a09', 'XST_a10', 'XST_a12', 'XST_a13', 'XST_l01', 'XST_l02', 'XST_l03', 'XST_l04', 'XST_l05', 'XST_l06']
+[   62.7 min]     XST_a06 T_small_nogap fund_vol 0.16921 -> ratio 0.2933
+[   63.2 min]     XST_a06 T_small_nogap fund_vol 0.32769 -> ratio 0.2138
+[   63.8 min]     XST_a06 T_small_nogap fund_vol 0.33842 -> ratio 0.2080
+[   63.9 min]   XST_a06 T_small_nogap: variance ok=False ratio 0.167 [0.124, 0.227] depth/bp 78.9 (ref 80.8)
+[   64.9 min]     XST_a08 T_small_nogap fund_vol 0.14452 -> ratio 0.4263
+[   65.8 min]     XST_a08 T_small_nogap fund_vol 0.23216 -> ratio 0.9796
+[   68.0 min]     XST_a08 T_small_nogap fund_vol 0.24601 -> ratio 0.9865
+[   68.4 min]   XST_a08 T_small_nogap: variance ok=False ratio 0.820 [0.686, 0.969] depth/bp 134.6 (ref 116.3)
+[   69.3 min]     XST_a09 T_small_nogap fund_vol 0.13595 -> ratio 0.6627
+[   70.2 min]     XST_a09 T_small_nogap fund_vol 0.17516 -> ratio 0.7523
+[   71.1 min]     XST_a09 T_small_nogap fund_vol 0.21179 -> ratio 0.6848

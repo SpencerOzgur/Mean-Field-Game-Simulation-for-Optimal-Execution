@@ -238,11 +238,13 @@ def _mark(rec) -> float:
 
 def truth_job(args) -> list:
     """One evaluation job: twin and every strategy (reactive set), both sizes, under one predator arm ("off" = Run A)."""
-    market, regime, kw, fund_vol, volume, arm, seed = args
+    market, regime, kw, fund_vol, volume, arm, seed = args[:7]
+    sizes = args[7] if len(args) > 7 else C.SIZES
     warnings.filterwarnings("ignore")
     pp = RX.round2_params(arm, volume)
+    tick = 1e4 / base_world(market, kw, 0, fund_vol).p0
     rows, t_start = [], time.time()
-    for f in C.SIZES:
+    for f in sizes:
         q = max(int(f * volume) // 100 * 100, 100)
         pol = reactive_candidate_set(f, market, seed)
         try:
@@ -257,7 +259,7 @@ def truth_job(args) -> list:
         for name, r in recs.items():
             row = episode_metrics(r, twin) if name != "none" else {"policy": "none", "seed": seed, "failed": twin.failed}
             row.update({"market": market, "regime": regime, "arm": arm, "size_frac": f, "qty": q, "arrival_mid": twin.arrival_mid,
-                        "tick_bp": 1e4 / base_world(market, kw, 0, fund_vol).p0})
+                        "tick_bp": tick, "volume_ref": volume})
             pr = preds[name]
             row.update(pr.summary(PRED_WARMUP_S, _mark(r)))
             led_n = ledgers[name]
